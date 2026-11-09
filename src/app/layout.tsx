@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { Kanit } from "next/font/google";
+import { content, siteUrl } from "@/content";
+import "./globals.css";
+
+const kanit = Kanit({
+  variable: "--font-kanit",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
+  title: content.meta.title,
+  description: content.meta.description,
+  openGraph: {
+    type: "website",
+    siteName: content.hero.brand,
+    title: content.meta.title,
+    description: content.meta.description,
+  },
+  twitter: { card: "summary", title: content.meta.title, description: content.meta.description },
+};
+
+// Structured data for search engines. Only facts already on the page (content.ts); no phone, hours or prices,
+// because the PRD does not confirm them. Generic LocalBusiness on purpose: the shop does not sell phones.
+const c = content.contact;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: content.hero.brand,
+  description: content.meta.description,
+  ...(siteUrl ? { url: siteUrl } : {}),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Kariakoo Complex",
+    addressLocality: "Salima",
+    addressCountry: "MW",
+  },
+  hasMap: c.mapsHref,
+  paymentAccepted: c.payments.join(", "),
+  makesOffer: content.services.items.map((s) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: s.name, description: s.description },
+  })),
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={kanit.variable}>
+      {/* Browser extensions such as Grammarly add attributes to body before React loads. */}
+      <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        {children}
+      </body>
+    </html>
+  );
+}
