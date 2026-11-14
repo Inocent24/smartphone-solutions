@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { content } from "@/content";
+import { ContactButton } from "@/components/ui/ContactButton";
 
-/** Floating header card: name and links (address and review links live in the footer, top strip removed 2026-11-14) (the Contact us button lives on the hero only). Below 1024px the links move into a Menu panel. `base` is "/" on pages other than home, so the section links lead back to it. */
+/** Floating header card: name, links and the same Contact us button as the hero (address and review links live in the footer, top strip removed 2026-11-14). Below 1024px the links move into a Menu panel. `base` is "/" on pages other than home, so the section links lead back to it. */
 export function SiteNav({ base = "" }: { base?: "" | "/" }) {
   const { hero, nav } = content;
   const [open, setOpen] = useState(false);
@@ -41,6 +42,10 @@ export function SiteNav({ base = "" }: { base?: "" | "/" }) {
             </Link>
           ))}
         </nav>
+        {/* same button as the hero (WhatsApp); outside .site-links so the plain-link hover fade doesn't apply */}
+        <div className="hidden lg:block">
+          <ContactButton label={hero.contactLabel} href={hero.contactHref} />
+        </div>
         <button type="button" className="site-menu-btn t-small" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((v) => !v)}>
           Menu
         </button>
