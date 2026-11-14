@@ -112,10 +112,10 @@ export type ProductCategory = {
 // headphones, AirPods, antivirus 1 yr. No prices are given, so none is shown.
 // Owner confirmed 2026-11-14 that the shop sells AirPods, so they are listed by name.
 const categories: ProductCategory[] = [
-  { category: "Chargers & cables", items: ["Chargers", "Cables", "35W adapter"], whatsapp: orderMessage("Chargers and cables") },
+  { category: "Chargers & cables", items: ["Chargers", "USB-C charger and cable", "USB-C charger, coiled cable", "Charger with USB-C and Lightning cables", "Cables", "35W adapter"], whatsapp: orderMessage("Chargers and cables") },
   { category: "Protection", items: ["Cases", "Protectors"], whatsapp: orderMessage("Cases and protectors") },
-  { category: "Audio", items: ["Headphones", "AirPods"], whatsapp: orderMessage("Audio accessories") },
-  { category: "Computer", items: ["Laptop charger"], whatsapp: orderMessage("Laptop charger") },
+  { category: "Audio", items: ["Headphones", "AirPods", "Wireless earbuds"], whatsapp: orderMessage("Audio accessories") },
+  { category: "Computer", items: ["Laptop charger", "White laptop charger"], whatsapp: orderMessage("Laptop charger") },
   { category: "Software", items: ["Antivirus, 1 year"], whatsapp: orderMessage("Antivirus, 1 year") },
 ];
 
@@ -132,14 +132,20 @@ export const productPhotos: Record<string, Photo> = {
   Protectors: photo("protectors", "Pack of tempered glass screen protectors", 564, 564),
   AirPods: photo("earbuds", "AirPods in an open white charging case", 619, 1100),
   "Laptop charger": photo("laptop-charger", "Black laptop charger with power cable", 736, 589),
+  // the remaining owner photos, listed as their own items so every photo in public/products/ is in the shop
+  "USB-C charger and cable": photo("charger-kit", "USB-C wall charger with a USB-C cable", 800, 800),
+  "USB-C charger, coiled cable": photo("charger-iphone", "White USB-C charger with a coiled cable", 800, 800),
+  "Charger with USB-C and Lightning cables": photo("charger-white", "White wall charger with USB-C and Lightning cables", 680, 680),
+  "Wireless earbuds": photo("earbuds-black", "Black wireless earbuds in a charging case with a battery display", 800, 1000),
+  "White laptop charger": photo("macbook-charger", "White laptop charger plugged into a laptop", 900, 900),
 };
-// extra shots used only as hero cards
+// the same shots, also used as hero cards
 export const extraPhotos = {
-  chargerKit: photo("charger-kit", "USB-C wall charger with a USB-C cable", 800, 800),
-  macbookCharger: photo("macbook-charger", "White laptop charger plugged into a laptop", 900, 900),
-  earbudsBlack: photo("earbuds-black", "Black wireless earbuds in a charging case with a battery display", 800, 1000),
-  chargerIphone: photo("charger-iphone", "White USB-C charger with a coiled cable", 800, 800),
-  chargerWhite: photo("charger-white", "White wall charger with USB-C and Lightning cables", 680, 680),
+  chargerKit: productPhotos["USB-C charger and cable"],
+  macbookCharger: productPhotos["White laptop charger"],
+  earbudsBlack: productPhotos["Wireless earbuds"],
+  chargerIphone: productPhotos["USB-C charger, coiled cable"],
+  chargerWhite: productPhotos["Charger with USB-C and Lightning cables"],
 };
 
 // The one photo shown on each landing-page category card.
@@ -157,7 +163,7 @@ export const content = {
     servicesDescription:
       "Phone repairs, flashing and supported unlocking, PC and laptop repair, Windows and Microsoft Office, printing, lamination, antivirus and websites in Salima Town, Malawi.",
     productsDescription:
-      "Chargers, cables, cases, screen protectors, headphones, laptop chargers and antivirus at Kariakoo Complex, Salima Town. We don't sell mobile phones.",
+      "Chargers, cables, cases, screen protectors, headphones, earbuds, laptop chargers and antivirus at Kariakoo Complex, Salima Town. We don't sell mobile phones.",
   },
 
   nav: [
