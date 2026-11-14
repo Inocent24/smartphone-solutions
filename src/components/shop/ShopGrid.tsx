@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { content } from "@/content";
+import { content, categorySlug } from "@/content";
 
 const ALL = "All";
 
@@ -47,7 +47,7 @@ export function ShopGrid() {
           const span = n >= 3 || shown.length === 1 ? "lg:col-span-12" : "lg:col-span-6";
           const cols = single ? "grid-cols-1" : n === 2 ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-2" : "grid-cols-2 md:grid-cols-3";
           return (
-            <section key={cat.category} aria-labelledby={`cat-${cat.category}`} className={span}>
+            <section key={cat.category} id={categorySlug(cat.category)} aria-labelledby={`cat-${cat.category}`} className={`scroll-mt-24 ${span}`}>
               <h2 id={`cat-${cat.category}`} className="t-title font-medium">
                 {cat.category}
               </h2>

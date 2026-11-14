@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { content } from "@/content";
+import { content, categorySlug } from "@/content";
 import { ContactButton } from "@/components/ui/ContactButton";
 
 /** Floating header card: name, links and the same Contact us button as the hero (address and review links live in the footer, top strip removed 2026-11-14). Below 1024px the links move into a Menu panel. `base` is "/" on pages other than home, so the section links lead back to it. */
 export function SiteNav({ base = "" }: { base?: "" | "/" }) {
-  const { hero, nav, services } = content;
+  const { hero, nav, services, products } = content;
+  const menus: Record<string, { label: string; href: string }[]> = {
+    "#services": services.groups.map((g) => ({ label: g.name, href: `/services#${g.id}` })),
+    "#products": products.categories.map((c) => ({ label: c.category, href: `/products#${categorySlug(c.category)}` })),
+  };
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -36,36 +40,31 @@ export function SiteNav({ base = "" }: { base?: "" | "/" }) {
           {hero.brand}
         </Link>
         <nav aria-label="Main navigation" className="site-links">
-          {nav.map((l) =>
-            l.href === "#services" ? (
-              // Services: hovering (or tabbing into) it opens a panel listing every service, by group
+          {nav.map((l) => {
+            const menu = menus[l.href];
+            if (!menu) {
+              return (
+                <Link key={l.href} href={`${base}${l.href}`}>
+                  {l.label}
+                </Link>
+              );
+            }
+            // Services and Products: hovering (or tabbing into) the link opens a short list of the main groups
+            return (
               <div key={l.href} className="site-drop">
                 <Link href={`${base}${l.href}`}>{l.label}</Link>
                 <div className="site-drop-panel">
-                  <div className="site-drop-card">
-                    {services.groups.map((g) => (
-                      <div key={g.id}>
-                        <Link href={`/services#${g.id}`} className="site-drop-group">
-                          {g.name}
-                        </Link>
-                        <ul>
-                          {g.items.map((item) => (
-                            <li key={item}>
-                              <Link href={`/services#${g.id}`}>{item}</Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                  <ul className="site-drop-card">
+                    {menu.map((m) => (
+                      <li key={m.href}>
+                        <Link href={m.href}>{m.label}</Link>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
-            ) : (
-              <Link key={l.href} href={`${base}${l.href}`}>
-                {l.label}
-              </Link>
-            ),
-          )}
+            );
+          })}
         </nav>
         {/* same button as the hero (WhatsApp); outside .site-links so the plain-link hover colour doesn't apply */}
         <div className="hidden lg:block">

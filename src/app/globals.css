@@ -89,7 +89,7 @@ body {
 .site-logo {
   transition: color 150ms ease;
 }
-/* Services dropdown (laptops only; .site-links is hidden below 1024px). The panel's top padding bridges the gap to the card. */
+/* Services and Products dropdowns (laptops only; .site-links is hidden below 1024px). The panel's top padding bridges the gap to the card. */
 .site-drop {
   position: relative;
 }
@@ -112,22 +112,16 @@ body {
   transition: opacity 150ms ease, visibility 0s;
 }
 .site-drop-card {
-  display: grid;
-  grid-template-columns: repeat(4, max-content);
-  gap: 8px 32px;
-  padding: 20px 24px;
+  display: flex;
+  min-width: 220px;
+  flex-direction: column;
+  padding: 10px 20px;
   border-radius: 22px;
   background: #fff;
   box-shadow: 0 0 0 1px rgba(11, 18, 21, 0.08), 0 16px 36px -24px rgba(11, 18, 21, 0.3);
-  font-weight: 400;
 }
 .site-links .site-drop-card a {
-  min-height: 36px;
   white-space: nowrap;
-}
-.site-links .site-drop-card .site-drop-group {
-  min-height: 32px;
-  font-weight: 600;
 }
 .site-row {
   display: flex;

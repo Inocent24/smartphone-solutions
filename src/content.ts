@@ -119,6 +119,9 @@ const categories: ProductCategory[] = [
   { category: "Software", items: ["Antivirus, 1 year"], whatsapp: orderMessage("Antivirus, 1 year") },
 ];
 
+// URL-safe id for a product category ("Chargers & cables" -> "chargers-cables"), used as its /products anchor.
+export const categorySlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export type Photo = { src: string; alt: string; w: number; h: number };
 
 // Owner-supplied product photos (Desktop/products, 2026-11-14), keyed by item name. Files live in public/products/.
