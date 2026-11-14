@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { content } from "@/content";
-import { ContactButton } from "@/components/ui/ContactButton";
 
-/** Floating header card: a strip of real shop details, then name, links and WhatsApp. Below 1024px the links move into a Menu panel. `base` is "/" on pages other than home, so the section links lead back to it. */
+/** Floating header card: a strip of real shop details, then name and links (the Contact us button lives on the hero only). Below 1024px the links move into a Menu panel. `base` is "/" on pages other than home, so the section links lead back to it. */
 export function SiteNav({ base = "" }: { base?: "" | "/" }) {
   const { hero, nav, contact } = content;
   const [open, setOpen] = useState(false);
@@ -50,9 +49,6 @@ export function SiteNav({ base = "" }: { base?: "" | "/" }) {
             </Link>
           ))}
         </nav>
-        <div className="site-cta">
-          <ContactButton label={hero.contactLabel} href={hero.contactHref} />
-        </div>
         <button type="button" className="site-menu-btn t-small" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((v) => !v)}>
           Menu
         </button>

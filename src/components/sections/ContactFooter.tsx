@@ -1,7 +1,6 @@
 import { content } from "@/content";
-import { ContactButton } from "@/components/ui/ContactButton";
 
-// Layout follows docs/reference/footer-fexion.avif: small label columns on top, a full-width wordmark,
+// Layout follows docs/reference/footer-fexion.avif: small label columns on top (wordmark removed 2026-11-14),
 // then a thin legal row. Content stays the shop's own (content.contact).
 const explore = [
   { label: "Home", href: "/" },
@@ -12,11 +11,11 @@ const explore = [
 
 export function ContactFooter() {
   const c = content.contact;
-  const label = "t-small mb-4 font-normal uppercase tracking-[0.12em] text-[#5D5F63]";
-  const link = "t-body inline-flex min-h-11 w-fit items-center text-[#232629] transition-colors duration-200 hover:text-[#3A0CA3]";
+  const label = "t-small mb-4 font-normal uppercase tracking-[0.12em] text-[#A9B3AE]";
+  const link = "t-body inline-flex min-h-11 w-fit items-center text-[#F7F9F8] transition-opacity duration-150 hover:opacity-70";
 
   return (
-    <footer id="contact" className="footer-glow relative isolate overflow-hidden bg-[#E4E1D8] text-[#232629]">
+    <footer id="contact" className="on-dark footer-glow relative isolate overflow-hidden bg-[#0B1215] text-[#F7F9F8]">
       <h2 className="sr-only">{c.heading}</h2>
 
       <div className="frame grid grid-cols-2 gap-x-6 gap-y-12 pt-[var(--gap-half)] md:grid-cols-[repeat(3,minmax(0,1fr))_auto] md:gap-x-10">
@@ -56,22 +55,21 @@ export function ContactFooter() {
         {/* Phones: the WhatsApp action leads, full width; from md it sits in the last column like the reference. */}
         <div className="order-first col-span-2 flex flex-col items-start md:order-none md:col-span-1">
           <h3 className={label}>Contact</h3>
-          <ContactButton label={c.whatsappLabel} href={c.whatsappHref} />
-          <p className="t-small mt-5 max-w-[18rem] text-[#3D4044]">{c.paymentNote}</p>
-          <p className="t-small mt-2 max-w-[18rem] font-medium text-[#3D4044]">{c.scamNote}</p>
+          {/* plain link: the button lives on the hero only */}
+          <a
+            href={c.whatsappHref}
+            target={c.whatsappHref.startsWith("http") ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            className={`${link} font-medium underline underline-offset-4`}
+          >
+            {c.whatsappLabel}
+          </a>
+          <p className="t-small mt-5 max-w-[18rem] text-[#C9D1CD]">{c.paymentNote}</p>
+          <p className="t-small mt-2 max-w-[18rem] font-medium text-[#C9D1CD]">{c.scamNote}</p>
         </div>
       </div>
 
-      {/* Wordmark: each line is sized to the footer width with container query units. */}
-      <p
-        aria-hidden="true"
-        className="frame footer-wordmark mt-20 select-none font-black uppercase leading-[0.82] text-[#0B1215] md:mt-28"
-      >
-        <span className="block">Smartphone</span>
-        <span className="block">Solutions</span>
-      </p>
-
-      <div className="frame t-small flex flex-col gap-2 pb-6 pt-8 text-[#3D4044] sm:flex-row sm:items-center sm:justify-between md:pb-8">
+      <div className="frame t-small mt-16 flex flex-col gap-2 pb-6 pt-8 text-[#C9D1CD] md:mt-24 sm:flex-row sm:items-center sm:justify-between md:pb-8">
         <p>Salima Town, Malawi</p>
         <p>© {new Date().getFullYear()} Smartphone Solutions</p>
       </div>

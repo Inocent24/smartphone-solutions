@@ -4,7 +4,7 @@
  *
  * Hard rule from the PRD: the shop does not sell mobile phones. Nothing in this file may present a phone as a product.
  * Anything the PRD does not give (WhatsApp number, hours, phone, email, product prices, photos) is left empty or
- * shown as "Ask for price" / "Ask for quote" until the owner confirms it.
+ * left blank until the owner confirms it.
  */
 
 // TODO(owner): the WhatsApp number is not in the PRD. Digits only with country code, e.g. "2659xxxxxxxx".
@@ -24,12 +24,12 @@ export function waLink(message: string): string {
 const GREETING = "Hello Smartphone Solutions";
 const quoteMessage = (service: string, askModel = false) =>
   `${GREETING}, I'd like a quote for: ${service}.${askModel ? " My phone model is: ___" : ""}`;
-const orderMessage = (item: string) => `${GREETING}, I'd like to order: ${item}. Please send me the price.`;
+export const orderMessage = (item: string) => `${GREETING}, I'd like to order: ${item}. Please send me the price.`;
 
 export type Service = {
   name: string;
   description: string;
-  /** null means "Ask for quote" */
+  /** null means no price is shown */
   price: string | null;
   /** PRD: prices must be confirmed by the owner before launch */
   confirmed: boolean;
@@ -109,12 +109,12 @@ export type ProductCategory = {
 };
 
 // The PRD says 11 launch items but names nine: chargers, cables, cases, protectors, laptop charger, 35W adapter,
-// headphones, AirPods, antivirus 1 yr. No prices are given, so every price reads "Ask for price".
-// Brand names are written as "compatible" until the owner confirms genuine stock.
+// headphones, AirPods, antivirus 1 yr. No prices are given, so none is shown.
+// Owner confirmed 2026-11-14 that the shop sells AirPods, so they are listed by name.
 const categories: ProductCategory[] = [
   { category: "Chargers & cables", items: ["Chargers", "Cables", "35W adapter"], whatsapp: orderMessage("Chargers and cables") },
   { category: "Protection", items: ["Cases", "Protectors"], whatsapp: orderMessage("Cases and protectors") },
-  { category: "Audio", items: ["Headphones", "AirPods-compatible earbuds"], whatsapp: orderMessage("Audio accessories") },
+  { category: "Audio", items: ["Headphones", "AirPods"], whatsapp: orderMessage("Audio accessories") },
   { category: "Computer", items: ["Laptop charger"], whatsapp: orderMessage("Laptop charger") },
   { category: "Software", items: ["Antivirus, 1 year"], whatsapp: orderMessage("Antivirus, 1 year") },
 ];
@@ -122,26 +122,31 @@ const categories: ProductCategory[] = [
 export type Photo = { src: string; alt: string; w: number; h: number };
 
 // Owner-supplied product photos (Desktop/products, 2026-11-14), keyed by item name. Files live in public/products/.
-// Headphones, 35W adapter and antivirus have no photo yet. The kit photo is a 20W charger, so it is not used for the 35W adapter.
+// 35W adapter and antivirus have no photo yet. The charger photos show 20W adapters, so none is used for the 35W adapter.
 const photo = (file: string, alt: string, w: number, h: number): Photo => ({ src: `/products/${file}.webp`, alt, w, h });
 export const productPhotos: Record<string, Photo> = {
-  Chargers: photo("chargers", "White USB-C wall charger with a charging cable", 680, 680),
+  Chargers: photo("charger-adapter", "White USB-C power adapter and USB-C to Lightning cable beside their boxes", 619, 1100),
+  Headphones: photo("headphones", "Black over-ear wireless headphones", 565, 800),
   Cables: photo("cables", "Braided USB-C charging cables", 877, 1100),
   Cases: photo("cases", "Phone cases in assorted colours laid out on a table", 900, 899),
   Protectors: photo("protectors", "Pack of tempered glass screen protectors", 564, 564),
-  "AirPods-compatible earbuds": photo("earbuds", "White wireless earbuds in an open charging case", 619, 1100),
+  AirPods: photo("earbuds", "AirPods in an open white charging case", 619, 1100),
   "Laptop charger": photo("laptop-charger", "Black laptop charger with power cable", 736, 589),
 };
 // extra shots used only as hero cards
 export const extraPhotos = {
   chargerKit: photo("charger-kit", "USB-C wall charger with a USB-C cable", 800, 800),
+  macbookCharger: photo("macbook-charger", "White laptop charger plugged into a laptop", 900, 900),
+  earbudsBlack: photo("earbuds-black", "Black wireless earbuds in a charging case with a battery display", 800, 1000),
+  chargerIphone: photo("charger-iphone", "White USB-C charger with a coiled cable", 800, 800),
+  chargerWhite: photo("charger-white", "White wall charger with USB-C and Lightning cables", 680, 680),
 };
 
 // The one photo shown on each landing-page category card.
 const categoryPhotos: Record<string, Photo> = {
   "Chargers & cables": productPhotos.Cables,
   Protection: productPhotos.Cases,
-  Audio: productPhotos["AirPods-compatible earbuds"],
+  Audio: productPhotos.AirPods,
   Computer: productPhotos["Laptop charger"],
 };
 
@@ -166,51 +171,66 @@ export const content = {
   hero: {
     brand: "Smartphone Solutions",
     headingLines: ["Phone and", "computer", "repairs"],
-    secondaryLabel: "Our services",
-    tagline: "Cracked screens, dead batteries and software faults. Send your phone model and the issue for a quote.",
-    contactLabel: "Chat on WhatsApp",
+    tagline: "Repairs, software installs, phone and computer accessories.",
+    contactLabel: "Contact us",
     contactHref: waLink(`${GREETING}, I have a question.`),
   },
 
-  // Marquee: name tiles (real service and catalogue names only) alternate with stills of parts rendered from our own 3D model.
-  // The renders show phone parts (repair, not a phone for sale). Files live in public/parts/.
-  marquee: {
-    row1: services.map((s) => s.name),
-    row2: categories.flatMap((c) => c.items),
-  },
-
-  parts: {
-    plateau: { src: "/parts/plateau.webp", alt: "Camera plateau with two lenses, rendered from our 3D phone model", w: 800, h: 405 },
-    board: { src: "/parts/board.webp", alt: "Logic board with its main chip, rendered from our 3D phone model", w: 800, h: 402 },
-    cells: { src: "/parts/cells.webp", alt: "Battery cell, rendered from our 3D phone model", w: 800, h: 941 },
-    display: { src: "/parts/display.webp", alt: "Display panel, rendered from our 3D phone model", w: 800, h: 628 },
-    spine: { src: "/parts/spine.webp", alt: "Hinge spine, rendered from our 3D phone model", w: 800, h: 134 },
+  // Two owner-supplied promo photos shown straight after the hero (replaced the marquee, 2026-11-14). Files in public/promo/.
+  promo: {
+    // Each photo is a WhatsApp link: headphones order, A3 printing quote.
+    // The headphones photo (owner-supplied, 2026-11-14) was padded to a square with its own white background.
+    photos: [
+      {
+        src: "/promo/headphones-on-phone.webp",
+        alt: "Man wearing over-ear wireless headphones, standing on a giant phone screen playing music",
+        w: 1000,
+        h: 1000,
+        label: "Order headphones on WhatsApp",
+        href: waLink(orderMessage("Headphones")),
+      },
+      {
+        src: "/promo/a3-art-paper.webp",
+        alt: "A3 colour printing on art paper: printed brochures on a stack of paper",
+        w: 1000,
+        h: 1000,
+        label: "Ask for an A3 printing quote on WhatsApp",
+        href: waLink(quoteMessage("A3 colour printing")),
+      },
+    ] satisfies (Photo & { label: string; href: string })[],
   },
 
   about: {
-    heading: "About",
-    body: "Smartphone Solutions is a phone and computer repair shop at Kariakoo Complex in Salima Town, Malawi. We also offer software services, printing and electronic accessories. We don't sell mobile phones, we fix them. Message us on WhatsApp or come to the counter.",
-    contactLabel: "Chat on WhatsApp",
-    contactHref: waLink(`${GREETING}, I have a question.`),
+    heading: "About us",
+    body: "Smartphone Solutions is a phone and computer repair shop at Kariakoo Complex in Salima Town, Malawi.",
     // Owner-supplied photo (2026-11-14). Illustrative only: we repair phones, we don't sell them.
     image: { src: "/about/duo-fold.webp", alt: "A folding phone shown from the back and opened flat", w: 1000, h: 1000 },
   },
 
   services: {
     heading: "Services",
-    askForQuote: "Ask for quote",
-    ctaLabel: "Ask on WhatsApp",
     items: services,
     // the four shown as cards on the landing page; every service is listed on /services
     featured: ["Phone repairs", "PC and laptop repair", "A3 colour printing", "Website design and hosting"],
     allLabel: "See all services",
     allHeading: "All services",
+    // Owner-supplied pictures for the /services groups (2026-11-14). Files in public/services/.
+    photos: {
+      repairs: { src: "/services/cracked-screens.webp", alt: "A laptop and a phone with cracked screens on a wooden desk", w: 1200, h: 676 },
+      software: { src: "/services/software-install.webp", alt: "A laptop with app icons streaming onto its screen during a software install", w: 736, h: 736 },
+    },
+    // groups for the /services page; every service name appears in exactly one group
+    groups: [
+      { id: "repairs", name: "Repairs", items: ["Phone repairs", "Flashing, firmware and supported unlocking", "PC and laptop repair"] },
+      { id: "software", name: "Software", items: ["Windows installation", "Microsoft Office", "Antivirus, including Kaspersky"] },
+      { id: "printing", name: "Printing", items: ["A3 colour printing", "A4 and A3 lamination"] },
+      { id: "websites", name: "Websites", items: ["Website design and hosting"] },
+    ],
   },
 
   products: {
     heading: "Products",
     ctaLabel: "Order on WhatsApp",
-    placeholderNote: "Ask for price",
     categories,
     photos: productPhotos,
     categoryPhotos,

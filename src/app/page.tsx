@@ -1,5 +1,5 @@
 import { HeroSection } from "@/components/sections/HeroSection";
-import { MarqueeSection } from "@/components/sections/MarqueeSection";
+import { PromoSection } from "@/components/sections/PromoSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ProductsSection } from "@/components/sections/ProductsSection";
@@ -9,9 +9,9 @@ import { ContactFooter } from "@/components/sections/ContactFooter";
 export default function Home() {
   return (
     <MotionProvider>
-    <main className="bg-[#F8F7F4]" style={{ overflowX: "clip" }}>
+    <main className="bg-[#F7F9F8]" style={{ overflowX: "clip" }}>
       <HeroSection />
-      <MarqueeSection />
+      <PromoSection />
       <AboutSection />
       <ServicesSection />
       <ProductsSection />

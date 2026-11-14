@@ -8,22 +8,22 @@ export function ProductsSection() {
   const p = content.products;
   const featured = p.featured.flatMap((name) => p.categories.filter((c) => c.category === name));
   return (
-    <section id="products" className="frame relative z-10 -mt-10 rounded-t-[40px] bg-[#F8F7F4] pb-[var(--gap-half)] pt-[calc(var(--gap-half)*1.4)]">
+    <section id="products" className="frame relative z-10 -mt-10 rounded-t-[40px] bg-[#E3EBE6] pb-[var(--gap-half)] pt-[calc(var(--gap-half)*1.4)]">
       <FadeIn>
         <h2 className="h2-display hero-heading">{p.heading}</h2>
       </FadeIn>
       <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:gap-4 lg:grid-cols-4">
-        {featured.map((cat) => {
+        {featured.map((cat, i) => {
           const href = waLink(cat.whatsapp);
           const img = p.categoryPhotos[cat.category];
           return (
-            <FadeIn as="li" key={cat.category} delay={0.05}>
+            <FadeIn as="li" key={cat.category} delay={i * 0.06}>
               <a
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 aria-label={`${cat.category}: ${p.ctaLabel}`}
-                className="group block aspect-[4/5] overflow-hidden rounded-[28px] bg-[#E4E1D8] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#6A00FA]"
+                className="group block aspect-[4/5] overflow-hidden rounded-[28px] transition-transform duration-150 ease-out active:scale-[0.98] bg-[#E3EBE6] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#047857]"
               >
                 {img && (
                   // eslint-disable-next-line @next/next/no-img-element -- static asset, sized by the card
@@ -34,7 +34,7 @@ export function ProductsSection() {
                     height={img.h}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover:scale-[1.04]"
                   />
                 )}
               </a>
@@ -45,7 +45,7 @@ export function ProductsSection() {
       <div className="mt-8 md:mt-10">
         <Link
           href="/products"
-          className="t-small inline-flex min-h-12 items-center rounded-full bg-[#3A0CA3] px-8 py-3 font-medium text-[#F8F7F4] transition-[opacity,transform] duration-150 hover:opacity-85 active:scale-[0.97]"
+          className="t-small inline-flex min-h-12 items-center rounded-none bg-[#047857] px-8 py-3 font-medium text-[#F7F9F8] transition-[opacity,transform] duration-150 hover:opacity-85 active:scale-[0.97]"
         >
           {p.allLabel}
         </Link>

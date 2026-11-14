@@ -8,12 +8,12 @@
 
 /* Page tokens: one frame, one section rhythm, five type sizes. */
 :root {
-  /* Backgrounds are Porcelain at three strengths: #f8f7f4 (page, service cards), #efede7 (part tiles), #e4e1d8 (Services, product cards, Contact, wall cards) */
-  --ground: #f8f7f4;
-  --ink: #3a0ca3; /* Royal Iris */
+  /* Backgrounds (cool white + sage, 2026-11-14) at three strengths: #f7f9f8 (page, service cards), #edf2ef (part tiles), #e3ebe6 (Services, product cards, Contact, wall cards) */
+  --ground: #f7f9f8;
+  --ink: #0b1215; /* Black (owner, 2026-11-14): all body text and links */
   --heading: #0b1215; /* Obsidian black: h1 and section h2s */
   /* Charcoal black #232629: subheadings and product names, always on Porcelain */
-  --tile: #6a00fa; /* Ultra Violet: never put this and Royal Iris on each other as text (1.7:1) */
+  --tile: #047857; /* Emerald (owner, 2026-11-14): button and accent colour; white text on it is 5.5:1 */
   --m: 20px; /* outer margin: 20px mobile, 40px from 768px */
   --gap-half: clamp(40px, 5vw, 80px); /* two of these meet between sections: 80-120px mobile, 120-160px desktop */
   /* the five sizes: h1 (fitted to the width in HeroSection), h2, title, body, small */
@@ -91,10 +91,12 @@ body {
   gap: 24px;
   padding: 8px 24px;
   border-bottom: 1px solid rgba(11, 18, 21, 0.08);
-  color: #3a0ca3;
+  color: #0b1215;
 }
-.site-util a {
-  transition: opacity 0.2s;
+.site-util a,
+.site-links a,
+.site-logo {
+  transition: opacity 150ms ease;
 }
 .site-row {
   display: flex;
@@ -112,14 +114,13 @@ body {
   text-transform: uppercase;
   color: var(--heading);
 }
-.site-links,
-.site-cta {
+.site-links {
   display: none;
 }
 .site-links {
   gap: 32px;
   font-weight: 500;
-  color: #3a0ca3;
+  color: #0b1215;
 }
 .site-links a {
   display: inline-flex;
@@ -129,11 +130,15 @@ body {
 .site-menu-btn {
   min-height: 44px;
   padding-inline: 18px;
-  border-radius: 999px;
-  background: #e4e1d8;
+  border-radius: 0;
+  background: #e3ebe6;
   color: var(--heading);
   font-weight: 500;
   cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.site-menu-btn:active {
+  transform: scale(0.97);
 }
 .site-panel {
   position: absolute;
@@ -148,7 +153,12 @@ body {
   background: #fff;
   box-shadow: 0 16px 36px -24px rgba(11, 18, 21, 0.3);
   font-weight: 500;
-  color: #3a0ca3;
+  color: #0b1215;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 .site-panel a {
   display: flex;
@@ -167,8 +177,7 @@ body {
   .site-logo {
     font-size: 1.75rem;
   }
-  .site-links,
-  .site-cta {
+  .site-links {
     display: flex;
   }
   .site-menu-btn,
@@ -177,10 +186,10 @@ body {
   }
 }
 
-/* Hero: headline left, three tile columns scrolling in opposite directions right. Stacked until the screen is landscape. */
+/* Hero: headline left, two tile columns scrolling in opposite directions right. Stacked until the screen is landscape. */
 .hero {
   --gap: 10px;
-  --col: calc((100vw - 2 * var(--m) - 2 * var(--gap)) / 3);
+  --col: calc((100vw - 2 * var(--m) - var(--gap)) / 2);
   --pitch: calc(var(--col) * 1.3125 + var(--gap));
   position: relative;
   display: flex;
@@ -192,7 +201,7 @@ body {
   position: relative;
   z-index: 5;
   margin-inline: var(--m);
-  animation: hdr-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hdr-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .hero-copy {
   position: relative;
@@ -226,26 +235,8 @@ body {
   gap: 12px 20px;
   margin-top: 14px;
 }
-.hero-link {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  color: var(--heading);
-}
-.hero-arrow {
-  display: inline-flex;
-  height: 32px;
-  width: 32px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: var(--heading);
-  color: #f8f7f4;
-}
 .hero-rise {
-  animation: rise 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
+  animation: rise 0.6s cubic-bezier(0.25, 1, 0.5, 1) both;
 }
 .hero-grid {
   position: relative;
@@ -274,10 +265,6 @@ body {
   margin-top: calc(var(--pitch) * -0.04);
   animation-name: col-up;
 }
-.m-col.c3 {
-  left: calc(2 * (var(--col) + var(--gap)));
-  margin-top: calc(var(--pitch) * -0.3);
-}
 .m-cell {
   display: flex;
   aspect-ratio: 1 / 1.3125;
@@ -287,41 +274,25 @@ body {
   overflow: hidden;
   border-radius: clamp(14px, 1.7vw, 22px);
 }
-.m-violet {
-  background: #6a00fa;
+/* About: cut exactly in half, corner to corner (top-right to bottom-left). A keyword direction makes the 50% line
+   pass through both corners at any section size. Page ground on the text side, Porcelain on the photo side. */
+.about-split {
+  background: linear-gradient(to bottom right, var(--ground) 50%, #e3ebe6 50%);
 }
-.m-iris {
-  background: #3a0ca3;
-}
-.m-stone,
-.m-part {
-  background: #e4e1d8;
-}
-.m-paper {
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #e4e1d8;
-}
-.m-char {
-  background: #232629;
-}
+
 .m-photo {
   overflow: hidden;
-  background: #e4e1d8;
+  background: #e3ebe6;
 }
 .m-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.m-part img {
-  max-height: 84%;
-  max-width: 84%;
-  object-fit: contain;
-}
 @media (min-width: 560px) and (min-aspect-ratio: 27/25) {
   .hero {
     --gap: 13px;
-    --col: min(16vw, 29svh);
+    --col: calc(min(24vw, 43.5svh) + 6.5px); /* 1.5x the old three-column tile, so two columns fill the same width */
     display: block;
   }
   .hero-hdr {
@@ -332,7 +303,7 @@ body {
     position: absolute;
     top: 50%;
     left: clamp(var(--m), 6.7vw, 86px);
-    width: calc(100vw - 3 * var(--col) - 2 * var(--gap) - 4.8vw - clamp(var(--m), 6.7vw, 86px) - 32px);
+    width: calc(100vw - 2 * var(--col) - var(--gap) - 4.8vw - clamp(var(--m), 6.7vw, 86px) - 32px);
     padding: 0;
     transform: translateY(calc(-50% + 40px));
   }
@@ -350,7 +321,7 @@ body {
     top: 0;
     right: 4.8vw;
     bottom: 0;
-    width: calc(3 * var(--col) + 2 * var(--gap));
+    width: calc(2 * var(--col) + var(--gap));
     margin: 0;
   }
 }
@@ -408,8 +379,7 @@ body {
 @media (hover: hover) {
   .site-util a:hover,
   .site-links a:hover,
-  .site-logo:hover,
-  .hero-link:hover {
+  .site-logo:hover {
     opacity: 0.7;
   }
 }
@@ -420,14 +390,19 @@ button:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
+/* dark sections (promo, services, footer): a light focus ring so keyboard focus stays visible */
+.on-dark a:focus-visible,
+.on-dark button:focus-visible {
+  outline-color: #f7f9f8;
+}
 
-/* ContactButton's inset Porcelain outline; on focus it moves outside the pill */
+/* ContactButton: thick obsidian-black ring outside the button with a small gap; on keyboard focus the ring turns emerald */
 .contact-btn {
-  outline: 2px solid #f8f7f4;
-  outline-offset: -3px;
+  outline: 3px solid #0b1215;
+  outline-offset: 3px;
 }
 .contact-btn:focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid #047857;
   outline-offset: 3px;
 }
 
@@ -441,15 +416,7 @@ html {
 }
 
 /* Footer (layout from docs/reference/footer-fexion.avif). */
-.footer-wordmark {
-  container-type: inline-size;
-  letter-spacing: -0.035em;
-}
-.footer-wordmark > span {
-  /* "SMARTPHONE" is the longer line; both lines share one size so they read as a block. Tuned to fill the frame. */
-  font-size: 15cqi;
-}
-/* Soft colour pooling under the wordmark, in the ContactButton gradient's hues. */
+/* Soft colour pooling along the bottom of the footer. */
 .footer-glow::before {
   content: "";
   position: absolute;
@@ -460,6 +427,6 @@ html {
   background:
     radial-gradient(40% 70% at 12% 85%, rgb(190 76 0 / 0.42), transparent 70%),
     radial-gradient(45% 80% at 48% 95%, rgb(182 0 168 / 0.4), transparent 70%),
-    radial-gradient(40% 70% at 82% 90%, rgb(106 0 250 / 0.32), transparent 70%);
+    radial-gradient(40% 70% at 82% 90%, rgb(4 120 87 / 0.32), transparent 70%);
   filter: blur(24px);
 }
