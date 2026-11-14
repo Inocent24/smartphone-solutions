@@ -87,7 +87,47 @@ body {
 }
 .site-links a,
 .site-logo {
-  transition: opacity 150ms ease;
+  transition: color 150ms ease;
+}
+/* Services dropdown (laptops only; .site-links is hidden below 1024px). The panel's top padding bridges the gap to the card. */
+.site-drop {
+  position: relative;
+}
+.site-drop-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 40;
+  padding-top: 12px;
+  transform: translateX(-50%);
+  /* hidden with a short delay so a pointer cutting diagonally from the link into the card doesn't close it */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 150ms ease 200ms, visibility 0s linear 350ms;
+}
+.site-drop:hover .site-drop-panel,
+.site-drop:focus-within .site-drop-panel {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 150ms ease, visibility 0s;
+}
+.site-drop-card {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 8px 32px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(11, 18, 21, 0.08), 0 16px 36px -24px rgba(11, 18, 21, 0.3);
+  font-weight: 400;
+}
+.site-links .site-drop-card a {
+  min-height: 36px;
+  white-space: nowrap;
+}
+.site-links .site-drop-card .site-drop-group {
+  min-height: 32px;
+  font-weight: 600;
 }
 .site-row {
   display: flex;
@@ -363,9 +403,10 @@ body {
   }
 }
 @media (hover: hover) {
+  /* clickable text turns the raspberry pink of the button arrow */
   .site-links a:hover,
   .site-logo:hover {
-    opacity: 0.7;
+    color: #e25098;
   }
 }
 

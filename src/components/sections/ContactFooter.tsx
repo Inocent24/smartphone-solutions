@@ -13,7 +13,7 @@ const explore = [
 export function ContactFooter() {
   const c = content.contact;
   const label = "t-small mb-4 font-normal uppercase tracking-[0.12em] text-[#A9B3AE]";
-  const link = "t-body inline-flex min-h-11 w-fit items-center text-[#F7F9F8] transition-opacity duration-150 hover:opacity-70";
+  const link = "t-body inline-flex min-h-11 w-fit items-center text-[#F7F9F8] transition-colors duration-150 hover:text-[#E25098]";
 
   return (
     <footer id="contact" className="on-dark footer-glow relative isolate overflow-hidden bg-[#0B1215] text-[#F7F9F8]">
