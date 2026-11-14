@@ -1,23 +1,42 @@
 import Link from "next/link";
-import { content } from "@/content";
+import { content, extraPhotos, type Photo } from "@/content";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { SiteNav } from "@/components/ui/SiteNav";
 
-type Tile = "violet" | "iris" | "stone" | "paper" | "char" | keyof typeof content.parts;
+// Owner's product photos fill the tiles (photo only, no words), between our own 3D part renders.
+const ph = content.products.photos;
+const PHOTOS = {
+  chargers: ph.Chargers,
+  cables: ph.Cables,
+  cases: ph.Cases,
+  protectors: ph.Protectors,
+  earbuds: ph["AirPods-compatible earbuds"],
+  laptop: ph["Laptop charger"],
+  kit: extraPhotos.chargerKit,
+} satisfies Record<string, Photo>;
+
+type Tile = keyof typeof PHOTOS | keyof typeof content.parts;
 
 // Three columns of five tiles. Each is rendered twice so the -50% scroll loops without a seam.
 const COLUMNS: { cls: string; tiles: Tile[] }[] = [
-  { cls: "c1", tiles: ["violet", "board", "plateau", "stone", "cells"] },
-  { cls: "c2", tiles: ["iris", "cells", "char", "board", "violet"] },
-  { cls: "c3", tiles: ["plateau", "paper", "iris", "cells", "stone"] },
+  { cls: "c1", tiles: ["cases", "board", "earbuds", "kit", "cells"] },
+  { cls: "c2", tiles: ["cables", "plateau", "protectors", "laptop", "chargers"] },
+  { cls: "c3", tiles: ["laptop", "cells", "cases", "board", "earbuds"] },
 ];
 
 function TileView({ tile }: { tile: Tile }) {
-  if (tile === "violet" || tile === "iris" || tile === "stone" || tile === "paper" || tile === "char") return <div className={`m-cell m-${tile}`} />;
+  if (tile in PHOTOS)
+    return (
+      <div className="m-cell m-photo">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, decorative */}
+        <img src={PHOTOS[tile as keyof typeof PHOTOS].src} alt="" decoding="async" />
+      </div>
+    );
+  const part = content.parts[tile as keyof typeof content.parts];
   return (
     <div className="m-cell m-part">
       {/* eslint-disable-next-line @next/next/no-img-element -- static export, decorative */}
-      <img src={content.parts[tile].src} alt="" decoding="async" />
+      <img src={part.src} alt="" decoding="async" />
     </div>
   );
 }

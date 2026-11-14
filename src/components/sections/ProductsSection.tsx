@@ -2,14 +2,8 @@ import Link from "next/link";
 import { content, waLink } from "@/content";
 import { FadeIn } from "@/components/ui/FadeIn";
 
-// one colour per card; titles are Charcoal only on Porcelain, because Charcoal is unreadable on the darker cards
-const CARD_STYLES = [
-  { card: "bg-[#3A0CA3] text-[#F8F7F4]", title: "", link: "" },
-  { card: "bg-[#6A00FA] text-[#F8F7F4]", title: "", link: "" },
-  { card: "bg-[#E4E1D8] text-[#3A0CA3]", title: "text-[#232629]", link: "text-[#6A00FA]" },
-  { card: "bg-[#232629] text-[#F8F7F4]", title: "", link: "" },
-];
-
+// Cards are photo only (owner's call, 2026-11-14): no visible words. The whole card is the WhatsApp order link,
+// and its name comes from aria-label so screen readers still hear the category.
 export function ProductsSection() {
   const p = content.products;
   const featured = p.featured.flatMap((name) => p.categories.filter((c) => c.category === name));
@@ -18,26 +12,32 @@ export function ProductsSection() {
       <FadeIn>
         <h2 className="h2-display hero-heading">{p.heading}</h2>
       </FadeIn>
-      <ul className="mt-10 grid auto-rows-fr gap-3 sm:grid-cols-2 md:mt-14 md:gap-4 lg:grid-cols-4">
-        {featured.map((cat, i) => {
+      <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:gap-4 lg:grid-cols-4">
+        {featured.map((cat) => {
           const href = waLink(cat.whatsapp);
-          const style = CARD_STYLES[i % CARD_STYLES.length];
+          const img = p.categoryPhotos[cat.category];
           return (
-            <FadeIn as="li" key={cat.category} delay={0.05} className={`flex flex-col gap-3 rounded-[28px] p-6 md:p-8 ${style.card}`}>
-              <h3 className={`t-title font-medium ${style.title}`}>{cat.category}</h3>
-              <p className={`t-body ${style.title}`}>{cat.items.join(", ")}</p>
-              {/* pushed to the bottom so prices and links line up across a row */}
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-4">
-                <p className="t-body font-medium">{p.placeholderNote}</p>
-                <a
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className={`t-small inline-flex min-h-11 items-center whitespace-nowrap font-medium underline underline-offset-4 transition-opacity duration-200 hover:opacity-70 ${style.link}`}
-                >
-                  {p.ctaLabel}
-                </a>
-              </div>
+            <FadeIn as="li" key={cat.category} delay={0.05}>
+              <a
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                aria-label={`${cat.category}: ${p.ctaLabel}`}
+                className="group block aspect-[4/5] overflow-hidden rounded-[28px] bg-[#E4E1D8] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#6A00FA]"
+              >
+                {img && (
+                  // eslint-disable-next-line @next/next/no-img-element -- static asset, sized by the card
+                  <img
+                    src={img.src}
+                    alt=""
+                    width={img.w}
+                    height={img.h}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                )}
+              </a>
             </FadeIn>
           );
         })}

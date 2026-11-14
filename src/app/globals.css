@@ -304,6 +304,15 @@ body {
 .m-char {
   background: #232629;
 }
+.m-photo {
+  overflow: hidden;
+  background: #e4e1d8;
+}
+.m-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .m-part img {
   max-height: 84%;
   max-width: 84%;
@@ -429,4 +438,28 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Footer (layout from docs/reference/footer-fexion.avif). */
+.footer-wordmark {
+  container-type: inline-size;
+  letter-spacing: -0.035em;
+}
+.footer-wordmark > span {
+  /* "SMARTPHONE" is the longer line; both lines share one size so they read as a block. Tuned to fill the frame. */
+  font-size: 15cqi;
+}
+/* Soft colour pooling under the wordmark, in the ContactButton gradient's hues. */
+.footer-glow::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -18% -10%;
+  height: 70%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 70% at 12% 85%, rgb(190 76 0 / 0.42), transparent 70%),
+    radial-gradient(45% 80% at 48% 95%, rgb(182 0 168 / 0.4), transparent 70%),
+    radial-gradient(40% 70% at 82% 90%, rgb(106 0 250 / 0.32), transparent 70%);
+  filter: blur(24px);
 }

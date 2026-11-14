@@ -5,7 +5,7 @@ import { ContactButton } from "@/components/ui/ContactButton";
 
 export function AboutSection() {
   const a = content.about;
-  const part = content.parts.plateau;
+  const img = a.image;
   return (
     <section id="about" className="frame section-pad" style={{ overflow: "clip" }}>
       <FadeIn delay={0} y={40}>
@@ -17,8 +17,9 @@ export function AboutSection() {
           <ContactButton label={a.contactLabel} href={a.contactHref} />
         </div>
         <FadeIn delay={0.15} x={40} y={0} className="md:col-span-5">
+          {/* multiply drops the photo's white backdrop into the Porcelain page ground */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={part.src} alt={part.alt} width={part.w} height={part.h} loading="lazy" decoding="async" className="w-full" />
+          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="w-full mix-blend-multiply" />
         </FadeIn>
       </div>
     </section>

@@ -119,6 +119,32 @@ const categories: ProductCategory[] = [
   { category: "Software", items: ["Antivirus, 1 year"], whatsapp: orderMessage("Antivirus, 1 year") },
 ];
 
+export type Photo = { src: string; alt: string; w: number; h: number };
+
+// Owner-supplied product photos (Desktop/products, 2026-11-14), keyed by item name. Files live in public/products/.
+// Headphones, 35W adapter and antivirus have no photo yet. The kit photo is a 20W charger, so it is not used for the 35W adapter.
+const photo = (file: string, alt: string, w: number, h: number): Photo => ({ src: `/products/${file}.webp`, alt, w, h });
+export const productPhotos: Record<string, Photo> = {
+  Chargers: photo("chargers", "White USB-C wall charger with a charging cable", 680, 680),
+  Cables: photo("cables", "Braided USB-C charging cables", 877, 1100),
+  Cases: photo("cases", "Phone cases in assorted colours laid out on a table", 900, 899),
+  Protectors: photo("protectors", "Pack of tempered glass screen protectors", 564, 564),
+  "AirPods-compatible earbuds": photo("earbuds", "White wireless earbuds in an open charging case", 619, 1100),
+  "Laptop charger": photo("laptop-charger", "Black laptop charger with power cable", 736, 589),
+};
+// extra shots used only as hero cards
+export const extraPhotos = {
+  chargerKit: photo("charger-kit", "USB-C wall charger with a USB-C cable", 800, 800),
+};
+
+// The one photo shown on each landing-page category card.
+const categoryPhotos: Record<string, Photo> = {
+  "Chargers & cables": productPhotos.Cables,
+  Protection: productPhotos.Cases,
+  Audio: productPhotos["AirPods-compatible earbuds"],
+  Computer: productPhotos["Laptop charger"],
+};
+
 export const content = {
   meta: {
     title: "Smartphone Solutions",
@@ -139,7 +165,7 @@ export const content = {
 
   hero: {
     brand: "Smartphone Solutions",
-    headingLines: ["Phone and", "computer", "repairs", "in Salima"],
+    headingLines: ["Phone and", "computer", "repairs"],
     secondaryLabel: "Our services",
     tagline: "Cracked screens, dead batteries and software faults. Send your phone model and the issue for a quote.",
     contactLabel: "Chat on WhatsApp",
@@ -166,6 +192,8 @@ export const content = {
     body: "Smartphone Solutions is a phone and computer repair shop at Kariakoo Complex in Salima Town, Malawi. We also offer software services, printing and electronic accessories. We don't sell mobile phones, we fix them. Message us on WhatsApp or come to the counter.",
     contactLabel: "Chat on WhatsApp",
     contactHref: waLink(`${GREETING}, I have a question.`),
+    // Owner-supplied photo (2026-11-14). Illustrative only: we repair phones, we don't sell them.
+    image: { src: "/about/duo-fold.webp", alt: "A folding phone shown from the back and opened flat", w: 1000, h: 1000 },
   },
 
   services: {
@@ -184,6 +212,8 @@ export const content = {
     ctaLabel: "Order on WhatsApp",
     placeholderNote: "Ask for price",
     categories,
+    photos: productPhotos,
+    categoryPhotos,
     // the four shown as cards on the landing page; every product is listed on /products
     featured: ["Chargers & cables", "Protection", "Audio", "Computer"],
     allLabel: "See all products",

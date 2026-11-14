@@ -22,17 +22,25 @@ export default function ProductsPage() {
         <ul className="mt-8 pb-[var(--gap-half)] md:mt-12">
           {rows.map((row, i) => {
             const href = waLink(row.whatsapp);
+            const img = p.photos[row.name];
             return (
               <li
                 key={row.name}
-                className="grid gap-4 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10 md:py-10"
+                className="grid grid-cols-[72px_minmax(0,1fr)] items-center gap-x-5 gap-y-4 py-8 md:grid-cols-[112px_minmax(0,1fr)_auto] md:gap-x-10 md:py-10"
                 style={i > 0 ? { borderTop: "1px solid rgba(58, 12, 163, 0.18)" } : undefined}
               >
+                {/* Porcelain tile keeps names aligned; items without a photo yet show the empty tile */}
+                <div className="aspect-square overflow-hidden rounded-2xl bg-[#E4E1D8]">
+                  {img && (
+                    // eslint-disable-next-line @next/next/no-img-element -- static asset
+                    <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                  )}
+                </div>
                 <div className="flex min-w-0 flex-col gap-2">
                   <h2 className="t-title font-medium text-[#232629]">{row.name}</h2>
                   <p className="t-body">{row.category}</p>
                 </div>
-                <div className="flex items-center justify-between gap-8 md:justify-end md:gap-12">
+                <div className="col-span-2 flex items-center justify-between gap-8 md:col-span-1 md:justify-end md:gap-12">
                   <p className="t-body min-w-36 font-medium md:text-right">{p.placeholderNote}</p>
                   <a
                     href={href}
