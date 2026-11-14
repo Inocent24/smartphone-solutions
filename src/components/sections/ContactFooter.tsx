@@ -36,7 +36,7 @@ export function ContactFooter() {
           <h3 className={label}>Visit</h3>
           <p className="t-body max-w-[16rem] pb-2">{c.address}</p>
           <a href={c.mapsHref} target="_blank" rel="noopener noreferrer" className={link}>
-            Maps code {c.mapsCode}
+            {c.mapsLabel}
           </a>
           <a href={c.reviewHref} target="_blank" rel="noopener noreferrer" className={link}>
             {c.reviewLabel}
