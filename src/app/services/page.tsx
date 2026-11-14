@@ -47,7 +47,7 @@ export default function ServicesPage() {
             <a
               key={g.id}
               href={`#${g.id}`}
-              className="t-small inline-flex min-h-11 shrink-0 items-center whitespace-nowrap bg-[#E3EBE6] px-4 font-medium transition-[background-color,color,transform] duration-150 ease-out hover:bg-[#0B1215] hover:text-[#F7F9F8] active:scale-[0.97]"
+              className="t-small inline-flex min-h-11 shrink-0 items-center whitespace-nowrap bg-[#E3EBE6] px-4 font-medium transition-[background-color,color,transform] duration-150 ease-out hover:bg-[#E25098] hover:text-[#0B1215] active:scale-[0.97]"
             >
               {g.name}
             </a>

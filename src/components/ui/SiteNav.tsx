@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { content } from "@/content";
 
-/** Floating header card: a strip of real shop details, then name and links (the Contact us button lives on the hero only). Below 1024px the links move into a Menu panel. `base` is "/" on pages other than home, so the section links lead back to it. */
+/** Floating header card: name and links (address and review links live in the footer, top strip removed 2026-11-14) (the Contact us button lives on the hero only). Below 1024px the links move into a Menu panel. `base` is "/" on pages other than home, so the section links lead back to it. */
 export function SiteNav({ base = "" }: { base?: "" | "/" }) {
-  const { hero, nav, contact } = content;
+  const { hero, nav } = content;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -30,14 +30,6 @@ export function SiteNav({ base = "" }: { base?: "" | "/" }) {
 
   return (
     <header ref={rootRef} className="site-hdr">
-      <div className="site-util t-small">
-        <a href={contact.mapsHref} target="_blank" rel="noopener noreferrer">
-          {contact.address}
-        </a>
-        <a href={contact.reviewHref} target="_blank" rel="noopener noreferrer">
-          {contact.reviewLabel}
-        </a>
-      </div>
       <div className="site-row">
         <Link href={base ? "/" : "#top"} className="site-logo">
           {hero.brand}

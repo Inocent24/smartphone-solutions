@@ -29,7 +29,7 @@ export function ShopGrid() {
                 aria-pressed={on}
                 onClick={() => setActive(t)}
                 className={`t-small min-h-11 shrink-0 whitespace-nowrap px-4 font-medium transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
-                  on ? "bg-[#0B1215] text-[#F7F9F8]" : "bg-[#E3EBE6] text-[#0B1215]"
+                  on ? "bg-[#0B1215] text-[#F7F9F8]" : "bg-[#E3EBE6] text-[#0B1215] hover:bg-[#E25098] hover:text-[#0B1215]"
                 }`}
               >
                 {t}

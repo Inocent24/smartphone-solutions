@@ -85,15 +85,6 @@ body {
   background: #fff;
   box-shadow: 0 0 0 1px rgba(11, 18, 21, 0.08), 0 16px 36px -24px rgba(11, 18, 21, 0.3);
 }
-.site-util {
-  display: none;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 8px 24px;
-  border-bottom: 1px solid rgba(11, 18, 21, 0.08);
-  color: #0b1215;
-}
-.site-util a,
 .site-links a,
 .site-logo {
   transition: opacity 150ms ease;
@@ -164,11 +155,6 @@ body {
   display: flex;
   min-height: 44px;
   align-items: center;
-}
-@media (min-width: 768px) and (min-height: 500px) {
-  .site-util {
-    display: flex;
-  }
 }
 @media (min-width: 1024px) {
   .site-row {
@@ -377,7 +363,6 @@ body {
   }
 }
 @media (hover: hover) {
-  .site-util a:hover,
   .site-links a:hover,
   .site-logo:hover {
     opacity: 0.7;

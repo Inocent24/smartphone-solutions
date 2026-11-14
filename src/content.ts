@@ -171,7 +171,7 @@ export const content = {
     { label: "Services", href: "#services" },
     { label: "Products", href: "#products" },
     { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact us", href: "#contact" },
   ],
 
   hero: {
