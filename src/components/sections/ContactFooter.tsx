@@ -1,4 +1,5 @@
 import { content } from "@/content";
+import { LiveProjectButton } from "@/components/ui/LiveProjectButton";
 
 // Layout follows docs/reference/footer-fexion.avif: small label columns on top (wordmark removed 2026-11-14),
 // then a thin legal row. Content stays the shop's own (content.contact).
@@ -35,9 +36,10 @@ export function ContactFooter() {
         <div className="flex flex-col">
           <h3 className={label}>Visit</h3>
           <p className="t-body max-w-[16rem] pb-2">{c.address}</p>
-          <a href={c.mapsHref} target="_blank" rel="noopener noreferrer" className={link}>
-            {c.mapsLabel}
-          </a>
+          {/* same emerald button as the rest of the site (pink on hover) */}
+          <div className="pb-2">
+            <LiveProjectButton label={c.mapsLabel} href={c.mapsHref} />
+          </div>
           <a href={c.reviewHref} target="_blank" rel="noopener noreferrer" className={link}>
             {c.reviewLabel}
           </a>
