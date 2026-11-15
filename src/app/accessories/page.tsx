@@ -7,7 +7,7 @@ import { ContactFooter } from "@/components/sections/ContactFooter";
 export const metadata: Metadata = {
   title: content.products.allHeading,
   description: content.meta.productsDescription,
-  ...(siteUrl ? { alternates: { canonical: "/products" } } : {}),
+  ...(siteUrl ? { alternates: { canonical: "/accessories" } } : {}),
   openGraph: { title: content.products.allHeading, description: content.meta.productsDescription },
 };
 

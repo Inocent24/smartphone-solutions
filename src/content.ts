@@ -61,14 +61,14 @@ const services: Service[] = [
   {
     name: "Windows installation",
     description: "A fresh Windows installation for your PC or laptop.",
-    price: "MWK 50,000",
+    price: null, // owner asked for no prices on the site (2026-11-15); was MWK 50,000
     confirmed: false,
     whatsapp: quoteMessage("Windows installation"),
   },
   {
     name: "Microsoft Office",
     description: "Microsoft Office installed and set up on your computer.",
-    price: "MWK 40,000",
+    price: null, // owner asked for no prices on the site (2026-11-15); was MWK 40,000
     confirmed: false,
     whatsapp: quoteMessage("Microsoft Office"),
   },
@@ -119,7 +119,7 @@ const categories: ProductCategory[] = [
   { category: "Software", items: ["Antivirus, 1 year"], whatsapp: orderMessage("Antivirus, 1 year") },
 ];
 
-// URL-safe id for a product category ("Chargers & cables" -> "chargers-cables"), used as its /products anchor.
+// URL-safe id for a product category ("Chargers & cables" -> "chargers-cables"), used as its /accessories anchor.
 export const categorySlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export type Photo = { src: string; alt: string; w: number; h: number };
@@ -172,7 +172,7 @@ export const content = {
   nav: [
     { label: "Home", href: "#top" },
     { label: "Services", href: "#services" },
-    { label: "Products", href: "#products" },
+    { label: "Accessories", href: "#accessories" },
     { label: "About", href: "#about" },
   ],
 
@@ -237,19 +237,20 @@ export const content = {
   },
 
   products: {
-    heading: "Products",
+    heading: "Accessories",
     ctaLabel: "Order on WhatsApp",
     categories,
     photos: productPhotos,
     categoryPhotos,
-    // the four shown as cards on the landing page; every product is listed on /products
+    // the four shown as cards on the landing page; every product is listed on /accessories
     featured: ["Chargers & cables", "Protection", "Audio", "Computer"],
-    allLabel: "See all products",
+    allLabel: "See all accessories",
     allHeading: "Smartphone Solutions Shop",
   },
 
   contact: {
-    heading: "Contact",
+    // screen-reader-only footer heading; not "Contact", which the visible Contact column already says (ui-ux-pro-max review, 2026-11-15)
+    heading: "Visit and contact us",
     address: "Kariakoo Complex, Salima Town, Malawi",
     mapsCode: "6F64+RCJ",
     mapsLabel: "Find us",

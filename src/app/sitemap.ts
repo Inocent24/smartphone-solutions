@@ -3,7 +3,7 @@ import { siteUrl } from "@/content";
 
 export const dynamic = "force-static";
 
-const routes = ["/", "/services", "/products"];
+const routes = ["/", "/services", "/accessories"];
 
 // Sitemap entries must be absolute URLs, so the list stays empty until siteUrl is set in content.ts.
 export default function sitemap(): MetadataRoute.Sitemap {

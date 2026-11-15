@@ -17,7 +17,8 @@
   --m: 20px; /* outer margin: 20px mobile, 40px from 768px */
   --gap-half: clamp(40px, 5vw, 80px); /* two of these meet between sections: 80-120px mobile, 120-160px desktop */
   /* the five sizes: h1 (fitted to the width in HeroSection), h2, title, body, small */
-  --fs-h2: clamp(3rem, 8vw, 7rem);
+  /* 72px on laptops (was 112px): section titles support the hero heading instead of competing with it (impeccable critique, 2026-11-15); same scale as the /services group titles */
+  --fs-h2: clamp(2.5rem, 6vw, 4.5rem);
   --fs-title: clamp(1.5rem, 2.4vw, 2.25rem);
   --fs-body: 1.125rem;
   --fs-small: 1rem;
@@ -89,7 +90,7 @@ body {
 .site-logo {
   transition: color 150ms ease;
 }
-/* Services and Products dropdowns (laptops only; .site-links is hidden below 1024px). The panel's top padding bridges the gap to the card. */
+/* Services and Accessories dropdowns (laptops only; .site-links is hidden below 1024px). The panel's top padding bridges the gap to the card. */
 .site-drop {
   position: relative;
 }
@@ -152,6 +153,14 @@ body {
   min-height: 44px;
   align-items: center;
 }
+/* current page: emerald with an underline, so it is not shown by colour alone (impeccable critique, 2026-11-15) */
+.site-links a[aria-current="page"],
+.site-panel a[aria-current="page"] {
+  color: #047857;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 .site-menu-btn {
   min-height: 44px;
   padding-inline: 18px;
@@ -199,6 +208,8 @@ body {
   }
   .site-links {
     display: flex;
+    /* links sit on the right, next to the Contact us button, instead of floating in the middle (owner, 2026-11-15) */
+    margin-left: auto;
   }
   .site-menu-btn,
   .site-panel {

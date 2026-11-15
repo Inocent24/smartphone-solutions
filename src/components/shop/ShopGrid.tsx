@@ -19,7 +19,7 @@ export function ShopGrid() {
     <div className="pb-[var(--gap-half)]">
       {/* sticky so the categories stay one tap away while scrolling a long list */}
       <div className="sticky top-0 z-20 bg-[#F7F9F8] py-3">
-        <div role="toolbar" aria-label="Product categories" className="frame flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div role="toolbar" aria-label="Accessory categories" className="frame flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {tabs.map((t) => {
             const on = t === active;
             return (
@@ -43,9 +43,11 @@ export function ShopGrid() {
       <div className="frame mt-6 flex flex-col gap-14 md:mt-10 md:gap-20 lg:grid lg:grid-cols-12 lg:gap-x-4 lg:gap-y-20">
         {shown.map((cat) => {
           const n = cat.items.length;
-          const single = n === 1;
-          const span = n >= 3 || shown.length === 1 ? "lg:col-span-12" : "lg:col-span-6";
-          const cols = single ? "grid-cols-1" : n === 2 ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-2" : "grid-cols-2 md:grid-cols-3";
+          // laptops: every tile is a quarter of the page wide (impeccable critique, 2026-11-15) — 3+ items take a full row
+          // of four; 1-2 items take half a row as two quarter-width columns, so two small categories share a row
+          const full = n >= 3 || shown.length === 1;
+          const span = full ? "lg:col-span-12" : "lg:col-span-6";
+          const cols = full ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-2";
           return (
             <section key={cat.category} id={categorySlug(cat.category)} aria-labelledby={`cat-${cat.category}`} className={`scroll-mt-24 ${span}`}>
               <h2 id={`cat-${cat.category}`} className="t-title font-medium">
@@ -55,26 +57,24 @@ export function ShopGrid() {
                 {cat.items.map((name) => {
                   const img = p.photos[name];
                   return (
-                    <li
-                      key={name}
-                      // one item: a wide tile, photo left and details right, instead of a lone half-width square
-                      className={single ? "grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-4 md:gap-6" : "flex flex-col"}
-                    >
+                    // every item uses the same tile, single items included (impeccable critique, 2026-11-15)
+                    <li key={name} className="flex flex-col">
                       {img ? (
                         <div className="aspect-square overflow-hidden rounded-[20px] bg-white p-3 md:p-4">
                           {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
                           <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="h-full w-full object-contain" />
                         </div>
                       ) : (
-                        // no photo yet: the item's name set large on charcoal, never a stand-in picture
-                        <div className="flex aspect-square items-end rounded-[20px] bg-[#232629] p-4 md:p-5">
-                          <span aria-hidden className="text-[clamp(1.25rem,5vw,2.25rem)] font-black uppercase leading-[0.95] tracking-[-0.02em] text-[#F7F9F8]">
+                        // no photo yet: the same white tile as the photos, with the item's name in it, never a stand-in picture
+                        // (was a dark charcoal block that read as a placeholder; impeccable critique, 2026-11-15)
+                        <div className="flex aspect-square items-center justify-center rounded-[20px] bg-white p-4 text-center md:p-6">
+                          <span aria-hidden className="text-[clamp(1.125rem,2vw,1.75rem)] font-black uppercase leading-[0.95] tracking-[-0.02em] text-[#232629]">
                             {name}
                           </span>
                         </div>
                       )}
                       {/* name only (owner's call, 2026-11-14): no price note, no order button */}
-                      <h3 className={`font-medium leading-snug ${single ? "t-title" : "t-body mt-3"}`}>{name}</h3>
+                      <h3 className="t-body mt-3 font-medium leading-snug">{name}</h3>
                     </li>
                   );
                 })}

@@ -8,7 +8,7 @@ export function ProductsSection() {
   const p = content.products;
   const featured = p.featured.flatMap((name) => p.categories.filter((c) => c.category === name));
   return (
-    <section id="products" className="frame relative z-10 -mt-10 rounded-t-[40px] bg-[#E3EBE6] pb-[var(--gap-half)] pt-[calc(var(--gap-half)*1.4)]">
+    <section id="accessories" className="frame relative z-10 -mt-10 rounded-t-[40px] bg-[#E3EBE6] pb-[var(--gap-half)] pt-[calc(var(--gap-half)*1.4)]">
       <FadeIn>
         <h2 className="h2-display hero-heading">{p.heading}</h2>
       </FadeIn>
@@ -44,7 +44,7 @@ export function ProductsSection() {
       </ul>
       <div className="mt-8 md:mt-10">
         <Link
-          href="/products"
+          href="/accessories"
           className="t-small inline-flex min-h-12 items-center rounded-none bg-[#047857] px-8 py-3 font-medium text-[#F7F9F8] transition-[background-color,color,transform] duration-150 hover:bg-[#E25098] hover:text-[#0B1215] active:scale-[0.97]"
         >
           {p.allLabel}

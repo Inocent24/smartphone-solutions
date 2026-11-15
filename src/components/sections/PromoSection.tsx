@@ -5,7 +5,8 @@ import { FadeIn } from "@/components/ui/FadeIn";
 export function PromoSection() {
   return (
     <section aria-label="Featured" className="on-dark frame section-pad rounded-t-[40px] bg-[#0B1215]">
-      <div className="grid gap-3 md:grid-cols-2 md:gap-4">
+      {/* capped at ~490px per photo and centred, so two adverts no longer fill a laptop screen (impeccable critique, 2026-11-15) */}
+      <div className="mx-auto grid max-w-[1000px] gap-3 md:grid-cols-2 md:gap-4">
         {content.promo.photos.map((img, i) => (
           <FadeIn key={img.src} delay={i * 0.1} y={30}>
             <a

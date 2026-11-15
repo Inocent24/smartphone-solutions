@@ -6,7 +6,7 @@ import { LiveProjectButton } from "@/components/ui/LiveProjectButton";
 const explore = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Products", href: "/products" },
+  { label: "Accessories", href: "/accessories" },
   { label: "About", href: "/#about" },
 ];
 

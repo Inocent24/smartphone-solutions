@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { content, categorySlug } from "@/content";
 import { ContactButton } from "@/components/ui/ContactButton";
@@ -10,8 +11,12 @@ export function SiteNav({ base = "" }: { base?: "" | "/" }) {
   const { hero, nav, services, products } = content;
   const menus: Record<string, { label: string; href: string }[]> = {
     "#services": services.groups.map((g) => ({ label: g.name, href: `/services#${g.id}` })),
-    "#products": products.categories.map((c) => ({ label: c.category, href: `/products#${categorySlug(c.category)}` })),
+    "#accessories": products.categories.map((c) => ({ label: c.category, href: `/accessories#${categorySlug(c.category)}` })),
   };
+  // "you are here": the nav entry for the current page (impeccable critique, 2026-11-15). The home page counts as Home.
+  const pathname = usePathname();
+  const current = pathname?.startsWith("/services") ? "#services" : pathname?.startsWith("/accessories") ? "#accessories" : pathname === "/" ? "#top" : null;
+  const here = (href: string) => (href === current ? ({ "aria-current": "page" } as const) : {});
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -44,15 +49,17 @@ export function SiteNav({ base = "" }: { base?: "" | "/" }) {
             const menu = menus[l.href];
             if (!menu) {
               return (
-                <Link key={l.href} href={`${base}${l.href}`}>
+                <Link key={l.href} href={`${base}${l.href}`} {...here(l.href)}>
                   {l.label}
                 </Link>
               );
             }
-            // Services and Products: hovering (or tabbing into) the link opens a short list of the main groups
+            // Services and Accessories: hovering (or tabbing into) the link opens a short list of the main groups
             return (
               <div key={l.href} className="site-drop">
-                <Link href={`${base}${l.href}`}>{l.label}</Link>
+                <Link href={`${base}${l.href}`} {...here(l.href)}>
+                  {l.label}
+                </Link>
                 <div className="site-drop-panel">
                   <ul className="site-drop-card">
                     {menu.map((m) => (
@@ -77,7 +84,7 @@ export function SiteNav({ base = "" }: { base?: "" | "/" }) {
       {open && (
         <div id="site-menu" ref={panelRef} className="site-panel">
           {nav.map((l) => (
-            <Link key={l.href} href={`${base}${l.href}`} onClick={() => setOpen(false)}>
+            <Link key={l.href} href={`${base}${l.href}`} onClick={() => setOpen(false)} {...here(l.href)}>
               {l.label}
             </Link>
           ))}
