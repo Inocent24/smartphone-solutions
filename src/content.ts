@@ -178,7 +178,7 @@ export const content = {
 
   hero: {
     brand: "Smartphone Solutions",
-    headingLines: ["Phone and", "computer", "repairs"],
+    headingLines: ["Phone &", "computer", "repairs"],
     tagline: "Repairs, software installs, phone and computer accessories.",
     contactLabel: "Contact us",
     contactHref: waLink(`${GREETING}, I have a question.`),
