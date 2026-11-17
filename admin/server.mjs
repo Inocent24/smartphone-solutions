@@ -173,6 +173,9 @@ async function writeAuth(username, password) {
   const salt = crypto.randomBytes(16);
   const hash = await scrypt(password, salt);
   const creds = { username, salt: salt.toString("hex"), hash: hash.toString("hex"), created: new Date().toISOString() };
+  // keep the name shown in the dashboard corner when the password changes
+  const prev = await readAuth();
+  if (prev && typeof prev.displayName === "string") creds.displayName = prev.displayName;
   const tmp = `${AUTH_FILE}.${process.pid}.${Date.now()}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(creds, null, 2) + "\n", { mode: 0o600 });
   await fs.chmod(tmp, 0o600);
@@ -320,7 +323,10 @@ async function pageRoutes(req, res, url, creds, session) {
 
 async function handleAuthApi(req, res, url, creds, session) {
   const route = `${req.method} ${url.pathname}`;
-  if (route === "GET /api/me") return send(res, 200, { username: session.username });
+  if (route === "GET /api/me") {
+    const displayName = typeof creds.displayName === "string" && creds.displayName.trim() ? creds.displayName.trim().slice(0, 60) : session.username;
+    return send(res, 200, { username: session.username, displayName });
+  }
   if (route === "POST /logout") {
     sessions.delete(session.token);
     return send(res, 200, { ok: true }, undefined, { "Set-Cookie": clearCookie() });

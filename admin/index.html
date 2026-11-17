@@ -41,6 +41,11 @@ button[aria-busy=true]{cursor:progress}
 h1{font-size:36px;font-weight:700;margin:0;line-height:1.1}
 .sub{color:var(--muted);margin:8px 0 0}
 .tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* signed-in person, top-right corner (like the reference's profile) */
+.me{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:4px 18px 4px 4px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.me[hidden]{display:none}
+.me-av{width:40px;height:40px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:.02em}
+.me-name{font-weight:500;white-space:nowrap}
 .search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 20px;min-height:48px;border:1px solid var(--line)}
 .search svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;flex:none}
 .search input{border:0;background:transparent;min-height:44px;width:200px;outline:0}
@@ -227,6 +232,7 @@ dialog,dialog[open]{transform:none}
     <div class="tools">
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search accessories" aria-label="Search accessories"></label>
       <a class="pill" href="http://localhost:3000/accessories" target="_blank" rel="noopener">Preview shop</a>
+      <div class="me" id="me" hidden><span class="me-av" aria-hidden="true"></span><span class="me-name"></span></div>
     </div>
   </header>
 
@@ -720,6 +726,12 @@ api("/api/me").then((m) => {
   const b = $("#logoutBtn");
   b.dataset.tip = "Log out (signed in as " + m.username + ")";
   b.setAttribute("aria-label", "Log out, signed in as " + m.username);
+  const name = m.displayName || m.username;
+  const me = $("#me");
+  me.querySelector(".me-name").textContent = name;
+  me.querySelector(".me-av").textContent = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  me.setAttribute("aria-label", "Signed in as " + name);
+  me.hidden = false;
 }).catch(() => {});
 $("#logoutBtn").addEventListener("click", async () => {
   try { await fetch("/logout", { method: "POST", headers: { "X-Admin": "1" } }); } catch { /* go to login anyway */ }
