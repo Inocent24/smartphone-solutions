@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { content, categorySlug } from "@/content";
+import { content, categorySlug, formatPrice } from "@/content";
 
 const ALL = "All";
 
 /**
  * The shop: a sticky row of category buttons (thumb-sized, scrolls sideways on phones) over one photo grid per
- * category. Without script every category shows, so nothing is hidden. Each item shows its photo and name.
+ * category. Without script every category shows, so nothing is hidden. Each item shows its photo and name, plus its price once one is set.
  */
 export function ShopGrid() {
   const p = content.accessories;
@@ -56,6 +56,7 @@ export function ShopGrid() {
               <ul className={`mt-5 grid gap-x-3 gap-y-8 md:mt-6 md:gap-x-4 ${cols}`}>
                 {cat.items.map((name) => {
                   const img = p.photos[name];
+                  const price = p.prices[name];
                   return (
                     // every item uses the same tile, single items included (impeccable critique, 2026-11-15)
                     <li key={name} className="flex flex-col">
@@ -73,8 +74,9 @@ export function ShopGrid() {
                           </span>
                         </div>
                       )}
-                      {/* name only (owner's call, 2026-11-14): no price note, no order button */}
+                      {/* name, then the price once the owner sets one in the local dashboard (2026-11-17); no order button (owner's call, 2026-11-14) */}
                       <h3 className="t-body mt-3 font-medium leading-snug">{name}</h3>
+                      {price !== undefined && <p className="t-small mt-1 font-medium text-[#047857]">{formatPrice(price)}</p>}
                     </li>
                   );
                 })}

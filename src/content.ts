@@ -3,9 +3,11 @@
  * DATA comes from the project PRD (docs/PRD.pdf, supplied by the user as text). UI comes from docs/reference-prompt.md.
  *
  * Hard rule from the PRD: the shop does not sell mobile phones. Nothing in this file may present a phone as a product.
- * Anything the PRD does not give (WhatsApp number, hours, phone, email, product prices, photos) is left empty or
+ * Anything the PRD does not give (WhatsApp number, hours, phone, email, photos) is left empty or
  * left blank until the owner confirms it.
  */
+
+import accessoriesData from "./data/accessories.json";
 
 // TODO(owner): the WhatsApp number is not in the PRD. Digits only with country code, e.g. "2659xxxxxxxx".
 // While this is empty every WhatsApp link falls back to the #contact section.
@@ -108,40 +110,42 @@ export type ProductCategory = {
   whatsapp: string;
 };
 
+// Accessories live in src/data/accessories.json, edited by the owner in the local dashboard (`npm run admin`).
 // The PRD says 11 launch items but names nine: chargers, cables, cases, protectors, laptop charger, 35W adapter,
-// headphones, AirPods, antivirus 1 yr. No prices are given, so none is shown.
-// Owner confirmed 2026-11-14 that the shop sells AirPods, so they are listed by name.
-const categories: ProductCategory[] = [
-  { category: "Chargers & cables", items: ["Chargers", "USB-C charger and cable", "USB-C charger, coiled cable", "Charger with USB-C and Lightning cables", "Cables", "35W adapter"], whatsapp: orderMessage("Chargers and cables") },
-  { category: "Protection", items: ["Cases", "Protectors"], whatsapp: orderMessage("Cases and protectors") },
-  { category: "Audio", items: ["Headphones", "AirPods", "Wireless earbuds"], whatsapp: orderMessage("Audio accessories") },
-  { category: "Computer", items: ["Laptop charger", "White laptop charger"], whatsapp: orderMessage("Laptop charger") },
-  { category: "Software", items: ["Antivirus, 1 year"], whatsapp: orderMessage("Antivirus, 1 year") },
-];
+// headphones, AirPods, antivirus 1 yr. Owner confirmed 2026-11-14 that the shop sells AirPods, so they are listed by name.
+// Owner decision 2026-11-17: a price shows once it is set in the local dashboard; null means no price is shown.
+type AccessoryItem = { name: string; price: number | null; photo: Photo | null };
+type AccessoriesData = {
+  currency: string;
+  categories: { category: string; orderLabel: string; items: AccessoryItem[] }[];
+};
+const data: AccessoriesData = accessoriesData;
+
+const categories: ProductCategory[] = data.categories.map((c) => ({
+  category: c.category,
+  items: c.items.map((i) => i.name),
+  whatsapp: orderMessage(c.orderLabel),
+}));
 
 // URL-safe id for a product category ("Chargers & cables" -> "chargers-cables"), used as its /accessories anchor.
 export const categorySlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export type Photo = { src: string; alt: string; w: number; h: number };
 
+/** "MWK 15,000" */
+export const formatPrice = (n: number) => `${data.currency} ${n.toLocaleString("en-US")}`;
+
+const allItems = data.categories.flatMap((c) => c.items);
+
 // Owner-supplied product photos (Desktop/products, 2026-11-14), keyed by item name. Files live in public/products/.
-// 35W adapter and antivirus have no photo yet. The charger photos show 20W adapters, so none is used for the 35W adapter.
-const photo = (file: string, alt: string, w: number, h: number): Photo => ({ src: `/products/${file}.webp`, alt, w, h });
-export const productPhotos: Record<string, Photo> = {
-  Chargers: photo("charger-adapter", "White USB-C power adapter and USB-C to Lightning cable beside their boxes", 619, 1100),
-  Headphones: photo("headphones", "Black over-ear wireless headphones", 565, 800),
-  Cables: photo("cables", "Braided USB-C charging cables", 877, 1100),
-  Cases: photo("cases", "Phone cases in assorted colours laid out on a table", 900, 899),
-  Protectors: photo("protectors", "Pack of tempered glass screen protectors", 564, 564),
-  AirPods: photo("earbuds", "AirPods in an open white charging case", 619, 1100),
-  "Laptop charger": photo("laptop-charger", "Black laptop charger with power cable", 736, 589),
-  // the remaining owner photos, listed as their own items so every photo in public/products/ is in the shop
-  "USB-C charger and cable": photo("charger-kit", "USB-C wall charger with a USB-C cable", 800, 800),
-  "USB-C charger, coiled cable": photo("charger-iphone", "White USB-C charger with a coiled cable", 800, 800),
-  "Charger with USB-C and Lightning cables": photo("charger-white", "White wall charger with USB-C and Lightning cables", 680, 680),
-  "Wireless earbuds": photo("earbuds-black", "Black wireless earbuds in a charging case with a battery display", 800, 1000),
-  "White laptop charger": photo("macbook-charger", "White laptop charger plugged into a laptop", 900, 900),
-};
+// Items without a photo (35W adapter, antivirus) are left out. The charger photos show 20W adapters, so none is used for the 35W adapter.
+export const productPhotos: Record<string, Photo> = Object.fromEntries(
+  allItems.flatMap((i) => (i.photo ? [[i.name, i.photo] as const] : [])),
+);
+// prices that are set, keyed by item name
+export const productPrices: Record<string, number> = Object.fromEntries(
+  allItems.flatMap((i) => (i.price !== null ? [[i.name, i.price] as const] : [])),
+);
 // the same shots, also used as hero cards
 export const extraPhotos = {
   chargerKit: productPhotos["USB-C charger and cable"],
@@ -241,6 +245,7 @@ export const content = {
     ctaLabel: "Order on WhatsApp",
     categories,
     photos: productPhotos,
+    prices: productPrices,
     categoryPhotos,
     // the four shown as cards on the landing page; every product is listed on /accessories
     featured: ["Chargers & cables", "Protection", "Audio", "Computer"],

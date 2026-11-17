@@ -1,0 +1,165 @@
+{
+  "currency": "MWK",
+  "categories": [
+    {
+      "category": "Chargers & cables",
+      "orderLabel": "Chargers and cables",
+      "items": [
+        {
+          "name": "Chargers",
+          "price": null,
+          "photo": {
+            "src": "/products/charger-adapter.webp",
+            "alt": "White USB-C power adapter and USB-C to Lightning cable beside their boxes",
+            "w": 619,
+            "h": 1100
+          }
+        },
+        {
+          "name": "USB-C charger and cable",
+          "price": null,
+          "photo": {
+            "src": "/products/charger-kit.webp",
+            "alt": "USB-C wall charger with a USB-C cable",
+            "w": 800,
+            "h": 800
+          }
+        },
+        {
+          "name": "USB-C charger, coiled cable",
+          "price": null,
+          "photo": {
+            "src": "/products/charger-iphone.webp",
+            "alt": "White USB-C charger with a coiled cable",
+            "w": 800,
+            "h": 800
+          }
+        },
+        {
+          "name": "Charger with USB-C and Lightning cables",
+          "price": null,
+          "photo": {
+            "src": "/products/charger-white.webp",
+            "alt": "White wall charger with USB-C and Lightning cables",
+            "w": 680,
+            "h": 680
+          }
+        },
+        {
+          "name": "Cables",
+          "price": null,
+          "photo": {
+            "src": "/products/cables.webp",
+            "alt": "Braided USB-C charging cables",
+            "w": 877,
+            "h": 1100
+          }
+        },
+        {
+          "name": "35W adapter",
+          "price": null,
+          "photo": null
+        }
+      ]
+    },
+    {
+      "category": "Protection",
+      "orderLabel": "Cases and protectors",
+      "items": [
+        {
+          "name": "Cases",
+          "price": null,
+          "photo": {
+            "src": "/products/cases.webp",
+            "alt": "Phone cases in assorted colours laid out on a table",
+            "w": 900,
+            "h": 899
+          }
+        },
+        {
+          "name": "Protectors",
+          "price": null,
+          "photo": {
+            "src": "/products/protectors.webp",
+            "alt": "Pack of tempered glass screen protectors",
+            "w": 564,
+            "h": 564
+          }
+        }
+      ]
+    },
+    {
+      "category": "Audio",
+      "orderLabel": "Audio accessories",
+      "items": [
+        {
+          "name": "Headphones",
+          "price": null,
+          "photo": {
+            "src": "/products/headphones.webp",
+            "alt": "Black over-ear wireless headphones",
+            "w": 565,
+            "h": 800
+          }
+        },
+        {
+          "name": "AirPods",
+          "price": null,
+          "photo": {
+            "src": "/products/earbuds.webp",
+            "alt": "AirPods in an open white charging case",
+            "w": 619,
+            "h": 1100
+          }
+        },
+        {
+          "name": "Wireless earbuds",
+          "price": null,
+          "photo": {
+            "src": "/products/earbuds-black.webp",
+            "alt": "Black wireless earbuds in a charging case with a battery display",
+            "w": 800,
+            "h": 1000
+          }
+        }
+      ]
+    },
+    {
+      "category": "Computer",
+      "orderLabel": "Laptop charger",
+      "items": [
+        {
+          "name": "Laptop charger",
+          "price": null,
+          "photo": {
+            "src": "/products/laptop-charger.webp",
+            "alt": "Black laptop charger with power cable",
+            "w": 736,
+            "h": 589
+          }
+        },
+        {
+          "name": "White laptop charger",
+          "price": null,
+          "photo": {
+            "src": "/products/macbook-charger.webp",
+            "alt": "White laptop charger plugged into a laptop",
+            "w": 900,
+            "h": 900
+          }
+        }
+      ]
+    },
+    {
+      "category": "Software",
+      "orderLabel": "Antivirus, 1 year",
+      "items": [
+        {
+          "name": "Antivirus, 1 year",
+          "price": null,
+          "photo": null
+        }
+      ]
+    }
+  ]
+}

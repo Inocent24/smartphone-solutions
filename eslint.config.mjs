@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".remember/**",
+    // local-only dashboard (plain Node + browser script), not part of the site
+    "admin/**",
   ]),
 ]);
 

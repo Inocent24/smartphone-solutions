@@ -34,3 +34,13 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Accessories dashboard
+
+A local-only dashboard for updating accessory photos, photo alt text and prices. It runs on this Mac only, with no login.
+
+```bash
+npm run admin   # opens on http://127.0.0.1:4400 (set ADMIN_PORT to change)
+```
+
+Changes are written to `src/data/accessories.json` and new photos to `public/products/`. A price shows on the site once it is set; "Clear price" hides it again. To publish: run `npm run build`, then deploy the `out/` folder as usual. Photo conversion uses macOS `sips` and `cwebp`.
