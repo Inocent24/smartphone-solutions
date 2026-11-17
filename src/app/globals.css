@@ -308,6 +308,16 @@ body {
   overflow: hidden;
   border-radius: clamp(14px, 1.7vw, 22px);
 }
+/* phones: square tiles instead of tall ones, so the moving product wall is lighter (each tile 26% -> 20% of the
+   screen height on an iPhone; user, 2026-11-17: "my pictures look huge on phone") */
+@media (max-width: 559px) {
+  .hero {
+    --pitch: calc(var(--col) + var(--gap));
+  }
+  .m-cell {
+    aspect-ratio: 1 / 1;
+  }
+}
 /* About: cut exactly in half, corner to corner (top-right to bottom-left). A keyword direction makes the 50% line
    pass through both corners at any section size. Page ground on the text side, Porcelain on the photo side. */
 .about-split {

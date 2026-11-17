@@ -21,7 +21,7 @@ export function AboutSection() {
         <FadeIn delay={0.15} x={40} y={0} className="md:col-span-4 md:col-start-9">
           {/* multiply drops the photo's white backdrop into the page ground */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="w-full mix-blend-multiply" />
+          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="mx-auto max-h-[230px] w-auto mix-blend-multiply md:max-h-none md:w-full" />
         </FadeIn>
       </div>
     </section>
