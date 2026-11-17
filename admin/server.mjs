@@ -48,11 +48,30 @@ class HttpError extends Error {
   }
 }
 
+// Content-Security-Policy: only the page's own inline <script> blocks (by SHA-256 hash) may run, data goes only
+// to this server, fonts only from Google Fonts, and the page can't be framed or post forms elsewhere.
+function cspFor(html) {
+  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map((m) => `'sha256-${crypto.createHash("sha256").update(m[1], "utf8").digest("base64")}'`);
+  return [
+    "default-src 'none'",
+    `script-src ${hashes.join(" ") || "'none'"}`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com",
+    "img-src 'self' blob: data:",
+    "connect-src 'self'",
+    "form-action 'self'",
+    "base-uri 'none'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+}
+
 function send(res, status, body, type = "application/json; charset=utf-8", extra = {}) {
   const headers = { "Content-Type": type, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra };
   if (type.startsWith("text/html")) {
     headers["X-Frame-Options"] = "DENY";
     headers["Referrer-Policy"] = "no-referrer";
+    headers["Content-Security-Policy"] = cspFor(String(body));
   }
   res.writeHead(status, headers);
   res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -227,6 +246,15 @@ function sessionOf(req) {
   return { token, username: s.username };
 }
 
+// password checks run one at a time, so a burst of parallel guesses can't all be checked before the lock
+// starts (audit 2026-11-17: 200 parallel guesses got the correct one through)
+let authQueue = Promise.resolve();
+function serialAuth(fn) {
+  const next = authQueue.then(fn, fn);
+  authQueue = next.catch(() => {});
+  return next;
+}
+
 // global limiter (this server only listens on localhost)
 let fails = [];
 let lockedUntil = 0;
@@ -307,15 +335,17 @@ async function pageRoutes(req, res, url, creds, session) {
       }
       return send(res, 200, { ok: true }, undefined, { "Set-Cookie": sessionCookie(newSession(body.username)) });
     }
-    assertNotLocked();
-    const ok = typeof body.username === "string" && typeof body.password === "string" && body.password.length <= 200 &&
-      (await checkLogin(creds, body.username, body.password));
-    if (!ok) {
-      recordFailure();
-      if (lockedUntil > Date.now()) throw new HttpError(429, lockMessage());
-      throw new HttpError(401, "Wrong username or password.");
-    }
-    fails = [];
+    await serialAuth(async () => {
+      assertNotLocked();
+      const ok = typeof body.username === "string" && typeof body.password === "string" && body.password.length <= 200 &&
+        (await checkLogin(creds, body.username, body.password));
+      if (!ok) {
+        recordFailure();
+        if (lockedUntil > Date.now()) throw new HttpError(429, lockMessage());
+        throw new HttpError(401, "Wrong username or password.");
+      }
+      fails = [];
+    });
     return send(res, 200, { ok: true }, undefined, { "Set-Cookie": sessionCookie(newSession(creds.username)) });
   }
   return false;
@@ -333,12 +363,14 @@ async function handleAuthApi(req, res, url, creds, session) {
   }
   if (route === "POST /api/password") {
     const body = await readForm(req);
-    assertNotLocked();
-    if (typeof body.current !== "string" || !(await checkLogin(creds, creds.username, body.current))) {
-      recordFailure();
-      if (lockedUntil > Date.now()) throw new HttpError(429, lockMessage());
-      throw new HttpError(403, "Current password is wrong.");
-    }
+    await serialAuth(async () => {
+      assertNotLocked();
+      if (typeof body.current !== "string" || body.current.length > 200 || !(await checkLogin(creds, creds.username, body.current))) {
+        recordFailure();
+        if (lockedUntil > Date.now()) throw new HttpError(429, lockMessage());
+        throw new HttpError(403, "Current password is wrong.");
+      }
+    });
     if (!validPassword(body.next)) throw new HttpError(400, "New password must be at least 10 characters.");
     await writeAuth(creds.username, body.next);
     for (const t of [...sessions.keys()]) if (t !== session.token) sessions.delete(t);
