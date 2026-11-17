@@ -10,13 +10,15 @@ export function AboutSection() {
       <div className="grid items-center gap-10 md:grid-cols-12 md:gap-10">
         <div className="flex flex-col items-start gap-5 md:col-span-7 md:gap-6">
           <FadeIn delay={0} y={40}>
+            {/* same section heading as SERVICES and ACCESSORIES (owner, 2026-11-15) */}
             <h2 className="h2-display hero-heading">{a.heading}</h2>
           </FadeIn>
           <FadeIn delay={0.1} y={20}>
             <p className="t-title font-medium text-[#0B1215]">{a.body}</p>
           </FadeIn>
         </div>
-        <FadeIn delay={0.15} x={40} y={0} className="md:col-span-5">
+        {/* photo a little smaller (owner, 2026-11-15): 4 of 12 columns, kept against the right edge (was 5) */}
+        <FadeIn delay={0.15} x={40} y={0} className="md:col-span-4 md:col-start-9">
           {/* multiply drops the photo's white backdrop into the page ground */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="w-full mix-blend-multiply" />
