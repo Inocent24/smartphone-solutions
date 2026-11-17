@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 400 400"
+   version="1.1"
+   id="svg8"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs8" />
+  <title
+     id="title1">Smartphone Solutions, gold-appicon</title>
+  <rect
+     width="400"
+     height="400"
+     rx="88"
+     fill="#000000"
+     id="rect1" />
+  <g
+     transform="translate(36,36) scale(.82)"
+     id="g8">
+    <defs
+       id="defs6">
+      <linearGradient
+         id="ig"
+         x1="0"
+         y1="0"
+         x2="1"
+         y2="1">
+        <stop
+           offset="0"
+           stop-color="#F6DC8C"
+           id="stop1" />
+        <stop
+           offset=".55"
+           stop-color="#E3BA55"
+           id="stop2" />
+        <stop
+           offset="1"
+           stop-color="#B88A26"
+           id="stop3" />
+      </linearGradient>
+      <mask
+         id="i"
+         maskUnits="userSpaceOnUse"
+         x="0"
+         y="0"
+         width="400"
+         height="400">
+        <rect
+           width="400"
+           height="400"
+           fill="#fff"
+           id="rect3" />
+        <path
+           d="M 286,176 L 187.0,176 A 26,26 0 0 0 187.0,228 L 213.0,228 A 26,26 0 0 1 213.0,280 L 114,280"
+           fill="none"
+           stroke="#000"
+           stroke-width="30"
+           stroke-linecap="butt"
+           stroke-linejoin="round"
+           id="path3" />
+        <rect
+           x="207.0"
+           y="157.0"
+           width="14"
+           height="38"
+           fill="#fff"
+           id="rect4" />
+        <rect
+           x="193.0"
+           y="209.0"
+           width="14"
+           height="38"
+           fill="#fff"
+           id="rect5" />
+        <rect
+           x="179.0"
+           y="261.0"
+           width="14"
+           height="38"
+           fill="#fff"
+           id="rect6" />
+      </mask>
+    </defs>
+    <g
+       id="g7">
+      <path
+         d="M 118,36 L 246,36 L 308,98 L 308,338 Q 308,364 282,364 L 118,364 Q 92,364 92,338 L 92,62 Q 92,36 118,36 Z"
+         fill="none"
+         stroke="#FFFFFF"
+         stroke-width="26"
+         stroke-linejoin="round"
+         id="path6" />
+      <rect
+         x="126"
+         y="130"
+         width="148"
+         height="196"
+         rx="28"
+         fill="url(#ig)"
+         mask="url(#i)"
+         id="rect7" />
+    </g>
+  </g>
+</svg>

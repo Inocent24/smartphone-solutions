@@ -42,7 +42,9 @@ export function SiteNav({ base = "" }: { base?: "" | "/" }) {
     <header ref={rootRef} className="site-hdr">
       <div className="site-row">
         <Link href={base ? "/" : "#top"} className="site-logo">
-          {hero.brand}
+          {/* SIM-card logo with the gold chip (2026-11-17); the alt text keeps the shop's name for screen readers and search */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+          <img src="/brand/logo.svg" alt={hero.brand} width={952} height={232} />
         </Link>
         <nav aria-label="Main navigation" className="site-links">
           {nav.map((l) => {

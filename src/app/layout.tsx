@@ -20,7 +20,8 @@ export const metadata: Metadata = {
     title: content.meta.title,
     description: content.meta.description,
   },
-  twitter: { card: "summary", title: content.meta.title, description: content.meta.description },
+  // the large card shows opengraph-image.png (the logo on white) when the link is shared
+  twitter: { card: "summary_large_image", title: content.meta.title, description: content.meta.description },
 };
 
 // Structured data for search engines. Only facts already on the page (content.ts); no phone, hours or prices,
