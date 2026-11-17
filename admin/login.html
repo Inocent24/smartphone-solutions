@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EDF2EF;--ink:#0B1215;--em:#047857;--pink:#E25098;--line:#C9D1CD;--chip:#E3EBE6;--muted:#5B6860}
-*{box-sizing:border-box}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
 body{min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:"Kanit",system-ui,sans-serif;font-size:16px;line-height:1.4;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 16px}
@@ -27,16 +26,19 @@ label{font-size:14px;color:var(--muted)}
 .box:focus-within{outline:3px solid var(--em);outline-offset:2px}
 .box input{flex:1;min-width:0;height:46px;border:0;background:transparent;padding:0 14px;outline:0;border-radius:14px}
 .show{min-height:44px;min-width:44px;margin-right:2px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--em);font-weight:500;cursor:pointer}
-.show:hover{background:var(--chip)}
+.show,.go{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease-out,opacity 160ms ease-out}
+.show:active,.go:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.show:hover{background:var(--chip)}.go:not(:disabled):hover{background:#1c2a2f}}
 .hint{font-size:13px;color:var(--muted);margin:0}
 .err{background:#FCE8F1;border:1px solid var(--pink);color:#7A1646;border-radius:14px;padding:12px 16px;margin:0}
 .err[hidden]{display:none}
 .go{min-height:48px;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;cursor:pointer}
-.go:hover{background:#1c2a2f}
-.go:disabled{opacity:.6;cursor:progress}
+.go:disabled{opacity:.6;cursor:not-allowed}
+.go[aria-busy=true]{cursor:progress}
 .setup-only{display:none}
 body[data-mode=setup] .setup-only{display:flex}
 body[data-mode=setup] .hint.setup-only{display:block}
+@media(prefers-reduced-motion:reduce){.show:active,.go:active{transform:none}}
 @media(max-width:480px){.card{padding:28px 20px}h1{font-size:28px}}
 </style>
 </head>
@@ -95,7 +97,9 @@ $("#f").addEventListener("submit", async (e) => {
     if (password !== confirm) return fail("The two passwords do not match.");
   }
   const go = $("#go");
-  go.disabled = true;
+  const idle = go.textContent;
+  go.disabled = true; go.setAttribute("aria-busy", "true");
+  go.textContent = setup ? "Creating login…" : "Signing in…";
   try {
     const res = await fetch(setup ? "/setup" : "/login", {
       method: "POST",
@@ -109,7 +113,7 @@ $("#f").addEventListener("submit", async (e) => {
   } catch {
     fail("Could not reach the dashboard. Is it still running?");
   }
-  go.disabled = false;
+  go.disabled = false; go.removeAttribute("aria-busy"); go.textContent = idle;
   $("#p").focus();
 });
 </script>

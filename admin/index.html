@@ -8,153 +8,263 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EDF2EF;--ink:#0B1215;--em:#047857;--pink:#E25098;--line:#C9D1CD;--chip:#E3EBE6;--tile:#F7F9F8;--muted:#5B6860}
+:root{--bg:#EDF2EF;--ink:#0B1215;--em:#047857;--pink:#E25098;--line:#C9D1CD;--chip:#E3EBE6;--tile:#F7F9F8;--muted:#5B6860;--err:#B42318;--out:cubic-bezier(0.23,1,0.32,1);--sh:0 6px 24px rgba(11,18,21,.06)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Kanit",system-ui,sans-serif;font-size:16px;line-height:1.4;overflow-x:hidden}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* pressable things: one press feel, strong ease-out */
+.btn,.link,.filters button,.ib,.pill,.numbtn,.toast button{transition:transform 160ms var(--out),background-color 160ms ease-out,color 160ms ease-out,opacity 160ms ease-out}
+.btn:active,.link:active,.filters button:active,.ib:active,.pill:active,.numbtn:active,.toast button:active{transform:scale(.97)}
+button:disabled{cursor:not-allowed}
+button[aria-busy=true]{cursor:progress}
+
+/* rail */
 .side{position:fixed;inset:0 auto 0 0;width:88px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0;border-right:1px solid var(--line);z-index:5}
 .logo{width:44px;height:44px;border-radius:14px;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:18px}
-.ib{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:transparent;border:0;text-decoration:none;cursor:pointer}
-.ib:hover{background:var(--chip)}
+.ib{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:transparent;border:0;text-decoration:none;cursor:pointer;padding:0}
 .ib.on{background:var(--em);color:#fff}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ib.prev{display:none}
+.ib[data-tip]::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:14px;line-height:1;padding:9px 14px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 150ms ease-out}
+.ib:focus-visible::after{opacity:1}
 .side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:14px}
-.who{margin:4px 0 0;font-size:14px;color:var(--muted)}
-dialog{border:0;border-radius:28px;padding:32px;width:min(420px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(11,18,21,.25);color:var(--ink);font-family:inherit}
-dialog::backdrop{background:rgba(11,18,21,.45)}
+
+/* header */
+.main{margin-left:88px;padding:40px 40px 64px;max-width:1500px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+h1{font-size:36px;font-weight:700;margin:0;line-height:1.1}
+.sub{color:var(--muted);margin:8px 0 0}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 20px;min-height:48px;border:1px solid var(--line)}
+.search svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;flex:none}
+.search input{border:0;background:transparent;min-height:44px;width:200px;outline:0}
+.search:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.pill{background:var(--ink);color:#fff;border-radius:999px;min-height:48px;padding:0 26px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500}
+
+/* top cards */
+.top{display:grid;grid-template-columns:3fr 2fr;gap:24px;margin-top:28px;align-items:stretch}
+.dark,.white{border-radius:28px;padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.dark{background:var(--ink);color:#fff}
+.white{background:#fff;box-shadow:var(--sh)}
+.dark h2,.white h2{margin:0;font-size:20px;font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px}
+.num{display:flex;flex-direction:column;gap:4px;text-align:left}
+.num b{font-size:56px;font-weight:500;line-height:1}
+.num span{color:#B7C5BE;font-size:15px}
+.numbtn{background:transparent;border:0;color:inherit;padding:0;margin:0;cursor:pointer;border-radius:12px;min-height:44px}
+.dark :focus-visible{outline-color:#fff}
+.numbtn span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+.attn p{margin:0}
+.attn .sum{font-size:22px;font-weight:500;line-height:1.3}
+.attn .ok{font-size:18px;color:var(--muted)}
+.attn .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* buttons */
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-weight:500}
+.btn.pri{background:var(--em);border-color:var(--em);color:#fff}
+.btn:disabled{opacity:.6}
+.link{background:none;border:0;color:var(--em);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px;cursor:pointer;font-weight:500;border-radius:12px}
+.link:disabled{color:var(--muted)}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--chip);cursor:pointer;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:28px;padding:24px;box-shadow:var(--sh),0 0 0 0 rgba(4,120,87,0);transition:box-shadow 400ms ease-out;display:flex;flex-direction:column;gap:16px;min-width:0}
+.card.flash{box-shadow:var(--sh),0 0 0 4px var(--em);transition-duration:150ms}
+.ch{display:flex;align-items:center;gap:12px}
+.ch .ic{width:36px;height:36px;border-radius:12px;background:var(--chip);display:grid;place-items:center;flex:none}
+.ch .ic svg{width:18px;height:18px;fill:none;stroke:var(--em);stroke-width:2}
+.ch div{min-width:0}
+.ch .cat{margin:0;font-size:13px;color:var(--muted);line-height:1.2}
+.ch h3{margin:2px 0 0;font-size:20px;font-weight:500;line-height:1.2;overflow-wrap:anywhere}
+.tile{position:relative;aspect-ratio:1;background:var(--tile);border-radius:20px;display:grid;place-items:center;padding:16px;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:contain}
+.tile.none{aspect-ratio:3/2;border:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;color:var(--muted)}
+.tile.none svg{width:34px;height:34px;fill:none;stroke:var(--muted);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.tile.none b{font-weight:500;color:var(--ink)}
+.tile.none small{font-size:13px}
+.tile.over{border-color:var(--em);background:#ECF6F1}
+.tile .pv{position:absolute;inset:0;padding:16px;opacity:.6;background:var(--tile)}
+.tile.up>:not(.pv):not(.prog){visibility:hidden}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(4,120,87,.15)}
+.prog i{display:block;height:100%;width:100%;background:var(--em);transform:scaleX(0);transform-origin:left;transition:transform 120ms linear}
+.field{display:flex;flex-direction:column;gap:6px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.field label{font-size:14px;color:var(--muted)}
+.cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+textarea.alt-in{width:100%;resize:none;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff;line-height:1.4;overflow:hidden}
+textarea.alt-in:focus{outline:3px solid var(--em);outline-offset:2px}
+.pre{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:#fff;min-height:64px;min-width:200px}
+.pre .cur{color:var(--muted);font-weight:500}
+.pre input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font-size:32px;font-weight:500;line-height:1.2;padding:8px 0;font-variant-numeric:tabular-nums}
+.pre input::placeholder{font-size:20px;font-weight:400;color:var(--muted);opacity:1}
+.pre:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.pre:has([aria-invalid=true]),textarea[aria-invalid=true]{border-color:var(--err)}
+.ferr{margin:0;color:var(--err);font-size:14px}
+.acts2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px}
+.acts2 .link{margin-left:auto}
+.saved{color:var(--em);font-weight:500;animation:fadein 150ms ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.photoact{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+
+/* empty states */
+.emptybox{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;background:#fff;border-radius:28px;padding:40px 24px;box-shadow:var(--sh);margin-bottom:24px}
+.emptybox p{margin:0;font-size:22px;font-weight:500}
+.emptybox p.done::before{content:"";display:block;width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:var(--em) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/26px no-repeat}
+
+/* help */
+.howto{margin-top:32px;display:block}
+.howto h2{margin-bottom:12px}
+.howto p{margin:0 0 12px;color:var(--ink);max-width:65ch}
+.howto details{border-top:1px solid var(--line);padding-top:4px;max-width:65ch}
+.howto summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;border-radius:12px}
+.howto ol{margin:0 0 12px;padding-left:22px}
+.howto code{background:var(--chip);padding:2px 8px;border-radius:8px}
+.howto details p{color:var(--muted)}
+
+/* dialog */
+dialog{border:0;border-radius:28px;padding:32px;width:min(420px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(11,18,21,.25);color:var(--ink);font-family:inherit;opacity:0;transform:scale(.96);transition:opacity 200ms var(--out),transform 200ms var(--out),overlay 200ms allow-discrete,display 200ms allow-discrete}
+dialog[open]{opacity:1;transform:scale(1)}
+dialog::backdrop{background:rgba(11,18,21,0);transition:background-color 200ms ease-out,overlay 200ms allow-discrete,display 200ms allow-discrete}
+dialog[open]::backdrop{background:rgba(11,18,21,.45)}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96)}dialog[open]::backdrop{background:rgba(11,18,21,0)}}
 dialog h2{margin:0 0 16px;font-size:22px;font-weight:500}
 dialog form{display:flex;flex-direction:column;gap:14px}
 dialog .field input{min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:#fff}
 dialog .field input:focus{outline:3px solid var(--em);outline-offset:2px}
 .perr{background:#FCE8F1;border:1px solid var(--pink);color:#7A1646;border-radius:14px;padding:10px 14px;margin:0}
-.perr[hidden]{display:none}
-.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.main{margin-left:88px;padding:40px 40px 64px;max-width:1500px}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
-h1{font-size:44px;font-weight:700;margin:0;line-height:1.1}
-.sub{color:var(--muted);margin:8px 0 0}
-.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 20px;min-height:48px;border:1px solid var(--line)}
-.search svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2}
-.search input{border:0;background:transparent;min-height:44px;width:200px;outline:0}
-.search:focus-within{outline:3px solid var(--em)}
-.pill{background:var(--ink);color:#fff;border-radius:999px;min-height:48px;padding:0 26px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500}
-.top{display:grid;grid-template-columns:3fr 2fr;gap:24px;margin-top:32px}
-.dark{background:var(--ink);color:#fff;border-radius:28px;padding:32px}
-.dark h2,.white h2{margin:0 0 20px;font-size:22px;font-weight:500}
-.nums{display:flex;gap:40px;flex-wrap:wrap}
-.num{display:flex;align-items:baseline;gap:8px}
-.num b{font-size:64px;font-weight:500;line-height:1}
-.num span{color:#9FB0A8;font-size:16px}
-.white{background:#fff;border-radius:28px;padding:32px;box-shadow:0 6px 24px rgba(11,18,21,.06)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;max-height:176px;overflow-y:auto;padding:2px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--em);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
-.chip small{color:var(--muted);font-size:13px}
-.chip.nophoto{border-color:var(--line);background:var(--tile)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--pink)}
-.dot.p{background:#fff;border:2px solid var(--em)}
-.ok{color:var(--muted);margin:0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 20px}
-.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--chip);cursor:pointer;font-weight:500}
-.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{background:#fff;border-radius:28px;padding:24px;box-shadow:0 6px 24px rgba(11,18,21,.06);transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;gap:14px;min-width:0}
-.card:hover{transform:translateY(-3px)}
-.card.flash{box-shadow:0 0 0 4px var(--em)}
-.ch{display:flex;align-items:center;gap:12px}
-.ch .ic{width:36px;height:36px;border-radius:12px;background:var(--chip);display:grid;place-items:center;flex:none}
-.ch .ic svg{width:18px;height:18px;fill:none;stroke:var(--em);stroke-width:2}
-.ch h3{margin:0;font-size:22px;font-weight:500;line-height:1.2;overflow-wrap:anywhere}
-.ch small{margin-left:auto;color:var(--muted);text-align:right;flex:none;max-width:35%}
-.tile{aspect-ratio:1;background:var(--tile);border-radius:20px;display:grid;place-items:center;padding:16px;overflow:hidden}
-.tile img{width:100%;height:100%;object-fit:contain}
-.tile span{font-weight:900;text-transform:uppercase;color:#232629;font-size:26px;line-height:.95;letter-spacing:-.02em;text-align:center;overflow-wrap:anywhere}
-.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-weight:500}
-.btn:hover{background:var(--chip)}
-.btn.pri{background:var(--em);border-color:var(--em);color:#fff}
-.btn:disabled{opacity:.6;cursor:progress}
-.field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:14px;color:var(--muted)}
-.row{display:flex;gap:8px;align-items:stretch}
-.row input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:#fff}
-.pre{display:flex;flex:1;min-width:0;align-items:center;border:1px solid var(--line);border-radius:14px;padding-left:14px;background:#fff}
-.pre span{color:var(--muted)}
-.pre input{border:0;background:transparent;border-radius:0;padding:0 10px}
-.pre:focus-within,.row input:focus{outline:3px solid var(--em);outline-offset:2px}
-.pre input:focus-visible{outline:0}
-.read{display:flex;align-items:baseline;gap:8px;min-height:60px}
-.read b{font-size:48px;font-weight:500;line-height:1.1}
-.read span{color:var(--muted)}
-.read.none b{font-size:26px;color:var(--muted);font-weight:400}
-.howto{margin-top:32px}
-.howto ol{margin:0 0 12px;padding-left:22px}
-.howto code{background:var(--chip);padding:2px 8px;border-radius:8px}
-.howto p{margin:0;color:var(--muted)}
-.empty{grid-column:1/-1;color:var(--muted)}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:20;width:max-content;max-width:calc(100vw - 32px)}
-.toast{background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px}
-.toast.err{background:#B42318}
+.dacts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+/* toasts */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:20;width:max-content;max-width:calc(100vw - 32px)}
+.toast{background:var(--ink);color:#fff;padding:6px 8px 6px 20px;min-height:48px;border-radius:999px;display:flex;align-items:center;gap:6px;transition:opacity 200ms var(--out),transform 200ms var(--out)}
+.toast.err{background:var(--err)}
+.toast.plain{padding-right:20px}
+.toast .dot{opacity:.6}
+.toast button{background:transparent;border:0;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;border-radius:999px}
+.toast :focus-visible{outline-color:#fff}
+.toast.out{opacity:0;transform:translateY(4px) scale(.97);transition-duration:150ms}
+@starting-style{.toast{opacity:0;transform:translateY(8px) scale(.97)}}
+
+/* hover only where a real pointer exists */
+@media (hover:hover) and (pointer:fine){
+.ib:not(.on):hover{background:var(--chip)}
+.ib:hover::after{opacity:1}
+.btn:not(:disabled):hover{background:var(--chip)}
+.btn.pri:not(:disabled):hover{background:#065F46;border-color:#065F46}
+.filters button[aria-pressed=false]:hover{background:#D3DED7}
+.pill:hover{background:#1c2a2f}
+.link:not(:disabled):hover{background:var(--chip)}
+.numbtn:hover span{text-decoration-color:#fff}
+.toast button:hover{background:rgba(255,255,255,.14)}
+.howto summary:hover{color:var(--em)}
+}
+
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.top{grid-template-columns:1fr}}
 @media(max-width:760px){
-.side{inset:0 0 auto 0;width:auto;height:64px;flex-direction:row;padding:8px 16px;justify-content:flex-start;border-right:0;border-bottom:1px solid var(--line)}
-.logo{margin:0 8px 0 0}
-.side .bottom{margin:0 0 0 auto;flex-direction:row;gap:4px}
-.main{margin:64px 0 0;padding:24px 16px 48px}
-h1{font-size:32px}.grid{grid-template-columns:1fr}
-.num b{font-size:52px}.search input{width:140px}
-.dark,.white{padding:24px}
+.side{inset:0 0 auto 0;width:auto;height:68px;flex-direction:row;padding:6px 8px;justify-content:space-between;gap:0;border-right:0;border-bottom:1px solid var(--line)}
+.logo{display:none}
+.side .bottom{margin:0;flex-direction:row;gap:0}
+.ib,.ib.prev{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;width:62px;height:56px;border-radius:16px;font-size:12px;line-height:1.1}
+.ib svg{width:20px;height:20px}
+.ib .lb{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.ib[data-tip]::after{display:none}
+.main{margin:68px 0 0;padding:20px 16px 48px}
+h1{font-size:28px}
+.head{gap:16px}
+.tools{width:100%}
+.tools .pill{display:none}
+.search{flex:1 1 100%}
+.search input{width:100%;min-width:0}
+.grid{grid-template-columns:1fr}
+.top{gap:16px;margin-top:20px}
+.dark,.white{padding:20px;border-radius:24px;gap:14px}
+.nums{gap:8px}
+.num b{font-size:32px}
+.num span{font-size:13px}
+.attn .sum{font-size:19px}
+.card{padding:20px;border-radius:24px}
+.pre input{font-size:28px}
+.acts2 .link{margin-left:0}
+.emptybox{padding:32px 16px}
 }
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+.btn:active,.link:active,.filters button:active,.ib:active,.pill:active,.numbtn:active,.toast button:active{transform:none}
+.toast.out{transform:none}
+dialog,dialog[open]{transform:none}
+@starting-style{.toast{transform:none}dialog[open]{transform:none}}
+.saved{animation:none}
+}
 </style>
 </head>
 <body>
 <nav class="side" aria-label="Dashboard">
   <div class="logo" aria-hidden="true">SS</div>
-  <a class="ib on" href="#top" aria-label="Accessories" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
-  <a class="ib" href="http://localhost:3000/accessories" target="_blank" rel="noopener" aria-label="Preview shop" title="Needs npm run dev"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></a>
-  <a class="ib" href="#publish" aria-label="How to publish"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></a>
+  <a class="ib on" href="#top" aria-current="page" data-tip="Accessories"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span class="lb">Items</span></a>
+  <a class="ib" href="#publish" data-tip="How to publish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span class="lb">Help</span></a>
+  <a class="ib prev" href="http://localhost:3000/accessories" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="lb">Preview</span></a>
   <div class="bottom">
-    <button class="ib" type="button" id="pwBtn" aria-label="Change password" title="Change password"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/><path d="m14 9 2 2"/></svg></button>
-    <button class="ib" type="button" id="logoutBtn" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+    <button class="ib" type="button" id="pwBtn" data-tip="Change password"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/><path d="m14 9 2 2"/></svg><span class="lb">Password</span></button>
+    <button class="ib" type="button" id="logoutBtn" data-tip="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span class="lb" id="logoutLb">Log out</span></button>
   </div>
 </nav>
 <main class="main" id="top">
   <header class="head">
     <div>
       <h1>Accessories dashboard</h1>
-      <p class="sub">Update photos and prices. The site changes after the next build.</p>
-      <p class="who" id="who" hidden></p>
+      <p class="sub">Update photos and prices for the shop.</p>
     </div>
     <div class="tools">
-      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search accessories" aria-label="Search accessories"></label>
-      <a class="pill" href="http://localhost:3000/accessories" target="_blank" rel="noopener" title="Needs npm run dev">Preview shop</a>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search accessories" aria-label="Search accessories"></label>
+      <a class="pill" href="http://localhost:3000/accessories" target="_blank" rel="noopener">Preview shop</a>
     </div>
   </header>
 
-  <section class="top">
+  <section class="top" aria-label="Summary">
     <div class="dark">
       <h2>Keep the shop up to date</h2>
-      <div class="nums" id="nums"></div>
+      <div class="nums">
+        <div class="num"><b id="nItems">0</b><span>accessories</span></div>
+        <button class="num numbtn" type="button" data-view="@photo" aria-label="Show accessories missing a photo"><b id="nPhoto">0</b><span>with photos</span></button>
+        <button class="num numbtn" type="button" data-view="@price" aria-label="Show accessories missing a price"><b id="nPrice">0</b><span>with prices</span></button>
+      </div>
     </div>
-    <div class="white">
+    <div class="white attn">
       <h2>Needs attention</h2>
-      <div class="chips" id="attn"></div>
+      <p class="sum" id="attnSum"></p>
+      <div class="acts">
+        <button class="btn pri" type="button" id="goPrice" hidden>Start pricing</button>
+        <button class="btn" type="button" id="goPhoto" hidden>Add photos</button>
+      </div>
     </div>
   </section>
 
-  <div class="filters" id="filters" role="group" aria-label="Category"></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter accessories"></div>
+  <div class="emptybox" id="empty" hidden><p id="emptyMsg"></p><button class="btn" type="button" id="emptyBtn"></button></div>
   <section class="grid" id="grid" aria-label="Accessories"></section>
 
   <section class="white howto" id="publish" tabindex="-1">
     <h2>How to publish</h2>
-    <ol>
-      <li>Make your changes here. They are saved straight away.</li>
-      <li>In the project folder run <code>npm run build</code>.</li>
-      <li>Deploy the <code>out/</code> folder as usual.</li>
-    </ol>
-    <p>Photos used on the home page hero and category cards also change when you replace them here.</p>
+    <p>Your changes are saved on this computer. To put them on the website, ask your developer to rebuild and upload the site.</p>
+    <p>Photos used on the home page and category cards change when you replace them here.</p>
+    <details>
+      <summary>For the developer</summary>
+      <ol>
+        <li>In the project folder run <code>npm run build</code>.</li>
+        <li>Deploy the <code>out/</code> folder as usual.</li>
+      </ol>
+      <p>Preview shop works only while the site is running on this computer (<code>npm run dev</code>).</p>
+    </details>
   </section>
 </main>
 <dialog id="pwDlg" aria-labelledby="pwTitle">
@@ -164,138 +274,453 @@ h1{font-size:32px}.grid{grid-template-columns:1fr}
     <div class="field"><label for="pwNew">New password (at least 10 characters)</label><input id="pwNew" type="password" autocomplete="new-password" maxlength="200"></div>
     <div class="field"><label for="pwCon">Confirm new password</label><input id="pwCon" type="password" autocomplete="new-password" maxlength="200"></div>
     <p class="perr" id="pwErr" role="alert" hidden></p>
-    <div class="acts"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn pri" type="submit" id="pwSave">Change password</button></div>
+    <div class="dacts"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn pri" type="submit" id="pwSave">Change password</button></div>
   </form>
 </dialog>
 <div id="toast" aria-live="polite" role="status"></div>
+<div class="sr" id="alerts" role="alert"></div>
 
 <script>
 "use strict";
-let data = null, cat = "All", query = "";
+const MAX_PRICE = 10000000;
+let data = null, view = "All", query = "";
+const sticky = new Set();
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const idOf = (n) => "card-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const fmt = (n) => n.toLocaleString("en-US");
+const norm = (v) => String(v).replace(/[\s,]/g, "");
+const rm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ICON = '<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+const IMG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg>';
 
-function toast(msg, err) {
-  const t = document.createElement("div");
-  t.className = "toast" + (err ? " err" : "");
-  t.textContent = msg;
-  $("#toast").appendChild(t);
-  setTimeout(() => t.remove(), err ? 6000 : 2500);
+/* ---------- toasts ---------- */
+function toast(msg, o = {}) {
+  const el = document.createElement("div");
+  el.className = "toast" + (o.err ? " err" : "") + (o.undo ? "" : " plain");
+  const span = document.createElement("span");
+  span.textContent = msg;
+  el.append(span);
+  let remaining = o.ms || (o.undo ? 8000 : o.err ? 6000 : 2500), started = 0, timer = null, hover = false, closed = false;
+  const pause = () => { if (timer) { clearTimeout(timer); timer = null; remaining -= Date.now() - started; } };
+  const start = () => { if (timer || hover || closed || document.hidden) return; started = Date.now(); timer = setTimeout(close, Math.max(remaining, 300)); };
+  const onVis = () => (document.hidden ? pause() : start());
+  function close() {
+    if (closed) return;
+    closed = true; pause();
+    document.removeEventListener("visibilitychange", onVis);
+    el.classList.add("out");
+    setTimeout(() => el.remove(), 170);
+  }
+  if (o.undo) {
+    const dot = document.createElement("span"); dot.className = "dot"; dot.setAttribute("aria-hidden", "true"); dot.textContent = "·";
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "Undo";
+    b.addEventListener("click", () => { close(); o.undo(); });
+    el.append(dot, b);
+  }
+  el.addEventListener("pointerenter", () => { hover = true; pause(); });
+  el.addEventListener("pointerleave", () => { hover = false; start(); });
+  el.addEventListener("focusin", () => { hover = true; pause(); });
+  el.addEventListener("focusout", () => { hover = false; start(); });
+  document.addEventListener("visibilitychange", onVis);
+  $("#toast").append(el);
+  start();
+}
+function announce(msg) {
+  const a = $("#alerts");
+  a.textContent = "";
+  setTimeout(() => { a.textContent = msg; }, 30);
 }
 
+/* ---------- api ---------- */
 async function api(path, opts = {}) {
-  const res = await fetch(path, { ...opts, headers: { "X-Admin": "1", ...(opts.headers || {}) } });
+  let res;
+  try { res = await fetch(path, { ...opts, headers: { "X-Admin": "1", ...(opts.headers || {}) } }); }
+  catch { throw new Error("Could not reach the dashboard. Is it still running?"); }
   let body = null;
   try { body = await res.json(); } catch { /* not JSON */ }
   if (res.status === 401) { location.replace("/login"); throw new Error("Please log in again."); }
   if (!res.ok) throw new Error((body && body.error) || "Request failed (" + res.status + ")");
   return body;
 }
-function put(path, payload) {
-  return api(path, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-}
-async function apply(promise, ok) {
-  try { data = await promise; render(); toast(ok); return true; }
-  catch (e) { toast(e.message, true); return false; }
-}
+const put = (path, payload) => api(path, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
 
-const all = () => data.categories.flatMap((c) => c.items.map((i) => ({ ...i, category: c.category })));
+/* ---------- data helpers ---------- */
+const all = () => data.categories.flatMap((c) => c.items.map((i) => ({ item: i, category: c.category })));
+const find = (name) => all().find((x) => x.item.name === name);
+const cardOf = (name) => document.getElementById(idOf(name));
+const visibleCards = () => [...$("#grid").children].filter((c) => !c.hidden);
 
-function render() {
-  const items = all();
-  const withPhoto = items.filter((i) => i.photo).length;
-  const withPrice = items.filter((i) => i.price !== null).length;
-  $("#nums").innerHTML = [
-    [items.length, "accessories"],
-    [withPhoto + "/" + items.length, "with photos"],
-    [withPrice + "/" + items.length, "with prices"],
-  ].map(([n, l]) => `<div class="num"><b>${n}</b><span>${l}</span></div>`).join("");
-
-  const attn = [];
-  items.forEach((i) => {
-    // one chip per accessory, naming what it still needs (pink dot = no photo)
-    const need = [!i.photo && "photo", i.price === null && "price"].filter(Boolean);
-    if (need.length) attn.push(`<button class="chip${i.photo ? "" : " nophoto"}" type="button" data-go="${esc(i.name)}"><span class="dot${i.photo ? " p" : ""}"></span>${esc(i.name)} <small>needs ${need.join(" and ")}</small></button>`);
-  });
-  $("#attn").innerHTML = attn.length ? attn.join("") : '<p class="ok">Everything has a photo and a price.</p>';
-
-  $("#filters").innerHTML = ["All", ...data.categories.map((c) => c.category)]
-    .map((c) => `<button type="button" aria-pressed="${c === cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-
-  const q = query.trim().toLowerCase();
-  const shown = items.filter((i) => (cat === "All" || i.category === cat) && (!q || i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q)));
-  $("#grid").innerHTML = shown.length ? shown.map(card).join("") : '<p class="empty">No accessories match.</p>';
-}
-
-function card(i) {
-  const id = idOf(i.name);
-  const tile = i.photo
-    ? `<div class="tile"><img src="${esc(i.photo.src)}" alt="${esc(i.photo.alt)}" width="${i.photo.w}" height="${i.photo.h}"></div>`
-    : `<div class="tile"><span>${esc(i.name)}</span></div>`;
-  const alt = i.photo
-    ? `<div class="field"><label for="${id}-alt">Photo description (alt text)</label><div class="row"><input id="${id}-alt" maxlength="200" value="${esc(i.photo.alt)}"><button class="btn" type="button" data-act="alt">Save</button></div></div>`
+/* ---------- card ---------- */
+function cardEl(i, category) {
+  const id = idOf(i.name), n = esc(i.name), ph = i.photo;
+  const tile = ph
+    ? `<div class="tile" data-drop><img src="${esc(ph.src)}" alt="${esc(ph.alt)}" width="${ph.w}" height="${ph.h}"><div class="prog" hidden><i></i></div></div>`
+    : `<div class="tile none" data-drop>${IMG_ICON}<b>No photo yet</b><small>Drop an image here, or use Add photo</small><div class="prog" hidden><i></i></div></div>`;
+  const alt = ph
+    ? `<div class="field"><div class="lrow"><label for="${id}-alt">Photo description (alt text)</label><span class="cnt" id="${id}-cnt">${ph.alt.length}/200</span></div>
+      <textarea id="${id}-alt" class="alt-in" rows="2" maxlength="200" data-base="${esc(ph.alt)}" aria-describedby="${id}-aerr">${esc(ph.alt)}</textarea>
+      <p class="ferr" id="${id}-aerr" hidden></p>
+      <div class="acts2"><button class="btn pri" type="button" data-act="alt" aria-label="Save description for ${n}" hidden>Save</button><span class="saved" hidden>Saved ✓</span></div></div>`
     : "";
-  const read = i.price === null
-    ? '<div class="read none"><b>No price</b></div>'
-    : `<div class="read"><b>${fmt(i.price)}</b><span>${esc(data.currency)}</span></div>`;
-  return `<article class="card" id="${id}" data-name="${esc(i.name)}">
-    <div class="ch"><span class="ic" aria-hidden="true">${ICON}</span><h3>${esc(i.name)}</h3><small>${esc(i.category)}</small></div>
+  const base = i.price === null ? "" : String(i.price);
+  const label = ph ? "Replace photo" : "Add photo";
+  return `<article class="card" id="${id}" data-name="${n}">
+    <div class="ch"><span class="ic" aria-hidden="true">${ICON}</span><div><p class="cat">${esc(category)}</p><h3>${n}</h3></div></div>
     ${tile}
-    <div><input type="file" id="${id}-file" accept="image/*,.heic" hidden><button class="btn pri" type="button" data-act="photo">Replace photo</button></div>
+    <div class="photoact"><input type="file" id="${id}-file" accept="image/*,.heic" hidden><button class="btn${ph ? "" : " pri"}" type="button" data-act="photo" aria-label="${label} for ${n}" aria-describedby="${id}-herr">${label}</button><p class="ferr" id="${id}-herr" hidden></p></div>
     ${alt}
-    ${read}
-    <div class="field"><label for="${id}-price">Price</label><div class="row"><div class="pre"><span>${esc(data.currency)}</span><input id="${id}-price" inputmode="numeric" pattern="[0-9]*" value="${i.price === null ? "" : i.price}"></div><button class="btn pri" type="button" data-act="price">Save</button><button class="btn" type="button" data-act="clear">Clear price</button></div></div>
+    <div class="field"><label for="${id}-price">Price</label>
+      <div class="pre"><span class="cur">${esc(data.currency)}</span><input class="price-in" id="${id}-price" inputmode="numeric" autocomplete="off" placeholder="No price yet" value="${i.price === null ? "" : fmt(i.price)}" data-base="${base}" aria-describedby="${id}-perr"></div>
+      <p class="ferr" id="${id}-perr" hidden></p>
+      <div class="acts2"><button class="btn pri" type="button" data-act="price" aria-label="Save price for ${n}" hidden>Save</button><span class="saved" hidden>Saved ✓</span>${i.price === null ? "" : `<button class="link" type="button" data-act="clear" aria-label="Clear price for ${n}">Clear price</button>`}</div>
+    </div>
   </article>`;
 }
+function build(item, category) {
+  const t = document.createElement("template");
+  t.innerHTML = cardEl(item, category).trim();
+  return t.content.firstElementChild;
+}
+const isDirty = (el) => (el.classList.contains("price-in") ? norm(el.value) !== el.dataset.base : el.value !== el.dataset.base);
+function autosize(t) {
+  if (!t.offsetParent) return;
+  t.style.height = "auto";
+  t.style.height = t.scrollHeight + 2 + "px";
+}
+function syncDirty(card) {
+  const p = card.querySelector(".price-in"), a = card.querySelector(".alt-in");
+  card.querySelector('[data-act="price"]').hidden = !isDirty(p);
+  if (a) {
+    card.querySelector('[data-act="alt"]').hidden = !isDirty(a);
+    card.querySelector(".cnt").textContent = a.value.length + "/200";
+    autosize(a);
+  }
+}
+const errIds = { price: "perr", alt: "aerr", photo: "herr" };
+function clearErr(card, kind) {
+  const p = card.querySelector("#" + card.id + "-" + errIds[kind]);
+  if (p) { p.hidden = true; p.textContent = ""; }
+  const inp = kind === "price" ? card.querySelector(".price-in") : kind === "alt" ? card.querySelector(".alt-in") : null;
+  if (inp) inp.removeAttribute("aria-invalid");
+}
+function fieldErr(card, kind, msg) {
+  const p = card.querySelector("#" + card.id + "-" + errIds[kind]);
+  p.textContent = msg; p.hidden = false;
+  const inp = kind === "price" ? card.querySelector(".price-in") : kind === "alt" ? card.querySelector(".alt-in") : null;
+  if (inp) { inp.setAttribute("aria-invalid", "true"); inp.focus(); }
+  announce(msg);
+}
+/* re-render just one card; typed text in its other field (and any newer typing) survives */
+function replaceCard(name, sent) {
+  const old = cardOf(name), { item, category } = find(name);
+  const cap = { price: old.querySelector(".price-in").value, alt: old.querySelector(".alt-in")?.value };
+  const oldBase = { price: old.querySelector(".price-in").dataset.base, alt: old.querySelector(".alt-in")?.dataset.base };
+  const nc = build(item, category);
+  const pi = nc.querySelector(".price-in"), ai = nc.querySelector(".alt-in");
+  const keepPrice = sent && sent.field === "price" ? norm(cap.price) !== sent.value : norm(cap.price) !== oldBase.price;
+  if (keepPrice) pi.value = cap.price;
+  if (ai && cap.alt !== undefined) {
+    const keepAlt = sent && sent.field === "alt" ? cap.alt !== sent.value : cap.alt !== oldBase.alt;
+    if (keepAlt) ai.value = cap.alt;
+  }
+  nc.hidden = old.hidden;
+  old.replaceWith(nc);
+  syncDirty(nc);
+  return nc;
+}
+function flashSaved(card, kind) {
+  const s = card.querySelector(kind === "price" ? '[data-act="price"]' : '[data-act="alt"]').parentElement.querySelector(".saved");
+  if (!s) return;
+  s.hidden = false;
+  setTimeout(() => { s.hidden = true; }, 1500);
+}
+async function mutate(card, kind, btn, run) {
+  const flag = "b" + kind;
+  if (card.dataset[flag]) return null;
+  card.dataset[flag] = "1";
+  clearErr(card, kind);
+  const idle = btn.textContent;
+  btn.disabled = true; btn.setAttribute("aria-busy", "true");
+  const t = setTimeout(() => { btn.textContent = "Saving…"; }, 150);
+  try { return { res: await run() }; }
+  catch (e) { fieldErr(card, kind, e.message); return null; }
+  finally {
+    clearTimeout(t); delete card.dataset[flag];
+    btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = idle;
+  }
+}
+function focusPrice(name) {
+  const c = cardOf(name);
+  if (!c) return;
+  c.querySelector(".price-in").focus({ preventScroll: true });
+  c.scrollIntoView({ block: "center", behavior: rm() ? "auto" : "smooth" });
+}
+function nextUnpriced(card) {
+  const list = visibleCards().filter((c) => c === card || find(c.dataset.name).item.price === null);
+  const idx = list.indexOf(card);
+  const rest = [...list.slice(idx + 1), ...list.slice(0, idx)].filter((c) => c !== card);
+  return rest[0]?.dataset.name || null;
+}
 
+/* ---------- actions ---------- */
+async function savePrice(card, viaKey) {
+  const name = card.dataset.name, inp = card.querySelector(".price-in"), btn = card.querySelector('[data-act="price"]');
+  if (card.dataset.bprice) return;
+  const v = norm(inp.value);
+  if (v === inp.dataset.base) return;
+  if (!v) return fieldErr(card, "price", "Enter a price, or use Clear price to remove it.");
+  if (!/^\d+$/.test(v)) return fieldErr(card, "price", "Enter the price as whole numbers, for example 15000.");
+  const n = Number(v);
+  if (n > MAX_PRICE) return fieldErr(card, "price", "The price cannot be more than " + fmt(MAX_PRICE) + ".");
+  const prev = find(name).item.price;
+  const inMissing = view === "@price";
+  const next = inMissing && viaKey ? nextUnpriced(card) : null;
+  const r = await mutate(card, "price", btn, () => put("/api/price", { name, price: n }));
+  if (!r) return;
+  data = r.res;
+  const nc = replaceCard(name, { field: "price", value: v });
+  refresh();
+  flashSaved(nc, "price");
+  toast("Price saved", { undo: () => restorePrice(name, prev) });
+  if (viaKey) {
+    if (inMissing) { if (next) focusPrice(next); else $("#emptyBtn").focus(); }
+    else nc.querySelector(".price-in").focus();
+  }
+}
+async function clearPrice(card, viaKey) {
+  const name = card.dataset.name, btn = card.querySelector('[data-act="clear"]');
+  const prev = find(name).item.price;
+  if (prev === null) return;
+  const r = await mutate(card, "price", btn, () => put("/api/price", { name, price: null }));
+  if (!r) return;
+  data = r.res;
+  const nc = replaceCard(name, null);
+  refresh();
+  toast("Price cleared", { undo: () => restorePrice(name, prev) });
+  if (viaKey) nc.querySelector(".price-in").focus();
+}
+async function restorePrice(name, prev) {
+  try {
+    data = await put("/api/price", { name, price: prev });
+    replaceCard(name, null); refresh();
+    toast(prev === null ? "Price removed again" : "Price restored");
+  } catch (e) { toast(e.message, { err: true }); }
+}
+async function saveAlt(card, viaKey) {
+  const name = card.dataset.name, a = card.querySelector(".alt-in"), btn = card.querySelector('[data-act="alt"]');
+  if (card.dataset.balt || !isDirty(a)) return;
+  const v = a.value.trim();
+  if (!v) return fieldErr(card, "alt", "Describe the photo in a few words.");
+  const r = await mutate(card, "alt", btn, () => put("/api/alt", { name, alt: v }));
+  if (!r) return;
+  data = r.res;
+  const nc = replaceCard(name, { field: "alt", value: a.value });
+  refresh();
+  flashSaved(nc, "alt");
+  toast("Description saved");
+  if (viaKey) nc.querySelector(".alt-in").focus();
+}
+async function restorePhoto(name, prev) {
+  try {
+    data = await put("/api/photo-restore", { name, photo: prev });
+    sticky.delete(name);
+    replaceCard(name, null); refresh();
+    toast("Previous photo restored");
+  } catch (e) { toast(e.message, { err: true }); }
+}
+function upload(card, file) {
+  const name = card.dataset.name;
+  if (card.dataset.bphoto) return;
+  clearErr(card, "photo");
+  if (!(file.type.startsWith("image/") || /\.(heic|heif)$/i.test(file.name))) return fieldErr(card, "photo", "That file is not an image. Choose a JPG, PNG, WebP or HEIC photo.");
+  card.dataset.bphoto = "1";
+  const btn = card.querySelector('[data-act="photo"]'), tile = card.querySelector(".tile");
+  const prog = tile.querySelector(".prog"), bar = prog.firstElementChild;
+  const cur = find(name).item.photo, prev = cur ? { ...cur } : null;
+  const idle = btn.textContent;
+  btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Uploading…";
+  const url = URL.createObjectURL(file);
+  const pv = new Image(); pv.className = "pv"; pv.alt = ""; pv.src = url;
+  tile.classList.add("up"); tile.append(pv); prog.hidden = false;
+  const done = () => { URL.revokeObjectURL(url); delete card.dataset.bphoto; };
+  const fail = (msg) => {
+    done(); pv.remove(); tile.classList.remove("up"); prog.hidden = true; bar.style.transform = "scaleX(0)";
+    btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = idle;
+    fieldErr(card, "photo", msg);
+  };
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "/api/photo?name=" + encodeURIComponent(name));
+  xhr.setRequestHeader("X-Admin", "1");
+  xhr.setRequestHeader("Content-Type", file.type || "image/heic");
+  xhr.upload.onprogress = (e) => { if (e.lengthComputable) bar.style.transform = "scaleX(" + e.loaded / e.total + ")"; };
+  xhr.upload.onload = () => { bar.style.transform = "scaleX(1)"; btn.textContent = "Processing…"; };
+  xhr.onerror = () => fail("Could not reach the dashboard. Is it still running?");
+  xhr.onload = () => {
+    let b = null;
+    try { b = JSON.parse(xhr.responseText); } catch { /* not JSON */ }
+    if (xhr.status === 401) { location.replace("/login"); return; }
+    if (xhr.status < 200 || xhr.status >= 300) return fail((b && b.error) || "Upload failed (" + xhr.status + ")");
+    done();
+    data = b;
+    if (view === "@photo") sticky.add(name);
+    const nc = replaceCard(name, null);
+    refresh();
+    const a = nc.querySelector(".alt-in");
+    if (a) { a.focus(); a.select(); }
+    toast(prev ? "Photo replaced" : "Photo added", { undo: () => restorePhoto(name, prev) });
+  };
+  xhr.send(file);
+}
+
+/* ---------- chrome: stats, attention, filters ---------- */
+function buildFilters() {
+  const f = $("#filters");
+  const mk = (v, t) => { const b = document.createElement("button"); b.type = "button"; b.dataset.view = v; b.setAttribute("aria-pressed", "false"); b.textContent = t; f.append(b); return b; };
+  mk("All", "All");
+  mk("@price", "Missing price");
+  mk("@photo", "Missing photo");
+  data.categories.forEach((c) => mk(c.category, c.category));
+}
+function setView(v) {
+  view = v; sticky.clear();
+  refresh();
+}
+function refresh() {
+  const items = all().map((x) => x.item);
+  const total = items.length, noPhoto = items.filter((i) => !i.photo).length, noPrice = items.filter((i) => i.price === null).length;
+  $("#nItems").textContent = total;
+  $("#nPhoto").textContent = total - noPhoto + "/" + total;
+  $("#nPrice").textContent = total - noPrice + "/" + total;
+  const parts = [];
+  if (noPrice) parts.push(noPrice + (noPrice === 1 ? " needs" : " need") + " a price");
+  if (noPhoto) parts.push(noPhoto + (noPhoto === 1 ? " needs" : " need") + " a photo");
+  const sum = $("#attnSum");
+  sum.textContent = parts.length ? parts.join(" · ") : "All done — every accessory has a photo and a price.";
+  sum.classList.toggle("ok", !parts.length);
+  $("#goPrice").hidden = !noPrice; $("#goPhoto").hidden = !noPhoto;
+  for (const b of $("#filters").children) {
+    if (b.dataset.view === "@price") b.textContent = "Missing price (" + noPrice + ")";
+    if (b.dataset.view === "@photo") b.textContent = "Missing photo (" + noPhoto + ")";
+    b.setAttribute("aria-pressed", String(b.dataset.view === view));
+  }
+  applyFilters(noPrice, noPhoto);
+}
+function applyFilters(noPrice, noPhoto) {
+  const q = query.trim().toLowerCase();
+  let shown = 0;
+  for (const card of $("#grid").children) {
+    const { item, category } = find(card.dataset.name);
+    const okView = view === "All" || (view === "@price" && item.price === null) || (view === "@photo" && (!item.photo || sticky.has(item.name))) || view === category;
+    const okQ = !q || item.name.toLowerCase().includes(q) || category.toLowerCase().includes(q);
+    card.hidden = !(okView && okQ);
+    if (!card.hidden) shown++;
+  }
+  const empty = $("#empty"), msg = $("#emptyMsg"), btn = $("#emptyBtn");
+  const doneView = (view === "@price" && !noPrice) || (view === "@photo" && !noPhoto);
+  empty.hidden = !(doneView || !shown);
+  if (!empty.hidden) {
+    msg.classList.toggle("done", doneView);
+    if (doneView) { msg.textContent = view === "@price" ? "Every accessory has a price" : "Every accessory has a photo"; btn.textContent = "Back to All"; btn.dataset.do = "all"; }
+    else if (query.trim()) { msg.textContent = "No accessories match “" + query.trim() + "”."; btn.textContent = "Clear search"; btn.dataset.do = "search"; }
+    else { msg.textContent = "No accessories in this view."; btn.textContent = "Show all"; btn.dataset.do = "all"; }
+  }
+  document.querySelectorAll(".alt-in").forEach(autosize);
+}
+function jumpTo(el) {
+  let fired = false;
+  const go = () => {
+    if (fired) return;
+    fired = true; removeEventListener("scrollend", go);
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1000);
+  };
+  addEventListener("scrollend", go, { once: true });
+  setTimeout(go, rm() ? 0 : 900);
+  el.scrollIntoView({ behavior: rm() ? "auto" : "smooth", block: "center" });
+}
+function startFlow(v, sel) {
+  setView(v);
+  const first = visibleCards()[0];
+  if (!first) return;
+  first.querySelector(sel).focus({ preventScroll: true });
+  jumpTo(first);
+}
+
+/* ---------- events ---------- */
 document.addEventListener("click", (e) => {
-  const go = e.target.closest("[data-go]");
-  if (go) {
-    cat = "All"; query = ""; $("#q").value = ""; render();
-    const el = document.getElementById(idOf(go.dataset.go));
-    if (el) {
-      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-      el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
-    }
+  const v = e.target.closest("[data-view]");
+  if (v) return setView(v.dataset.view);
+  if (e.target.closest("#goPrice")) return startFlow("@price", ".price-in");
+  if (e.target.closest("#goPhoto")) return startFlow("@photo", '[data-act="photo"]');
+  if (e.target.closest("#emptyBtn")) {
+    if ($("#emptyBtn").dataset.do === "search") { query = ""; $("#q").value = ""; refresh(); $("#q").focus(); }
+    else { query = ""; $("#q").value = ""; setView("All"); }
     return;
   }
-  const f = e.target.closest("[data-cat]");
-  if (f) { cat = f.dataset.cat; render(); return; }
   const b = e.target.closest("[data-act]");
   if (!b) return;
-  const c = b.closest(".card"), name = c.dataset.name, act = b.dataset.act;
-  if (act === "photo") c.querySelector('input[type=file]').click();
-  if (act === "alt") apply(put("/api/alt", { name, alt: c.querySelector('[id$="-alt"]').value }), "Saved");
-  if (act === "clear") apply(put("/api/price", { name, price: null }), "Price cleared");
-  if (act === "price") {
-    const v = c.querySelector('[id$="-price"]').value.replace(/[\s,]/g, "");
-    if (!/^\d+$/.test(v)) { toast("Enter the price as whole numbers, e.g. 15000", true); return; }
-    apply(put("/api/price", { name, price: Number(v) }), "Saved");
-  }
+  const c = b.closest(".card"), act = b.dataset.act, viaKey = e.detail === 0;
+  if (act === "photo") c.querySelector("input[type=file]").click();
+  if (act === "alt") saveAlt(c, viaKey);
+  if (act === "clear") clearPrice(c, viaKey);
+  if (act === "price") savePrice(c, viaKey);
 });
-
-document.addEventListener("change", async (e) => {
+document.addEventListener("change", (e) => {
   const inp = e.target;
   if (!(inp instanceof HTMLInputElement) || inp.type !== "file" || !inp.files.length) return;
-  const file = inp.files[0], c = inp.closest(".card"), btn = c.querySelector('[data-act="photo"]');
-  btn.disabled = true; btn.textContent = "Uploading…";
-  const ok = await apply(api("/api/photo?name=" + encodeURIComponent(c.dataset.name), { method: "POST", headers: { "Content-Type": file.type || "image/heic" }, body: file }), "Photo saved");
-  if (!ok) { btn.disabled = false; btn.textContent = "Replace photo"; inp.value = ""; }
+  const file = inp.files[0];
+  inp.value = "";
+  upload(inp.closest(".card"), file);
 });
-
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (!t.matches(".price-in, .alt-in")) return;
+  const c = t.closest(".card");
+  clearErr(c, t.classList.contains("price-in") ? "price" : "alt");
+  syncDirty(c);
+});
+document.addEventListener("focusin", (e) => {
+  if (e.target.matches(".price-in")) e.target.value = norm(e.target.value);
+});
+document.addEventListener("focusout", (e) => {
+  const t = e.target;
+  if (!t.matches(".price-in")) return;
+  const v = norm(t.value);
+  if (/^\d+$/.test(v) && Number(v) <= MAX_PRICE) t.value = fmt(Number(v));
+});
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && e.target.matches(".card input:not([type=file])")) {
-    const b = e.target.closest(".row").querySelector(".btn.pri, .btn");
-    if (b) b.click();
-  }
+  if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+  const t = e.target;
+  if (t.matches(".price-in")) { e.preventDefault(); savePrice(t.closest(".card"), true); }
+  else if (t.matches(".alt-in")) { e.preventDefault(); saveAlt(t.closest(".card"), true); }
 });
-$("#q").addEventListener("input", (e) => { query = e.target.value; render(); });
+/* drag a photo onto a tile */
+document.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  const t = e.target.closest?.("[data-drop]");
+  document.querySelectorAll(".tile.over").forEach((x) => { if (x !== t) x.classList.remove("over"); });
+  if (t) t.classList.add("over");
+});
+document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.querySelectorAll(".tile.over").forEach((x) => x.classList.remove("over")); });
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+  document.querySelectorAll(".tile.over").forEach((x) => x.classList.remove("over"));
+  const t = e.target.closest?.("[data-drop]");
+  const f = e.dataTransfer?.files?.[0];
+  if (t && f) upload(t.closest(".card"), f);
+});
+addEventListener("beforeunload", (e) => {
+  if ([...document.querySelectorAll(".price-in, .alt-in")].some(isDirty)) { e.preventDefault(); e.returnValue = ""; }
+});
+addEventListener("resize", () => document.querySelectorAll(".alt-in").forEach(autosize));
+$("#q").addEventListener("input", (e) => { query = e.target.value; refresh(); });
 
-api("/api/me").then((m) => { const w = $("#who"); w.textContent = "Signed in as " + m.username; w.hidden = false; }).catch(() => {});
-
+api("/api/me").then((m) => {
+  const b = $("#logoutBtn");
+  b.dataset.tip = "Log out (signed in as " + m.username + ")";
+  b.setAttribute("aria-label", "Log out, signed in as " + m.username);
+}).catch(() => {});
 $("#logoutBtn").addEventListener("click", async () => {
   try { await fetch("/logout", { method: "POST", headers: { "X-Admin": "1" } }); } catch { /* go to login anyway */ }
   location.replace("/login");
@@ -312,16 +737,22 @@ $("#pwForm").addEventListener("submit", async (e) => {
   if (next.length < 10) return pwFail("New password must be at least 10 characters.");
   if (next !== $("#pwCon").value) return pwFail("The new passwords do not match.");
   const btn = $("#pwSave");
-  btn.disabled = true;
+  btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Changing…";
   try {
     await api("/api/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ current, next }) });
     dlg.close();
     toast("Password changed. Other sessions were signed out.");
   } catch (x) { pwFail(x.message); }
-  btn.disabled = false;
+  btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = "Change password";
 });
 
-api("/api/accessories").then((d) => { data = d; render(); }).catch((e) => toast(e.message, true));
+api("/api/accessories").then((d) => {
+  data = d;
+  buildFilters();
+  const grid = $("#grid");
+  for (const { item, category } of all()) grid.append(build(item, category));
+  refresh();
+}).catch((e) => toast(e.message, { err: true }));
 </script>
 </body>
 </html>

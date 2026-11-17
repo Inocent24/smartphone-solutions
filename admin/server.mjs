@@ -416,6 +416,32 @@ async function handleApi(req, res, url) {
     }
   }
 
+  if (route === "PUT /api/photo-restore") {
+    // undo support: put back a previous photo object (or no photo). Only files already in /products/ are accepted.
+    const body = await readJson(req);
+    const ph = body.photo;
+    let photo = null;
+    if (ph !== null) {
+      const ok = ph && typeof ph === "object" && !Array.isArray(ph) &&
+        typeof ph.src === "string" && /^\/products\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(ph.src) && !ph.src.includes("..") &&
+        typeof ph.alt === "string" && ph.alt.trim().length >= 1 && ph.alt.trim().length <= 200 &&
+        Number.isInteger(ph.w) && ph.w > 0 && ph.w <= 20000 && Number.isInteger(ph.h) && ph.h > 0 && ph.h <= 20000;
+      if (!ok) throw new HttpError(400, "That photo cannot be restored.");
+      const file = path.join(PRODUCTS_DIR, ph.src.slice("/products/".length));
+      let st;
+      try { st = await fs.stat(file); } catch { throw new HttpError(400, "That photo file no longer exists."); }
+      if (!st.isFile()) throw new HttpError(400, "That photo file no longer exists.");
+      photo = { src: ph.src, alt: ph.alt.trim(), w: ph.w, h: ph.h };
+    }
+    return send(res, 200, await exclusive(async () => {
+      const data = await loadData();
+      const item = findItem(data, body.name);
+      item.photo = photo;
+      await saveData(data);
+      return data;
+    }));
+  }
+
   throw new HttpError(404, "Unknown API route.");
 }
 
