@@ -165,7 +165,7 @@ export const content = {
     description: "Phone and computer repairs, software services, printing and electronic accessories in Salima Town, Malawi.",
     servicesDescription:
       "Phone repairs, flashing and supported unlocking, PC and laptop repair, Windows and Microsoft Office, printing, lamination, antivirus and websites in Salima Town, Malawi.",
-    productsDescription:
+    accessoriesDescription:
       "Chargers, cables, cases, screen protectors, headphones, earbuds, laptop chargers and antivirus at Kariakoo Complex, Salima Town. We don't sell mobile phones.",
   },
 
@@ -236,7 +236,7 @@ export const content = {
     ],
   },
 
-  products: {
+  accessories: {
     heading: "Accessories",
     ctaLabel: "Order on WhatsApp",
     categories,

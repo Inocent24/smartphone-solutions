@@ -3,7 +3,7 @@ import { ContactButton } from "@/components/ui/ContactButton";
 import { SiteNav } from "@/components/ui/SiteNav";
 
 // Owner's product photos (Desktop/products) fill every tile: photo only, no words.
-const ph = content.products.photos;
+const ph = content.accessories.photos;
 const PHOTOS = {
   chargers: ph.Chargers,
   cables: ph.Cables,

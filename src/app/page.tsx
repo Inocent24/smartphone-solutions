@@ -2,7 +2,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { PromoSection } from "@/components/sections/PromoSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import { ProductsSection } from "@/components/sections/ProductsSection";
+import { AccessoriesSection } from "@/components/sections/AccessoriesSection";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { ContactFooter } from "@/components/sections/ContactFooter";
 
@@ -14,7 +14,7 @@ export default function Home() {
       <PromoSection />
       <AboutSection />
       <ServicesSection />
-      <ProductsSection />
+      <AccessoriesSection />
       <ContactFooter />
     </main>
     </MotionProvider>

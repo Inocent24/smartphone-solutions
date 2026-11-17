@@ -10,7 +10,7 @@ const ALL = "All";
  * category. Without script every category shows, so nothing is hidden. Each item shows its photo and name.
  */
 export function ShopGrid() {
-  const p = content.products;
+  const p = content.accessories;
   const [active, setActive] = useState<string>(ALL);
   const tabs = [ALL, ...p.categories.map((c) => c.category)];
   const shown = active === ALL ? p.categories : p.categories.filter((c) => c.category === active);

@@ -4,8 +4,8 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 // Cards are photo only (owner's call, 2026-11-14): no visible words. The whole card is the WhatsApp order link,
 // and its name comes from aria-label so screen readers still hear the category.
-export function ProductsSection() {
-  const p = content.products;
+export function AccessoriesSection() {
+  const p = content.accessories;
   const featured = p.featured.flatMap((name) => p.categories.filter((c) => c.category === name));
   return (
     <section id="accessories" className="frame relative z-10 -mt-10 rounded-t-[40px] bg-[#E3EBE6] pb-[var(--gap-half)] pt-[calc(var(--gap-half)*1.4)]">

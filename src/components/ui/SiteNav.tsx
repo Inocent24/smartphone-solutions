@@ -8,10 +8,10 @@ import { ContactButton } from "@/components/ui/ContactButton";
 
 /** Floating header card: name, links and the same Contact us button as the hero (address and review links live in the footer, top strip removed 2026-11-14). Below 1024px the links move into a Menu panel. `base` is "/" on pages other than home, so the section links lead back to it. */
 export function SiteNav({ base = "" }: { base?: "" | "/" }) {
-  const { hero, nav, services, products } = content;
+  const { hero, nav, services, accessories } = content;
   const menus: Record<string, { label: string; href: string }[]> = {
     "#services": services.groups.map((g) => ({ label: g.name, href: `/services#${g.id}` })),
-    "#accessories": products.categories.map((c) => ({ label: c.category, href: `/accessories#${categorySlug(c.category)}` })),
+    "#accessories": accessories.categories.map((c) => ({ label: c.category, href: `/accessories#${categorySlug(c.category)}` })),
   };
   // "you are here": the nav entry for the current page (impeccable critique, 2026-11-15). The home page counts as Home.
   const pathname = usePathname();
