@@ -20,6 +20,17 @@ button,input{font:inherit;color:inherit}
 .ib:hover{background:var(--chip)}
 .ib.on{background:var(--em);color:#fff}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:14px}
+.who{margin:4px 0 0;font-size:14px;color:var(--muted)}
+dialog{border:0;border-radius:28px;padding:32px;width:min(420px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(11,18,21,.25);color:var(--ink);font-family:inherit}
+dialog::backdrop{background:rgba(11,18,21,.45)}
+dialog h2{margin:0 0 16px;font-size:22px;font-weight:500}
+dialog form{display:flex;flex-direction:column;gap:14px}
+dialog .field input{min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:#fff}
+dialog .field input:focus{outline:3px solid var(--em);outline-offset:2px}
+.perr{background:#FCE8F1;border:1px solid var(--pink);color:#7A1646;border-radius:14px;padding:10px 14px;margin:0}
+.perr[hidden]{display:none}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .main{margin-left:88px;padding:40px 40px 64px;max-width:1500px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
 h1{font-size:44px;font-weight:700;margin:0;line-height:1.1}
@@ -89,6 +100,7 @@ h1{font-size:44px;font-weight:700;margin:0;line-height:1.1}
 @media(max-width:760px){
 .side{inset:0 0 auto 0;width:auto;height:64px;flex-direction:row;padding:8px 16px;justify-content:flex-start;border-right:0;border-bottom:1px solid var(--line)}
 .logo{margin:0 8px 0 0}
+.side .bottom{margin:0 0 0 auto;flex-direction:row;gap:4px}
 .main{margin:64px 0 0;padding:24px 16px 48px}
 h1{font-size:32px}.grid{grid-template-columns:1fr}
 .num b{font-size:52px}.search input{width:140px}
@@ -103,12 +115,17 @@ h1{font-size:32px}.grid{grid-template-columns:1fr}
   <a class="ib on" href="#top" aria-label="Accessories" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
   <a class="ib" href="http://localhost:3000/accessories" target="_blank" rel="noopener" aria-label="Preview shop" title="Needs npm run dev"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></a>
   <a class="ib" href="#publish" aria-label="How to publish"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></a>
+  <div class="bottom">
+    <button class="ib" type="button" id="pwBtn" aria-label="Change password" title="Change password"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/><path d="m14 9 2 2"/></svg></button>
+    <button class="ib" type="button" id="logoutBtn" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+  </div>
 </nav>
 <main class="main" id="top">
   <header class="head">
     <div>
       <h1>Accessories dashboard</h1>
       <p class="sub">Update photos and prices. The site changes after the next build.</p>
+      <p class="who" id="who" hidden></p>
     </div>
     <div class="tools">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search accessories" aria-label="Search accessories"></label>
@@ -140,6 +157,16 @@ h1{font-size:32px}.grid{grid-template-columns:1fr}
     <p>Photos used on the home page hero and category cards also change when you replace them here.</p>
   </section>
 </main>
+<dialog id="pwDlg" aria-labelledby="pwTitle">
+  <form id="pwForm" method="dialog" novalidate>
+    <h2 id="pwTitle">Change password</h2>
+    <div class="field"><label for="pwCur">Current password</label><input id="pwCur" type="password" autocomplete="current-password" maxlength="200"></div>
+    <div class="field"><label for="pwNew">New password (at least 10 characters)</label><input id="pwNew" type="password" autocomplete="new-password" maxlength="200"></div>
+    <div class="field"><label for="pwCon">Confirm new password</label><input id="pwCon" type="password" autocomplete="new-password" maxlength="200"></div>
+    <p class="perr" id="pwErr" role="alert" hidden></p>
+    <div class="acts"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn pri" type="submit" id="pwSave">Change password</button></div>
+  </form>
+</dialog>
 <div id="toast" aria-live="polite" role="status"></div>
 
 <script>
@@ -163,6 +190,7 @@ async function api(path, opts = {}) {
   const res = await fetch(path, { ...opts, headers: { "X-Admin": "1", ...(opts.headers || {}) } });
   let body = null;
   try { body = await res.json(); } catch { /* not JSON */ }
+  if (res.status === 401) { location.replace("/login"); throw new Error("Please log in again."); }
   if (!res.ok) throw new Error((body && body.error) || "Request failed (" + res.status + ")");
   return body;
 }
@@ -265,6 +293,33 @@ document.addEventListener("keydown", (e) => {
   }
 });
 $("#q").addEventListener("input", (e) => { query = e.target.value; render(); });
+
+api("/api/me").then((m) => { const w = $("#who"); w.textContent = "Signed in as " + m.username; w.hidden = false; }).catch(() => {});
+
+$("#logoutBtn").addEventListener("click", async () => {
+  try { await fetch("/logout", { method: "POST", headers: { "X-Admin": "1" } }); } catch { /* go to login anyway */ }
+  location.replace("/login");
+});
+const dlg = $("#pwDlg"), perr = $("#pwErr");
+const pwFail = (m) => { perr.textContent = m; perr.hidden = false; };
+$("#pwBtn").addEventListener("click", () => { $("#pwForm").reset(); perr.hidden = true; dlg.showModal(); $("#pwCur").focus(); });
+$("#pwCancel").addEventListener("click", () => dlg.close());
+$("#pwForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  perr.hidden = true;
+  const current = $("#pwCur").value, next = $("#pwNew").value;
+  if (!current) return pwFail("Enter your current password.");
+  if (next.length < 10) return pwFail("New password must be at least 10 characters.");
+  if (next !== $("#pwCon").value) return pwFail("The new passwords do not match.");
+  const btn = $("#pwSave");
+  btn.disabled = true;
+  try {
+    await api("/api/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ current, next }) });
+    dlg.close();
+    toast("Password changed. Other sessions were signed out.");
+  } catch (x) { pwFail(x.message); }
+  btn.disabled = false;
+});
 
 api("/api/accessories").then((d) => { data = d; render(); }).catch((e) => toast(e.message, true));
 </script>

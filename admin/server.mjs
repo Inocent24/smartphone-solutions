@@ -6,6 +6,8 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+import crypto from "node:crypto";
+import readline from "node:readline/promises";
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -14,6 +16,14 @@ const DATA_FILE = path.join(ROOT, "src", "data", "accessories.json");
 const INDEX_FILE = path.join(ROOT, "admin", "index.html");
 const PRODUCTS_DIR = path.join(PUBLIC_DIR, "products");
 const CWEBP = "/usr/local/bin/cwebp";
+const LOGIN_FILE = path.join(ROOT, "admin", "login.html");
+const AUTH_FILE = process.env.ADMIN_AUTH_FILE ? path.resolve(process.env.ADMIN_AUTH_FILE) : path.join(ROOT, "admin", ".auth.json");
+const COOKIE = "ss_admin";
+const SESSION_MS = 12 * 60 * 60 * 1000;
+const MAX_FORM = 16 * 1024;
+const MAX_FAILS = 5;
+const FAIL_WINDOW_MS = 15 * 60 * 1000;
+const LOCK_MS = 15 * 60 * 1000;
 const PORT = Number(process.env.ADMIN_PORT) || 4400;
 const MAX_JSON = 64 * 1024;
 const MAX_PHOTO = 20 * 1024 * 1024;
@@ -38,8 +48,13 @@ class HttpError extends Error {
   }
 }
 
-function send(res, status, body, type = "application/json; charset=utf-8") {
-  res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+function send(res, status, body, type = "application/json; charset=utf-8", extra = {}) {
+  const headers = { "Content-Type": type, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra };
+  if (type.startsWith("text/html")) {
+    headers["X-Frame-Options"] = "DENY";
+    headers["Referrer-Policy"] = "no-referrer";
+  }
+  res.writeHead(status, headers);
   res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 
@@ -140,6 +155,205 @@ async function processPhoto(bytes) {
   }
 }
 
+
+// ---------- login, sessions, credentials ----------
+const scrypt = (password, salt) =>
+  new Promise((resolve, reject) =>
+    crypto.scrypt(password, salt, 64, { N: 16384, r: 8, p: 1 }, (err, key) => (err ? reject(err) : resolve(key))));
+
+async function readAuth() {
+  try {
+    const a = JSON.parse(await fs.readFile(AUTH_FILE, "utf8"));
+    if (typeof a.username === "string" && typeof a.salt === "string" && typeof a.hash === "string") return a;
+  } catch { /* missing or unreadable: treated as not set up */ }
+  return null;
+}
+
+async function writeAuth(username, password) {
+  const salt = crypto.randomBytes(16);
+  const hash = await scrypt(password, salt);
+  const creds = { username, salt: salt.toString("hex"), hash: hash.toString("hex"), created: new Date().toISOString() };
+  const tmp = `${AUTH_FILE}.${process.pid}.${Date.now()}.tmp`;
+  await fs.writeFile(tmp, JSON.stringify(creds, null, 2) + "\n", { mode: 0o600 });
+  await fs.chmod(tmp, 0o600);
+  await fs.rename(tmp, AUTH_FILE);
+  return creds;
+}
+
+// always runs a full scrypt so a wrong username takes as long as a wrong password
+async function checkLogin(creds, username, password) {
+  const salt = Buffer.from(creds.salt, "hex");
+  const expected = Buffer.from(creds.hash, "hex");
+  const got = await scrypt(String(password), salt);
+  const hashOk = got.length === expected.length && crypto.timingSafeEqual(got, expected);
+  const a = Buffer.from(String(username)), b = Buffer.from(creds.username);
+  const nameOk = a.length === b.length && crypto.timingSafeEqual(a, b);
+  return hashOk && nameOk;
+}
+
+const sessions = new Map(); // token -> { username, expires }
+setInterval(() => {
+  const now = Date.now();
+  for (const [t, s] of sessions) if (s.expires <= now) sessions.delete(t);
+}, 10 * 60 * 1000).unref();
+
+function newSession(username) {
+  const token = crypto.randomBytes(32).toString("hex");
+  sessions.set(token, { username, expires: Date.now() + SESSION_MS });
+  return token;
+}
+const sessionCookie = (token) => `${COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_MS / 1000}`;
+const clearCookie = () => `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`;
+
+function tokenOf(req) {
+  for (const part of (req.headers.cookie || "").split(";")) {
+    const i = part.indexOf("=");
+    if (i > 0 && part.slice(0, i).trim() === COOKIE) return part.slice(i + 1).trim();
+  }
+  return null;
+}
+function sessionOf(req) {
+  const token = tokenOf(req);
+  const s = token && sessions.get(token);
+  if (!s) return null;
+  if (s.expires <= Date.now()) {
+    sessions.delete(token);
+    return null;
+  }
+  s.expires = Date.now() + SESSION_MS; // sliding
+  return { token, username: s.username };
+}
+
+// global limiter (this server only listens on localhost)
+let fails = [];
+let lockedUntil = 0;
+function lockMessage() {
+  const mins = Math.max(1, Math.ceil((lockedUntil - Date.now()) / 60000));
+  const at = new Date(lockedUntil).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  return `Too many failed attempts. Try again at ${at} (in about ${mins} minute${mins === 1 ? "" : "s"}).`;
+}
+function assertNotLocked() {
+  if (lockedUntil > Date.now()) throw new HttpError(429, lockMessage());
+}
+function recordFailure() {
+  const now = Date.now();
+  fails = fails.filter((t) => now - t < FAIL_WINDOW_MS);
+  fails.push(now);
+  if (fails.length >= MAX_FAILS) {
+    lockedUntil = now + LOCK_MS;
+    fails = [];
+  }
+}
+
+function checkOrigin(req) {
+  const origin = req.headers.origin;
+  if (origin === undefined) return;
+  if (origin !== `http://127.0.0.1:${PORT}` && origin !== `http://localhost:${PORT}`) throw new HttpError(403, "Bad Origin header.");
+}
+
+async function readForm(req) {
+  const raw = (await readBody(req, MAX_FORM)).toString("utf8");
+  const type = (req.headers["content-type"] || "").toLowerCase();
+  if (type.startsWith("application/json")) {
+    try {
+      const v = JSON.parse(raw);
+      if (v === null || typeof v !== "object" || Array.isArray(v)) throw new Error();
+      return v;
+    } catch {
+      throw new HttpError(400, "Body must be a JSON object.");
+    }
+  }
+  return Object.fromEntries(new URLSearchParams(raw));
+}
+
+const validUsername = (u) => typeof u === "string" && /^[A-Za-z0-9._-]{3,32}$/.test(u);
+const validPassword = (p) => typeof p === "string" && p.length >= 10 && p.length <= 200;
+const redirect = (res, to, headers = {}) => {
+  res.writeHead(302, { Location: to, "Cache-Control": "no-store", ...headers });
+  res.end();
+};
+
+let settingUp = false;
+async function pageRoutes(req, res, url, creds, session) {
+  const p = url.pathname;
+  const isGet = req.method === "GET" || req.method === "HEAD";
+  if (p === "/login" || p === "/setup") {
+    if (p === "/setup" && creds) {
+      if (!isGet) throw new HttpError(404, "Not found.");
+      return redirect(res, "/login");
+    }
+    if (p === "/login" && !creds) return redirect(res, "/setup");
+    if (isGet) {
+      if (session) return redirect(res, "/");
+      const page = (await fs.readFile(LOGIN_FILE, "utf8")).replace("{{MODE}}", p.slice(1));
+      return send(res, 200, page, TYPES[".html"]);
+    }
+    if (req.method !== "POST") throw new HttpError(405, "Method not allowed.");
+    const body = await readForm(req);
+    if (p === "/setup") {
+      if (settingUp) throw new HttpError(409, "Setup is already in progress.");
+      settingUp = true;
+      try {
+        if (!validUsername(body.username)) throw new HttpError(400, "Username must be 3 to 32 characters: letters, numbers, dot, dash or underscore.");
+        if (!validPassword(body.password)) throw new HttpError(400, "Password must be at least 10 characters.");
+        if (body.password !== body.confirm) throw new HttpError(400, "The two passwords do not match.");
+        if (await readAuth()) throw new HttpError(404, "Not found.");
+        await writeAuth(body.username, body.password);
+      } finally {
+        settingUp = false;
+      }
+      return send(res, 200, { ok: true }, undefined, { "Set-Cookie": sessionCookie(newSession(body.username)) });
+    }
+    assertNotLocked();
+    const ok = typeof body.username === "string" && typeof body.password === "string" && body.password.length <= 200 &&
+      (await checkLogin(creds, body.username, body.password));
+    if (!ok) {
+      recordFailure();
+      if (lockedUntil > Date.now()) throw new HttpError(429, lockMessage());
+      throw new HttpError(401, "Wrong username or password.");
+    }
+    fails = [];
+    return send(res, 200, { ok: true }, undefined, { "Set-Cookie": sessionCookie(newSession(creds.username)) });
+  }
+  return false;
+}
+
+async function handleAuthApi(req, res, url, creds, session) {
+  const route = `${req.method} ${url.pathname}`;
+  if (route === "GET /api/me") return send(res, 200, { username: session.username });
+  if (route === "POST /logout") {
+    sessions.delete(session.token);
+    return send(res, 200, { ok: true }, undefined, { "Set-Cookie": clearCookie() });
+  }
+  if (route === "POST /api/password") {
+    const body = await readForm(req);
+    assertNotLocked();
+    if (typeof body.current !== "string" || !(await checkLogin(creds, creds.username, body.current))) {
+      recordFailure();
+      if (lockedUntil > Date.now()) throw new HttpError(429, lockMessage());
+      throw new HttpError(403, "Current password is wrong.");
+    }
+    if (!validPassword(body.next)) throw new HttpError(400, "New password must be at least 10 characters.");
+    await writeAuth(creds.username, body.next);
+    for (const t of [...sessions.keys()]) if (t !== session.token) sessions.delete(t);
+    return send(res, 200, { ok: true });
+  }
+  return false;
+}
+
+if (process.argv.includes("--reset-login")) {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const answer = await rl.question("Type RESET to delete the dashboard login: ");
+  rl.close();
+  if (answer.trim() === "RESET") {
+    await fs.rm(AUTH_FILE, { force: true });
+    console.log("Login deleted. Start the dashboard and it will ask you to create a new one.");
+  } else {
+    console.log("Nothing changed.");
+  }
+  process.exit(0);
+}
+
 async function handleApi(req, res, url) {
   const route = `${req.method} ${url.pathname}`;
   if (route === "GET /api/accessories") return send(res, 200, await loadData());
@@ -232,7 +446,22 @@ const server = http.createServer(async (req, res) => {
     if (host !== `127.0.0.1:${PORT}` && host !== `localhost:${PORT}`) throw new HttpError(403, "Bad Host header.");
     const url = new URL(req.url || "/", `http://${host}`);
     const mutating = !["GET", "HEAD"].includes(req.method || "");
-    if (mutating && req.headers["x-admin"] !== "1") throw new HttpError(403, "Missing X-Admin header.");
+    const isForm = mutating && (url.pathname === "/login" || url.pathname === "/setup");
+    if (mutating) checkOrigin(req);
+    if (mutating && !isForm && req.headers["x-admin"] !== "1") throw new HttpError(403, "Missing X-Admin header.");
+
+    const creds = await readAuth();
+    const session = creds ? sessionOf(req) : null;
+    if (await pageRoutes(req, res, url, creds, session) !== false) return;
+
+    if (!creds || !session) {
+      if (url.pathname.startsWith("/api/") || url.pathname === "/logout") {
+        res.setHeader("Set-Cookie", clearCookie());
+        return send(res, 401, { error: "Please log in again." });
+      }
+      return redirect(res, creds ? "/login" : "/setup");
+    }
+    if ((await handleAuthApi(req, res, url, creds, session)) !== false) return;
 
     if (url.pathname.startsWith("/api/")) return await handleApi(req, res, url);
     if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "Method not allowed.");

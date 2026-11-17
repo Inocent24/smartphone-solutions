@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local design-critique output
 .impeccable/
+
+# local dashboard login (hash + salt)
+admin/.auth.json
