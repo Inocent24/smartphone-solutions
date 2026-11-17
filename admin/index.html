@@ -33,7 +33,7 @@ button[aria-busy=true]{cursor:progress}
 
 /* rail */
 .side{position:fixed;inset:0 auto 0 0;width:88px;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0;box-shadow:8px 0 20px var(--sd),2px 0 0 var(--hi);z-index:5}
-.logo{width:44px;height:44px;border-radius:14px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:18px;box-shadow:var(--raise-xs)}
+.logo{width:52px;height:52px;margin-bottom:18px;display:grid;place-items:center}.logo-mark{width:52px;height:52px;display:block}
 .ib{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--bg);box-shadow:var(--raise-xs);border:0;text-decoration:none;cursor:pointer;padding:0}
 .ib.on{box-shadow:var(--inset-xs);color:var(--em-t)}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -217,7 +217,7 @@ dialog,dialog[open]{transform:none}
 </head>
 <body>
 <nav class="side" aria-label="Dashboard">
-  <div class="logo" aria-hidden="true">SS</div>
+  <div class="logo"><svg class="logo-mark" role="img" aria-label="Smartphone Solutions" focusable="false" width="400" height="400" viewBox="0 0 400 400" version="1.1" id="sbm-svg5" xmlns="http://www.w3.org/2000/svg" > <title id="sbm-title1">Smartphone Solutions, gold-favicon</title> <defs id="sbm-defs4"> <mask id="sbm-k" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"> <rect width="400" height="400" fill="#fff" id="sbm-rect1" /> <path d="M 286,176 L 187.0,176 A 26,26 0 0 0 187.0,228 L 213.0,228 A 26,26 0 0 1 213.0,280 L 114,280" fill="none" stroke="#000" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round" id="sbm-path1" /> <rect x="207.0" y="157.0" width="14" height="38" fill="#fff" id="sbm-rect2" /> <rect x="193.0" y="209.0" width="14" height="38" fill="#fff" id="sbm-rect3" /> <rect x="179.0" y="261.0" width="14" height="38" fill="#fff" id="sbm-rect4" /> </mask> </defs> <g id="sbm-g5"> <path d="M 118,36 L 246,36 L 308,98 L 308,338 Q 308,364 282,364 L 118,364 Q 92,364 92,338 L 92,62 Q 92,36 118,36 Z" fill="none" stroke="#000000" stroke-width="26" stroke-linejoin="round" id="sbm-path4" /> <rect x="126" y="130" width="148" height="196" rx="28" fill="#C8992F" mask="url(#sbm-k)" id="sbm-rect5" /> </g> </svg></div>
   <a class="ib" href="#publish" data-tip="How to publish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span class="lb">Help</span></a>
   <div class="bottom">
     <button class="ib" type="button" id="pwBtn" data-tip="Change password"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/><path d="m14 9 2 2"/></svg><span class="lb">Password</span></button>
