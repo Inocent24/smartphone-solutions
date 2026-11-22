@@ -1,0 +1,21 @@
+node_modules
+.next
+out
+.git
+.gitignore
+docs
+.env*
+.idea
+.claude
+.agents
+.impeccable
+.remember
+.taste-skill
+graphify-out
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+# admin login (hashed credentials) must never enter an image
+admin/.auth.json
+admin/.auth.json.*
+**/.auth.json*

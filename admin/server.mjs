@@ -25,6 +25,9 @@ const MAX_FAILS = 5;
 const FAIL_WINDOW_MS = 15 * 60 * 1000;
 const LOCK_MS = 15 * 60 * 1000;
 const PORT = Number(process.env.ADMIN_PORT) || 4400;
+// Bind address. Stays 127.0.0.1 unless ADMIN_HOST is set; Docker sets 0.0.0.0 (the compose port mapping is still loopback-only).
+// The Host/Origin checks below are unchanged and still only accept 127.0.0.1:PORT or localhost:PORT.
+const HOST = process.env.ADMIN_HOST || "127.0.0.1";
 const MAX_JSON = 64 * 1024;
 const MAX_PHOTO = 20 * 1024 * 1024;
 const MAX_SIDE = 1100;
@@ -539,6 +542,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Accessories dashboard: http://127.0.0.1:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Accessories dashboard: http://127.0.0.1:${PORT}${HOST === "127.0.0.1" ? "" : ` (listening on ${HOST})`}`);
 });

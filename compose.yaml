@@ -1,0 +1,45 @@
+name: smartphone-solutions
+
+# Profiles: dev (3020), prod (3021), admin (4400). All ports are bound to 127.0.0.1 only.
+#   docker compose --profile dev up --build
+#   docker compose --profile prod up --build -d
+#   docker compose --profile admin up --build -d
+services:
+  dev:
+    profiles: [dev]
+    build: { context: ., target: dev }
+    ports:
+      - "127.0.0.1:3020:3000"
+    environment:
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules   # never the Mac's node_modules
+      - next_cache:/app/.next
+
+  prod:
+    profiles: [prod]
+    build: { context: ., target: site }
+    ports:
+      - "127.0.0.1:3021:80"
+    restart: unless-stopped
+
+  admin:
+    profiles: [admin]
+    build: { context: ., target: admin }
+    # container port == host port so the server's Host/Origin checks (127.0.0.1:4400 / localhost:4400) still pass.
+    # Inside the container it listens on 0.0.0.0 (ADMIN_HOST); the host side is loopback-only.
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-4400}:${ADMIN_PORT:-4400}"
+    environment:
+      ADMIN_PORT: "${ADMIN_PORT:-4400}"
+    volumes:
+      - ./src/data:/app/src/data
+      - ./public/products:/app/public/products
+      - admin_auth:/data   # hashed login, kept out of the project and out of images
+
+volumes:
+  node_modules:
+  next_cache:
+  admin_auth:
