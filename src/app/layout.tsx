@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Kanit } from "next/font/google";
 import { content, siteUrl } from "@/content";
+import { BackToTop } from "@/components/ui/BackToTop";
 import "./globals.css";
 
 const kanit = Kanit({
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
+        <BackToTop />
       </body>
     </html>
   );
