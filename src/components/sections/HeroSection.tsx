@@ -48,11 +48,11 @@ export function HeroSection() {
         <h1 className="hero-title">
           {hero.headingLines.map((line, i) => (
             <span key={line} className="ln">
-              {/* the last line ("repairs") is raspberry pink like the button arrow; large type keeps it readable */}
+              {/* last line "REPAIRS" in toxic violet (user, 2026-11-28); large type keeps it readable */}
               <span
                 style={{
                   animationDelay: `${0.15 + i * 0.07}s`,
-                  ...(i === hero.headingLines.length - 1 ? { color: "#E25098" } : {}),
+                  ...(i === hero.headingLines.length - 1 ? { color: "#8F00FF" } : {}),
                 }}
               >
                 {/* "&" takes the emerald of the Contact button */}
