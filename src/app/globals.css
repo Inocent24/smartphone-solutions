@@ -440,13 +440,13 @@ button:focus-visible {
   outline-color: #f7f9f8;
 }
 
-/* ContactButton: thick obsidian-black ring outside the button with a small gap; on keyboard focus the ring turns emerald */
+/* ContactButton: thick obsidian-black ring outside the button with a small gap; on keyboard focus the ring turns violet */
 .contact-btn {
   outline: 3px solid #0b1215;
   outline-offset: 3px;
 }
 .contact-btn:focus-visible {
-  outline: 3px solid #047857;
+  outline: 3px solid #8F00FF;
   outline-offset: 3px;
 }
 
