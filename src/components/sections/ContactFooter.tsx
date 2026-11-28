@@ -37,7 +37,7 @@ export function ContactFooter() {
           <h3 className={label}>Visit</h3>
           <p className="t-body max-w-[16rem] pb-2">{c.address}</p>
           {/* same violet button as the rest of the site (darker violet on hover) */}
-          <div className="pb-2">
+          <div className="flex flex-col items-start gap-4 pb-2 pt-2">
             <LiveProjectButton
               label={c.mapsLabel}
               href={c.mapsHref}
@@ -48,10 +48,16 @@ export function ContactFooter() {
                 </svg>
               }
             />
+            <LiveProjectButton
+              label={c.reviewLabel}
+              href={c.reviewHref}
+              icon={
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              }
+            />
           </div>
-          <a href={c.reviewHref} target="_blank" rel="noopener noreferrer" className={link}>
-            {c.reviewLabel}
-          </a>
         </div>
 
         <div>
@@ -63,22 +69,13 @@ export function ContactFooter() {
           </ul>
         </div>
 
-        {/* Phones: the WhatsApp action leads, full width; from md it sits in the last column like the reference. */}
+        {/* Phones: the phone number leads, full width; from md it sits in the last column like the reference. */}
         <div className="order-first col-span-2 flex flex-col items-start md:order-none md:col-span-1">
           <h3 className={label}>Contact</h3>
-          {/* plain link: the button lives on the hero only */}
-          <a
-            href={c.whatsappHref}
-            target={c.whatsappHref.startsWith("http") ? "_blank" : undefined}
-            rel="noopener noreferrer"
-            className={`${link} font-medium underline underline-offset-4`}
-          >
-            {c.whatsappLabel}
-          </a>
           {c.phoneHref && (
             <a
               href={c.phoneHref}
-              className={`${link} mt-3 whitespace-nowrap font-medium underline underline-offset-4`}
+              className={`${link} whitespace-nowrap font-medium underline underline-offset-4`}
             >
               {c.phoneLabel}
             </a>
