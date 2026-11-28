@@ -45,7 +45,7 @@ export function AccessoriesSection() {
       <div className="mt-8 md:mt-10">
         <Link
           href="/accessories"
-          className="t-small inline-flex min-h-12 items-center rounded-none bg-[#8F00FF] px-8 py-3 font-medium text-[#F7F9F8] transition-[background-color,color,transform] duration-150 hover:bg-[#E25098] hover:text-[#0B1215] active:scale-[0.97]"
+          className="t-small inline-flex min-h-12 items-center rounded-none bg-[#8F00FF] px-8 py-3 font-medium text-[#F7F9F8] transition-[background-color,color,transform] duration-150 hover:bg-[#6A00BF] hover:text-[#F7F9F8] active:bg-[#6A00BF] active:scale-[0.97]"
         >
           {p.allLabel}
         </Link>
