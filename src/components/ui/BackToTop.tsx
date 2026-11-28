@@ -25,7 +25,7 @@ export function BackToTop() {
       onClick={toTop}
       aria-label="Back to the top"
       tabIndex={shown ? 0 : -1}
-      className={`fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-none bg-[#8F00FF] text-[#F7F9F8] shadow-[0_8px_24px_rgba(11,18,21,0.25)] ring-2 ring-[#0B1215] transition-[opacity,transform,background-color,color] duration-200 ease-out hover:bg-[#6A00BF] hover:text-[#F7F9F8] active:bg-[#6A00BF] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0B1215] motion-reduce:transition-none md:bottom-8 md:right-8 ${
+      className={`fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-none bg-[#8F00FF] text-[#F7F9F8] btn-ring shadow-[0_0_0_3px_#F7F9F8,0_8px_24px_rgba(11,18,21,0.25)] transition-[opacity,transform,background-color,color] duration-200 ease-out hover:bg-[#6A00BF] hover:text-[#F7F9F8] active:bg-[#6A00BF] motion-reduce:transition-none md:bottom-8 md:right-8 ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

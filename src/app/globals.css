@@ -440,14 +440,25 @@ button:focus-visible {
   outline-color: #f7f9f8;
 }
 
-/* ContactButton: thick obsidian-black ring outside the button with a small gap; on keyboard focus the ring turns violet */
-.contact-btn {
+/* .btn-ring: thick obsidian-black ring outside a solid button with a small gap (hero look). On keyboard focus the ring turns violet. */
+.btn-ring {
   outline: 3px solid #0b1215;
   outline-offset: 3px;
 }
-.contact-btn:focus-visible {
+.btn-ring:focus-visible {
   outline: 3px solid #8F00FF;
   outline-offset: 3px;
+}
+/* on dark sections the obsidian ring would vanish, so it is light there; focus stays violet */
+.on-dark .btn-ring {
+  outline-color: #f7f9f8;
+}
+.on-dark .btn-ring:focus-visible {
+  outline-color: #8F00FF;
+}
+/* violet is weak on the green services band: pink focus ring there */
+.on-dark .btn-ring.btn-ring-alt:focus-visible {
+  outline-color: #E25098;
 }
 
 html {

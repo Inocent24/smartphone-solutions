@@ -1,11 +1,11 @@
-/** Square violet WhatsApp button with the ↗ arrow inside and a thick obsidian-black ring around it (see .contact-btn); arrow in raspberry pink. On hover the button turns darker violet with white text; the arrow stays pink. */
+/** Square violet WhatsApp button with the ↗ arrow inside and a thick obsidian-black ring around it (see .btn-ring); arrow in raspberry pink. On hover the button turns darker violet with white text; the arrow stays pink. */
 export function ContactButton({ label, href }: { label: string; href: string }) {
   const external = href.startsWith("http");
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="contact-btn group t-small inline-flex min-h-12 items-center gap-3 whitespace-nowrap rounded-none px-8 py-3 font-medium bg-[#8F00FF] text-[#F7F9F8] transition-[background-color,color,transform] duration-150 ease-out hover:bg-[#6A00BF] hover:text-[#F7F9F8] active:bg-[#6A00BF] active:scale-[0.97]"
+      className="btn-ring group t-small inline-flex min-h-12 items-center gap-3 whitespace-nowrap rounded-none px-8 py-3 font-medium bg-[#8F00FF] text-[#F7F9F8] transition-[background-color,color,transform] duration-150 ease-out hover:bg-[#6A00BF] hover:text-[#F7F9F8] active:bg-[#6A00BF] active:scale-[0.97]"
     >
       {label}
       <svg aria-hidden width="16" height="16" viewBox="0 0 14 14" fill="none" className="shrink-0 text-[#E25098]">

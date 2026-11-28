@@ -29,7 +29,7 @@ export function ServicesSection() {
       <div className="mt-8 md:mt-10">
         <Link
           href="/services"
-          className="t-small inline-flex min-h-12 items-center rounded-none bg-[#F7F9F8] px-8 py-3 font-medium text-[#0B1215] transition-[background-color,color,transform] duration-150 hover:bg-[#E25098] hover:text-[#0B1215] active:scale-[0.97]"
+          className="btn-ring btn-ring-alt t-small inline-flex min-h-12 items-center rounded-none bg-[#F7F9F8] px-8 py-3 font-medium text-[#0B1215] transition-[background-color,color,transform] duration-150 hover:bg-[#E25098] hover:text-[#0B1215] active:scale-[0.97]"
         >
           {s.allLabel}
         </Link>
