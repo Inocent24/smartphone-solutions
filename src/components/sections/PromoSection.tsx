@@ -4,9 +4,11 @@ import { FadeIn } from "@/components/ui/FadeIn";
 /** Two owner-supplied promo photos side by side, straight after the hero (replaced the marquee, 2026-11-14). */
 export function PromoSection() {
   return (
-    <section aria-label="Featured" className="on-dark frame section-pad rounded-t-[40px] bg-[#0B1215]">
+    <section aria-label="Featured" className="frame section-pad bg-[#fafcfe]">
+      {/* section background is the photos' own #fafcfe, so the tiles blend into it Apple-style (owner, 2026-11-28).
+          It is a light section: no on-dark, and no rounded top (a 40px corner over the near-identical #f7f9f8 page would be invisible). */}
       {/* desktop (md+): the two tiles span the full .frame width as a 2-column grid, 6:5 photos on matching #fafcfe white,
-          so no dark strips are left at the sides (owner, 2026-11-28). */}
+          so no strips are left at the sides (owner, 2026-11-28). */}
       {/* phones: an Apple-style swipe row (user, 2026-11-17; bigger cards and edge-to-edge bleed, user request 2026-11-28).
           Cards are 88vw wide; the scroller takes negative margins equal to the .frame gutter (--m) and the same padding back,
           so the row reaches the right screen edge and scrolls under the left gutter, while scroll-padding-left snaps the
