@@ -71,7 +71,9 @@ export function ContactFooter() {
 
       <div className="frame t-small mt-16 flex flex-col gap-2 pb-6 pt-8 text-[#C9D1CD] md:mt-24 sm:flex-row sm:items-center sm:justify-between md:pb-8">
         <p>Salima Town, Malawi</p>
-        <p>© {new Date().getFullYear()} Smartphone Solutions</p>
+        <p className="sm:text-right">
+          © {new Date().getFullYear()} Smartphone Solutions <span aria-hidden="true">·</span> {c.credit}
+        </p>
       </div>
     </footer>
   );

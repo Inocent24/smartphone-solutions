@@ -264,6 +264,7 @@ export const content = {
     reviewHref: "https://g.page/r/CakCZA5fuiSjEBM/review",
     paymentHeading: "Payment methods",
     payments: ["Airtel Money", "TNM Mpamba", "Bank transfer", "PayPal", "USDT"],
+    credit: "Developed by Centalis",
     whatsappLabel: "Chat on WhatsApp",
     whatsappHref: waLink(`${GREETING}, I have a question.`),
   },
