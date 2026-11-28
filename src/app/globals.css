@@ -444,7 +444,7 @@ button:focus-visible {
    Fill #047857 with light text (5.5:1), hover/press darker green #065F46 with white text.
    Resting ring (.btn-ring): black on light sections, white on .on-dark ones.
    Keyboard focus: violet 4px ring on both, so it differs from the resting ring.
-   .btn-light: for buttons on a green band (e.g. home Services), where a green fill would vanish:
+   .btn-light: for buttons on a coloured band (e.g. home Services, violet #8F00FF), where a green fill would vanish:
    light fill, obsidian text, hover obsidian fill with white text. */
 .btn {
   background-color: #047857;
@@ -482,6 +482,13 @@ button:focus-visible {
 .on-dark .btn-ring:focus-visible {
   outline: 4px solid #8f00ff;
   outline-offset: 3px;
+}
+
+/* home Services band is violet #8F00FF (owner, 2026-11-28): the violet focus ring would vanish there,
+   so buttons inside it get a thicker white ring set further out than the 3px resting ring. */
+.band-violet .btn-ring:focus-visible {
+  outline: 5px solid #ffffff;
+  outline-offset: 5px;
 }
 
 html {

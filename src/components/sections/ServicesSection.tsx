@@ -2,6 +2,7 @@ import Link from "next/link";
 import { content } from "@/content";
 import { FadeIn } from "@/components/ui/FadeIn";
 
+// band is violet #8F00FF, same as the hero "&" (owner, 2026-11-28)
 // every card is charcoal black with white text (owner's call, 2026-11-14)
 const CARD_STYLES = [{ card: "bg-[#232629] text-[#F7F9F8]", title: "", link: "" }];
 
@@ -9,7 +10,7 @@ export function ServicesSection() {
   const s = content.services;
   const featured = s.featured.flatMap((name) => s.items.filter((item) => item.name === name));
   return (
-    <section id="services" className="on-dark frame rounded-t-[40px] bg-[#065F46] py-[calc(var(--gap-half)*1.4)] text-[#F7F9F8]">
+    <section id="services" className="on-dark band-violet frame rounded-t-[40px] bg-[#8F00FF] py-[calc(var(--gap-half)*1.4)] text-[#F7F9F8]">
       <FadeIn>
         <h2 className="h2-display text-[#F7F9F8]!">{s.heading}</h2>
       </FadeIn>
