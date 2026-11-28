@@ -9,7 +9,7 @@ export function AccessoriesSection() {
   const featured = p.featured.flatMap((name) => p.categories.filter((c) => c.category === name));
   // warm sand #F3EDE3 (owner, 2026-11-28 section palette)
   return (
-    <section id="accessories" className="frame relative z-10 -mt-10 rounded-t-[40px] bg-[#F3EDE3] pb-[var(--gap-half)] pt-[calc(var(--gap-half)*1.4)]">
+    <section id="accessories" className="frame relative z-10 -mt-10 rounded-t-[40px] bg-accessories pb-[var(--gap-half)] pt-[calc(var(--gap-half)*1.4)]">
       <FadeIn>
         <h2 className="h2-display hero-heading">{p.heading}</h2>
       </FadeIn>
@@ -24,7 +24,7 @@ export function AccessoriesSection() {
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 aria-label={`${cat.category}: ${p.ctaLabel}`}
-                className="group block aspect-[4/5] overflow-hidden rounded-[28px] transition-transform duration-150 ease-out active:scale-[0.98] bg-[#F3EDE3] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#047857]"
+                className="group block aspect-[4/5] overflow-hidden rounded-[28px] transition-transform duration-150 ease-out active:scale-[0.98] bg-accessories outline-offset-4 focus-visible:outline-2 focus-visible:outline-green"
               >
                 {img && (
                   // eslint-disable-next-line @next/next/no-img-element -- static asset, sized by the card

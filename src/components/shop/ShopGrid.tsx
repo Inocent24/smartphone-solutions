@@ -18,7 +18,7 @@ export function ShopGrid() {
   return (
     <div className="pb-[var(--gap-half)]">
       {/* sticky so the categories stay one tap away while scrolling a long list */}
-      <div className="sticky top-0 z-20 bg-[#F7F9F8] py-3">
+      <div className="sticky top-0 z-20 bg-ground py-3">
         <div role="toolbar" aria-label="Accessory categories" className="frame flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {tabs.map((t) => {
             const on = t === active;
@@ -29,7 +29,7 @@ export function ShopGrid() {
                 aria-pressed={on}
                 onClick={() => setActive(t)}
                 className={`t-small min-h-11 shrink-0 whitespace-nowrap px-4 font-medium transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
-                  on ? "bg-[#0B1215] text-[#F7F9F8]" : "bg-[#E3EBE6] text-[#0B1215] hover:bg-[#E25098] hover:text-[#0B1215]"
+                  on ? "bg-ink text-ground" : "bg-sage text-ink hover:bg-raspberry hover:text-ink"
                 }`}
               >
                 {t}
@@ -69,14 +69,14 @@ export function ShopGrid() {
                         // photos fill their tile edge to edge, like the home page cards. No photo yet: a white tile with the item's name in it, never a stand-in picture
                         // (was a dark charcoal block that read as a placeholder; impeccable critique, 2026-11-15)
                         <div className="flex aspect-square items-center justify-center rounded-[20px] bg-white p-4 text-center md:p-6">
-                          <span aria-hidden className="text-[clamp(1.125rem,2vw,1.75rem)] font-black uppercase leading-[0.95] tracking-[-0.02em] text-[#232629]">
+                          <span aria-hidden className="text-[clamp(1.125rem,2vw,1.75rem)] font-black uppercase leading-[0.95] tracking-[-0.02em] text-card-dark">
                             {name}
                           </span>
                         </div>
                       )}
                       {/* name, then the price once the owner sets one in the local dashboard (2026-11-17); no order button (owner's call, 2026-11-14) */}
                       <h3 className="t-body mt-3 font-medium leading-snug">{name}</h3>
-                      {price !== undefined && <p className="t-small mt-1 font-medium text-[#047857]">{formatPrice(price)}</p>}
+                      {price !== undefined && <p className="t-small mt-1 font-medium text-green">{formatPrice(price)}</p>}
                     </li>
                   );
                 })}

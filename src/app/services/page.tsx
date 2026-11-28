@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 
 // Each group is its own band, alternating light and dark like the home page. `tile` is one tone step off the band.
 const BANDS: Record<string, { band: string; tile: string; dark: boolean }> = {
-  repairs: { band: "bg-[#0B1215] text-[#F7F9F8]", tile: "bg-[#1C2428]", dark: true },
-  software: { band: "bg-[#F7F9F8] text-[#0B1215]", tile: "bg-[#E3EBE6]", dark: false },
-  printing: { band: "bg-[#E3EBE6] text-[#0B1215]", tile: "bg-[#F7F9F8]", dark: false },
-  websites: { band: "bg-[#065F46] text-[#F7F9F8]", tile: "bg-[#047857]", dark: true },
+  repairs: { band: "bg-ink text-ground", tile: "bg-card-darker", dark: true },
+  software: { band: "bg-ground text-ink", tile: "bg-sage", dark: false },
+  printing: { band: "bg-sage text-ink", tile: "bg-ground", dark: false },
+  websites: { band: "bg-green-dark text-ground", tile: "bg-green", dark: true },
 };
 
 /**
@@ -35,20 +35,20 @@ export default function ServicesPage() {
   };
 
   return (
-    <main className="bg-[#F7F9F8] text-[#0B1215]" style={{ overflowX: "clip" }}>
+    <main className="bg-ground text-ink" style={{ overflowX: "clip" }}>
       <div className="frame">
         <SiteNav base="/" />
         <h1 id="main" tabIndex={-1} className="h2-display mt-8 md:mt-12">{s.allHeading}</h1>
       </div>
 
       {/* sticky jump bar: thumb-sized, scrolls sideways on phones */}
-      <nav aria-label="Service groups" className="sticky top-0 z-20 mt-6 bg-[#F7F9F8] py-3 md:mt-10">
+      <nav aria-label="Service groups" className="sticky top-0 z-20 mt-6 bg-ground py-3 md:mt-10">
         <div className="frame flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {s.groups.map((g) => (
             <a
               key={g.id}
               href={`#${g.id}`}
-              className="t-small inline-flex min-h-11 shrink-0 items-center whitespace-nowrap bg-[#E3EBE6] px-4 font-medium transition-[background-color,color,transform] duration-150 ease-out hover:bg-[#E25098] hover:text-[#0B1215] active:scale-[0.97]"
+              className="t-small inline-flex min-h-11 shrink-0 items-center whitespace-nowrap bg-sage px-4 font-medium transition-[background-color,color,transform] duration-150 ease-out hover:bg-raspberry hover:text-ink active:scale-[0.97]"
             >
               {g.name}
             </a>

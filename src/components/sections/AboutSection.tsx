@@ -16,7 +16,7 @@ export function AboutSection() {
       <div className="mt-6 grid items-center gap-10 md:items-start md:mt-10 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-7">
           <FadeIn delay={0.1} y={20}>
-            <p className="t-title font-medium text-[#0B1215]">{a.body}</p>
+            <p className="t-title font-medium text-ink">{a.body}</p>
           </FadeIn>
         </div>
         {/* photo a little smaller (owner, 2026-11-15): 4 of 12 columns, kept against the right edge (was 5) */}

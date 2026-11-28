@@ -59,7 +59,7 @@ export function HeroSection() {
                 {line.split("&").map((part, j) =>
                   j === 0 ? part : (
                     <span key={j}>
-                      <span style={{ color: "#8F00FF" }}>&amp;</span>
+                      <span style={{ color: "var(--violet)" }}>&amp;</span>
                       {part}
                     </span>
                   ),

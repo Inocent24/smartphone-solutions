@@ -12,11 +12,11 @@ const explore = [
 
 export function ContactFooter() {
   const c = content.contact;
-  const label = "t-small mb-4 font-normal uppercase tracking-[0.12em] text-[#A9B3AE]";
-  const link = "t-body inline-flex min-h-11 w-fit items-center text-[#F7F9F8] transition-colors duration-150 hover:text-[#E25098]";
+  const label = "t-small mb-4 font-normal uppercase tracking-[0.12em] text-muted";
+  const link = "t-body inline-flex min-h-11 w-fit items-center text-ground transition-colors duration-150 hover:text-raspberry";
 
   return (
-    <footer id="contact" className="on-dark footer-glow relative isolate overflow-hidden bg-[#0B1215] text-[#F7F9F8]">
+    <footer id="contact" className="on-dark footer-glow relative isolate overflow-hidden bg-ink text-ground">
       <h2 className="sr-only">{c.heading}</h2>
 
       <div className="frame grid grid-cols-2 gap-x-6 gap-y-12 pt-[var(--gap-half)] md:grid-cols-[repeat(3,minmax(0,1fr))_auto] md:gap-x-10">
@@ -86,7 +86,7 @@ export function ContactFooter() {
         </div>
       </div>
 
-      <div className="frame t-small mt-16 flex flex-col gap-2 pb-20 pt-8 text-[#C9D1CD] md:mt-24 sm:flex-row sm:items-center sm:justify-between">
+      <div className="frame t-small mt-16 flex flex-col gap-2 pb-20 pt-8 text-muted-2 md:mt-24 sm:flex-row sm:items-center sm:justify-between">
         <p>Salima Town, Malawi</p>
         <p className="sm:text-right">
           © {new Date().getFullYear()} Smartphone Solutions

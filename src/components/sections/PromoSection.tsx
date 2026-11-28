@@ -4,7 +4,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 /** Two owner-supplied promo photos side by side, straight after the hero (replaced the marquee, 2026-11-14). */
 export function PromoSection() {
   return (
-    <section aria-label="Featured" className="frame section-pad bg-[#fafcfe]">
+    <section aria-label="Featured" className="frame section-pad bg-promo">
       {/* section background is the photos' own #fafcfe, so the tiles blend into it Apple-style (owner, 2026-11-28).
           It is a light section: no on-dark, and no rounded top (a 40px corner over the near-identical #f7f9f8 page would be invisible). */}
       {/* desktop (md+): the two tiles span the full .frame width as a 2-column grid, 6:5 photos on matching #fafcfe white,
@@ -22,7 +22,7 @@ export function PromoSection() {
               target={img.href.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
               aria-label={`${img.label}. ${img.alt}`}
-              className="group block overflow-hidden rounded-[28px] bg-[#fafcfe] transition-transform duration-150 ease-out active:scale-[0.98] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#047857]"
+              className="group block overflow-hidden rounded-[28px] bg-promo transition-transform duration-150 ease-out active:scale-[0.98] outline-offset-4 focus-visible:outline-2 focus-visible:outline-green"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- static asset */}
               <img

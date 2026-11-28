@@ -4,15 +4,15 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 // band is violet #8F00FF, same as the hero "&" (owner, 2026-11-28)
 // every card is charcoal black with white text (owner's call, 2026-11-14)
-const CARD_STYLES = [{ card: "bg-[#232629] text-[#F7F9F8]", title: "", link: "" }];
+const CARD_STYLES = [{ card: "bg-card-dark text-ground", title: "", link: "" }];
 
 export function ServicesSection() {
   const s = content.services;
   const featured = s.featured.flatMap((name) => s.items.filter((item) => item.name === name));
   return (
-    <section id="services" className="on-dark band-violet frame relative z-10 -mt-10 rounded-t-[40px] bg-[#8F00FF] py-[calc(var(--gap-half)*1.4)] text-[#F7F9F8]">
+    <section id="services" className="on-dark band-violet frame relative z-10 -mt-10 rounded-t-[40px] bg-violet py-[calc(var(--gap-half)*1.4)] text-ground">
       <FadeIn>
-        <h2 className="h2-display text-[#F7F9F8]!">{s.heading}</h2>
+        <h2 className="h2-display text-ground!">{s.heading}</h2>
       </FadeIn>
       <ul className="mt-10 grid auto-rows-fr gap-3 sm:grid-cols-2 md:mt-14 md:gap-4 lg:grid-cols-4">
         {featured.map((item, i) => {

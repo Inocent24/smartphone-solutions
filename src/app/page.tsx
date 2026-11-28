@@ -9,7 +9,7 @@ import { ContactFooter } from "@/components/sections/ContactFooter";
 export default function Home() {
   return (
     <MotionProvider>
-    <main className="bg-[#F7F9F8]" style={{ overflowX: "clip" }}>
+    <main className="bg-ground" style={{ overflowX: "clip" }}>
       <HeroSection />
       <PromoSection />
       <AboutSection />
