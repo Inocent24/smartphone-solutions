@@ -550,3 +550,29 @@ html:not(.js) [data-fade] {
     transform: none !important;
   }
 }
+
+/* Skip link: first focusable element, hidden until focused, then top-left on obsidian */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 20px;
+  background: #0b1215;
+  color: #ffffff;
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #0b1215;
+}
+#main:focus {
+  outline: none;
+}

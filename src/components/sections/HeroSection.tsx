@@ -45,7 +45,7 @@ export function HeroSection() {
       <div className="hero-hdr">
         <SiteNav />
       </div>
-      <div className="hero-copy">
+      <div id="main" tabIndex={-1} className="hero-copy">
         <h1 className="hero-title">
           {hero.headingLines.map((line, i) => (
             <span key={line} className="ln">

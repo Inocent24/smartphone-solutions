@@ -18,7 +18,7 @@ export default function AccessoriesPage() {
     <main className="bg-[#F7F9F8] text-[#0B1215]" style={{ overflowX: "clip" }}>
       <div className="frame">
         <SiteNav base="/" />
-        <h1 className="h2-display mt-8 md:mt-12">{p.allHeading}</h1>
+        <h1 id="main" tabIndex={-1} className="h2-display mt-8 md:mt-12">{p.allHeading}</h1>
       </div>
       <div className="mt-6 md:mt-10">
         <ShopGrid />
