@@ -26,9 +26,10 @@ export default function ServicesPage() {
   const s = content.services;
   const byName = new Map<string, Service>(s.items.map((item) => [item.name, item]));
   const printPhoto = content.promo.photos.find((ph) => ph.src.includes("a3"));
-  // a picture of each group's work where one exists; `shape` keeps the photo's own proportions
+  // a picture of each group's work where one exists; `shape` keeps the photo's own proportions, except repairs,
+  // which stays 16:9 on phones but fills the full height of the service list beside it from md up (owner, 2026-11-28)
   const groupPhotos: Record<string, { src: string; alt: string; w: number; h: number; shape: string } | undefined> = {
-    repairs: { ...s.photos.repairs, shape: "aspect-[16/9]" },
+    repairs: { ...s.photos.repairs, shape: "aspect-[16/9] md:aspect-auto md:h-full" },
     software: { ...s.photos.software, shape: "aspect-square" },
     printing: printPhoto && { ...printPhoto, shape: "aspect-square" },
   };
@@ -75,7 +76,7 @@ export default function ServicesPage() {
             <div className="frame mt-6 grid gap-8 md:mt-10 md:grid-cols-12 md:gap-10">
               {/* groups with a picture of their work show it beside the services; the others give the list the full width */}
               {pic && (
-                <div className={`md:col-span-4 ${g.id === "printing" ? "hidden md:block" : ""}`}>
+                <div className={`md:col-span-4 ${g.id === "printing" ? "hidden md:block" : ""} ${g.id === "repairs" ? "md:h-full" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
                   <img
                     src={pic.src}
