@@ -61,12 +61,12 @@ export function ShopGrid() {
                     // every item uses the same tile, single items included (impeccable critique, 2026-11-15)
                     <li key={name} className="flex flex-col">
                       {img ? (
-                        <div className="aspect-square overflow-hidden rounded-[20px] bg-white p-3 md:p-4">
+                        <div className="aspect-square overflow-hidden rounded-[20px] bg-neutral-100">
                           {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                         </div>
                       ) : (
-                        // no photo yet: the same white tile as the photos, with the item's name in it, never a stand-in picture
+                        // photos fill their tile edge to edge, like the home page cards. No photo yet: a white tile with the item's name in it, never a stand-in picture
                         // (was a dark charcoal block that read as a placeholder; impeccable critique, 2026-11-15)
                         <div className="flex aspect-square items-center justify-center rounded-[20px] bg-white p-4 text-center md:p-6">
                           <span aria-hidden className="text-[clamp(1.125rem,2vw,1.75rem)] font-black uppercase leading-[0.95] tracking-[-0.02em] text-[#232629]">
