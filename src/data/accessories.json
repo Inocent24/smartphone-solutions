@@ -157,7 +157,12 @@
         {
           "name": "Antivirus, 1 year",
           "price": null,
-          "photo": null
+          "photo": {
+            "src": "/products/antivirus.webp",
+            "alt": "Kaspersky Standard antivirus box",
+            "w": 800,
+            "h": 800
+          }
         }
       ]
     }

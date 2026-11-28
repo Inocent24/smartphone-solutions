@@ -138,7 +138,7 @@ export const formatPrice = (n: number) => `${data.currency} ${n.toLocaleString("
 const allItems = data.categories.flatMap((c) => c.items);
 
 // Owner-supplied product photos (Desktop/products, 2026-11-14), keyed by item name. Files live in public/products/.
-// Items without a photo (35W adapter, antivirus) are left out. The charger photos show 20W adapters, so none is used for the 35W adapter.
+// Items without a photo (35W adapter) are left out. Antivirus uses Kaspersky's official Standard box shot from its press gallery (2026-11-28). The charger photos show 20W adapters, so none is used for the 35W adapter.
 const productPhotos: Record<string, Photo> = Object.fromEntries(
   allItems.flatMap((i) => (i.photo ? [[i.name, i.photo] as const] : [])),
 );
