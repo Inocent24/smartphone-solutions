@@ -26,11 +26,14 @@ type FadeInProps = {
 };
 
 export function FadeIn({ children, delay = 0, duration = 0.6, x = 0, y = 30, as = "div", className, style }: FadeInProps) {
+  // The server HTML carries the hidden initial style, so globals.css forces [data-fade] visible unless the page's
+  // inline script has added the `js` class to <html> (and always in print). No flash, no hydration mismatch.
   const Tag = tags[as] as typeof tags.div;
   return (
     <Tag
       className={className}
       style={style}
+      data-fade=""
       initial={{ opacity: 0, x, y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "50px", amount: 0 }}

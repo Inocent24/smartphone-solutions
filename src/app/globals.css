@@ -538,3 +538,15 @@ html {
     radial-gradient(40% 70% at 82% 90%, rgb(4 120 87 / 0.32), transparent 70%);
   filter: blur(24px);
 }
+
+/* Fade-in content (FadeIn) is hidden only while scripts run: the server HTML is fully visible without JS and in print. */
+html:not(.js) [data-fade] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media print {
+  [data-fade] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

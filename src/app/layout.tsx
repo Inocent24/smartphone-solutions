@@ -50,7 +50,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={kanit.variable}>
+    <html lang="en" className={kanit.variable} suppressHydrationWarning>
+      <head>
+        {/* marks the page as script-enabled before first paint; without it the fade-in content stays visible (see FadeIn) */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       {/* Browser extensions such as Grammarly add attributes to body before React loads. */}
       <body suppressHydrationWarning>
         <script
