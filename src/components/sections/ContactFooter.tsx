@@ -75,6 +75,14 @@ export function ContactFooter() {
           >
             {c.whatsappLabel}
           </a>
+          {c.phoneHref && (
+            <a
+              href={c.phoneHref}
+              className={`${link} mt-3 whitespace-nowrap font-medium underline underline-offset-4`}
+            >
+              {c.phoneLabel}
+            </a>
+          )}
         </div>
       </div>
 

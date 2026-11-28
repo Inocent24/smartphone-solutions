@@ -11,6 +11,11 @@ import accessoriesData from "./data/accessories.json";
 
 // Owner Marvin Kapatuka's WhatsApp, +265 881 989 800 (user, 2026-11-28). Digits only with country code, as wa.me needs.
 const whatsappNumber = "265881989800";
+// Same number for the footer phone link: "+265 881 989 800" and "tel:+265881989800".
+const phoneLabel = whatsappNumber
+  ? `+${whatsappNumber.slice(0, 3)} ${whatsappNumber.slice(3, 6)} ${whatsappNumber.slice(6, 9)} ${whatsappNumber.slice(9)}`
+  : "";
+const phoneHref = whatsappNumber ? `tel:+${whatsappNumber}` : "";
 
 // TODO(owner): the live web address is not in the PRD. Full origin, no trailing slash, e.g. "https://example.mw".
 // While this is empty: no canonical URLs, the sitemap is empty and robots.txt has no Sitemap line.
@@ -267,5 +272,7 @@ export const content = {
     credit: "Developed by Centalis",
     whatsappLabel: "Chat on WhatsApp",
     whatsappHref: waLink(`${GREETING}, I have a question.`),
+    phoneLabel,
+    phoneHref,
   },
 } as const;
