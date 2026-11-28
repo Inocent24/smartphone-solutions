@@ -6,11 +6,14 @@ export function PromoSection() {
   return (
     <section aria-label="Featured" className="on-dark frame section-pad rounded-t-[40px] bg-[#0B1215]">
       {/* capped at ~490px per photo and centred, so two adverts no longer fill a laptop screen (impeccable critique, 2026-11-15) */}
-      {/* phones: a side-swipe row (one card plus a peek of the next) instead of two full-width squares stacked,
-          like Apple's and Samsung's phone pages (user, 2026-11-17); tablets and laptops keep the two-column grid */}
-      <div className="mx-auto flex max-w-[1000px] snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden">
+      {/* phones: an Apple-style swipe row (user, 2026-11-17; bigger cards and edge-to-edge bleed, user request 2026-11-28).
+          Cards are 88vw wide; the scroller takes negative margins equal to the .frame gutter (--m) and the same padding back,
+          so the row reaches the right screen edge and scrolls under the left gutter, while scroll-padding-left snaps the
+          first card to the page's text edge and the right padding lets the last card snap fully into view.
+          Tablets and laptops (md+) reset all of that and keep the two-column grid. */}
+      <div className="-mx-[var(--m)] flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--m)] px-[var(--m)] pb-1 [scrollbar-width:none] md:mx-auto md:grid md:max-w-[1000px] md:grid-cols-2 md:gap-4 md:overflow-visible md:scroll-pl-0 md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
         {content.promo.photos.map((img, i) => (
-          <FadeIn key={img.src} delay={i * 0.1} y={30} className="w-[76%] shrink-0 snap-start md:w-auto">
+          <FadeIn key={img.src} delay={i * 0.1} y={30} className="w-[88vw] shrink-0 snap-start md:w-auto">
             <a
               href={img.href}
               target={img.href.startsWith("http") ? "_blank" : undefined}
