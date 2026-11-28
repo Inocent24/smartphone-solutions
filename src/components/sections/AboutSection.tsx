@@ -6,22 +6,19 @@ export function AboutSection() {
   const img = a.image;
   return (
     <section id="about" className="about-split frame section-pad" style={{ overflow: "clip" }}>
-      {/* heading and text share the left column so they sit together; the photo is centred beside them */}
-      <div className="grid items-center gap-10 md:grid-cols-12 md:gap-10">
-        <div className="flex flex-col items-start gap-5 md:col-span-7 md:gap-6">
-          <FadeIn delay={0} y={40}>
-            {/* same section heading as SERVICES and ACCESSORIES (owner, 2026-11-15) */}
-            <h2 className="h2-display hero-heading">{a.heading}</h2>
-          </FadeIn>
-          <FadeIn delay={0.1} y={20}>
-            <p className="t-title font-medium text-[#0B1215]">{a.body}</p>
-          </FadeIn>
-        </div>
-        {/* photo a little smaller (owner, 2026-11-15): 4 of 12 columns, kept against the right edge (was 5) */}
-        <FadeIn delay={0.15} x={40} y={0} className="md:col-span-4 md:col-start-9">
+      {/* same layout as the Services page (owner, 2026-11-28): heading across the top, then photo left (4 cols) and text right (8 cols); stacked on phones */}
+      <FadeIn delay={0} y={40}>
+        {/* same section heading as SERVICES and ACCESSORIES (owner, 2026-11-15) */}
+        <h2 className="h2-display hero-heading">{a.heading}</h2>
+      </FadeIn>
+      <div className="mt-6 grid items-start gap-8 md:mt-10 md:grid-cols-12 md:gap-10">
+        <FadeIn delay={0.15} x={-40} y={0} className="md:col-span-4">
           {/* multiply drops the photo's white backdrop into the page ground */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="mx-auto max-h-[230px] w-auto mix-blend-multiply md:max-h-none md:w-full" />
+          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="max-h-[230px] w-auto mix-blend-multiply md:max-h-none md:w-full" />
+        </FadeIn>
+        <FadeIn delay={0.1} y={20} className="md:col-span-8">
+          <p className="t-title font-medium text-[#0B1215]">{a.body}</p>
         </FadeIn>
       </div>
     </section>
