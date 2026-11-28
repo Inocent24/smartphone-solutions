@@ -282,6 +282,41 @@ body {
   overflow: hidden;
   animation: fade 1s ease-out 0.4s both;
 }
+.hero-cols {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* pause the scrolling photos on hover and keyboard focus, or when the visitor presses the pause button (WCAG 2.2.2);
+   an explicit "play" press (data-paused="false") wins over hover and focus */
+.hero-grid:hover .m-col,
+.hero-grid:focus-within .m-col,
+.hero-grid[data-paused="true"] .m-col {
+  animation-play-state: paused;
+}
+.hero-grid[data-paused="false"] .m-col {
+  animation-play-state: running;
+}
+.hero-pause {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(11, 18, 21, 0.12), 0 6px 16px -8px rgba(11, 18, 21, 0.4);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.hero-pause:active {
+  transform: scale(0.95);
+}
 .m-col {
   position: absolute;
   top: 0;

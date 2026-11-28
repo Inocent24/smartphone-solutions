@@ -1,5 +1,6 @@
 import { content, extraPhotos, type Photo } from "@/content";
 import { ContactButton } from "@/components/ui/ContactButton";
+import { HeroPhotos } from "@/components/ui/HeroPhotos";
 import { SiteNav } from "@/components/ui/SiteNav";
 
 // Owner's product photos (Desktop/products) fill every tile: photo only, no words.
@@ -74,13 +75,13 @@ export function HeroSection() {
           <ContactButton label={hero.contactLabel} href={hero.contactHref} />
         </div>
       </div>
-      <div aria-hidden className="hero-grid">
+      <HeroPhotos>
         {COLUMNS.map((col) => (
           <div key={col.cls} className={`m-col ${col.cls}`}>
             {[0, 1].flatMap((copy) => col.tiles.map((t, i) => <TileView key={`${copy}-${i}`} tile={t} />))}
           </div>
         ))}
-      </div>
+      </HeroPhotos>
     </section>
   );
 }
