@@ -46,3 +46,6 @@ next-env.d.ts
 
 # local dashboard login (hash + salt)
 admin/.auth.json
+
+# shared skills are symlinked in per machine
+.claude/skills/
