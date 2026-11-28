@@ -228,7 +228,8 @@ export const content = {
     allHeading: "All services",
     // Owner-supplied pictures for the /services groups (2026-11-14). Files in public/services/.
     photos: {
-      repairs: { src: "/services/cracked-screens.webp", alt: "A laptop and a phone with cracked screens on a wooden desk", w: 1200, h: 676 },
+      // photo: Pexels 28379999 by thefullonmonet (Pexels License, free for commercial use), cropped to 16:9
+      repairs: { src: "/services/cracked-screens.webp", alt: "Hands holding a laptop with a cracked, glitching screen", w: 1200, h: 676 },
       software: { src: "/services/software-install.webp", alt: "A laptop with app icons streaming onto its screen during a software install", w: 736, h: 736 },
     },
     // groups for the /services page; every service name appears in exactly one group
