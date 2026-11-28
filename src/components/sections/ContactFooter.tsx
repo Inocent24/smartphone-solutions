@@ -37,7 +37,7 @@ export function ContactFooter() {
           <h3 className={label}>Visit</h3>
           <p className="t-body max-w-[16rem] pb-2">{c.address}</p>
           {/* same violet button as the rest of the site (darker violet on hover) */}
-          <div className="flex flex-col items-start gap-4 pb-2 pt-2">
+          <div className="grid w-fit gap-4 pb-2 pt-2">
             <LiveProjectButton
               label={c.mapsLabel}
               href={c.mapsHref}
