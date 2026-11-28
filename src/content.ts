@@ -11,7 +11,7 @@ import accessoriesData from "./data/accessories.json";
 
 // TODO(owner): the WhatsApp number is not in the PRD. Digits only with country code, e.g. "2659xxxxxxxx".
 // While this is empty every WhatsApp link falls back to the #contact section.
-export const whatsappNumber = "";
+const whatsappNumber = "";
 
 // TODO(owner): the live web address is not in the PRD. Full origin, no trailing slash, e.g. "https://example.mw".
 // While this is empty: no canonical URLs, the sitemap is empty and robots.txt has no Sitemap line.
@@ -26,7 +26,7 @@ export function waLink(message: string): string {
 const GREETING = "Hello Smartphone Solutions";
 const quoteMessage = (service: string, askModel = false) =>
   `${GREETING}, I'd like a quote for: ${service}.${askModel ? " My phone model is: ___" : ""}`;
-export const orderMessage = (item: string) => `${GREETING}, I'd like to order: ${item}. Please send me the price.`;
+const orderMessage = (item: string) => `${GREETING}, I'd like to order: ${item}. Please send me the price.`;
 
 export type Service = {
   name: string;
@@ -104,7 +104,7 @@ const services: Service[] = [
   },
 ];
 
-export type ProductCategory = {
+type ProductCategory = {
   category: string;
   items: string[];
   whatsapp: string;
@@ -139,11 +139,11 @@ const allItems = data.categories.flatMap((c) => c.items);
 
 // Owner-supplied product photos (Desktop/products, 2026-11-14), keyed by item name. Files live in public/products/.
 // Items without a photo (35W adapter, antivirus) are left out. The charger photos show 20W adapters, so none is used for the 35W adapter.
-export const productPhotos: Record<string, Photo> = Object.fromEntries(
+const productPhotos: Record<string, Photo> = Object.fromEntries(
   allItems.flatMap((i) => (i.photo ? [[i.name, i.photo] as const] : [])),
 );
 // prices that are set, keyed by item name
-export const productPrices: Record<string, number> = Object.fromEntries(
+const productPrices: Record<string, number> = Object.fromEntries(
   allItems.flatMap((i) => (i.price !== null ? [[i.name, i.price] as const] : [])),
 );
 // the same shots, also used as hero cards
