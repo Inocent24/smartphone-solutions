@@ -196,19 +196,20 @@ export const content = {
   promo: {
     // Each photo is a WhatsApp link: headphones order, A3 printing quote.
     // The headphones photo (owner-supplied, 2026-11-14) was padded to a square with its own white background.
+    // Both photos widened to 6:5 on matching #fafcfe white so the desktop tiles fill the page (owner, 2026-11-28).
     photos: [
       {
-        src: "/promo/headphones-on-phone.webp",
+        src: "/promo/headphones-on-phone-wide.webp",
         alt: "Man wearing over-ear wireless headphones, standing on a giant phone screen playing music",
-        w: 1000,
+        w: 1200,
         h: 1000,
         label: "Order headphones on WhatsApp",
         href: waLink(orderMessage("Headphones")),
       },
       {
-        src: "/promo/a3-art-paper.webp",
+        src: "/promo/a3-art-paper-wide.webp",
         alt: "A3 colour printing on art paper: printed brochures on a stack of paper",
-        w: 1000,
+        w: 1200,
         h: 1000,
         label: "Ask for an A3 printing quote on WhatsApp",
         href: waLink(quoteMessage("A3 colour printing")),
