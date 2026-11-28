@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Smartphone Solutions dashboard login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEFF3;--ink:#0B1215;--em:#0038FF;--em-t:#0038FF;--teal:#0F766E;--pink:#E25098;--hi:#FFFFFF;--sd:#B6BFCE;--muted:#4D5666;--out:cubic-bezier(0.23,1,0.32,1);
+--raise-lg:10px 10px 22px var(--sd),-10px -10px 22px var(--hi);--raise:6px 6px 14px var(--sd),-6px -6px 14px var(--hi);--raise-deep:8px 8px 18px var(--sd),-8px -8px 18px var(--hi);--raise-xs:4px 4px 9px var(--sd),-4px -4px 9px var(--hi);
+--inset:inset 5px 5px 10px var(--sd),inset -5px -5px 10px var(--hi);--em-inset:inset 5px 5px 10px #0024A8,inset -5px -5px 10px #3D6BFF}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:"Kanit",system-ui,sans-serif;font-size:16px;line-height:1.4;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 16px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.card{width:100%;max-width:420px;background:var(--bg);border-radius:28px;padding:40px;box-shadow:var(--raise-lg)}
+.logo{margin-bottom:28px}.logo-full{display:block;height:46px;width:auto;max-width:100%}
+h1{font-size:32px;font-weight:700;margin:0;line-height:1.1}
+.sub{color:var(--muted);margin:8px 0 28px}
+form{display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:14px;color:var(--muted)}
+.box{display:flex;align-items:center;min-height:48px;border:1.5px solid transparent;border-radius:14px;background:var(--bg);box-shadow:var(--inset)}
+.box:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.box input{flex:1;min-width:0;height:46px;border:0;background:transparent;padding:0 14px;outline:0;border-radius:14px}
+.show{min-height:44px;min-width:44px;margin-right:2px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--em-t);font-weight:500;cursor:pointer}
+.show,.go{transition:transform 180ms var(--out),box-shadow 180ms var(--out),background-color 160ms ease-out,opacity 160ms ease-out}
+.show:active,.go:active{transform:scale(.97)}
+.go:not(:disabled):active{box-shadow:var(--em-inset)}
+.show:active{box-shadow:inset 3px 3px 6px var(--sd),inset -3px -3px 6px var(--hi)}
+@media (hover:hover) and (pointer:fine){.show:hover{box-shadow:var(--raise-xs)}.go:not(:disabled):not(:active):hover{background:#065F46;box-shadow:var(--raise-deep)}}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.err{background:#FCE8F1;border:1px solid var(--pink);color:#7A1646;border-radius:14px;padding:12px 16px;margin:0}
+.err[hidden]{display:none}
+.go{min-height:48px;width:100%;border:0;border-radius:999px;background:var(--em);color:#fff;font-weight:700;cursor:pointer;box-shadow:var(--raise)}
+.go:disabled{opacity:.6;cursor:not-allowed;box-shadow:var(--raise-xs)}
+.go[aria-busy=true]{cursor:progress}
+.setup-only{display:none}
+body[data-mode=setup] .setup-only{display:flex}
+body[data-mode=setup] .hint.setup-only{display:block}
+@media(prefers-reduced-motion:reduce){.show:active,.go:active{transform:none}}
+@media(max-width:480px){:root{--raise-lg:6px 6px 12px var(--sd),-6px -6px 12px var(--hi);--raise:4px 4px 10px var(--sd),-4px -4px 10px var(--hi);--raise-deep:5px 5px 12px var(--sd),-5px -5px 12px var(--hi);--inset:inset 4px 4px 8px var(--sd),inset -4px -4px 8px var(--hi)}.card{padding:28px 20px}h1{font-size:28px}}
+</style>
+</head>
+<body data-mode="{{MODE}}">
+<main class="card">
+  <div class="logo"><svg class="logo-full" role="img" aria-label="Smartphone Solutions" focusable="false" width="952" height="232" viewBox="80 54 952 232" version="1.1" id="lgl-svg7" xmlns="http://www.w3.org/2000/svg" > <defs id="lgl-defs7" /> <title id="lgl-title1">Smartphone Solutions, gold-logo-transparent</title> <g transform="translate(36,44) scale(.63)" id="lgl-g6"> <defs id="lgl-defs4"> <mask id="lgl-b" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"> <rect width="400" height="400" fill="#fff" id="lgl-rect1" /> <path d="M 280,186 L 189.5,186 A 21,21 0 0 0 189.5,228 L 210.5,228 A 21,21 0 0 1 210.5,270 L 120,270" fill="none" stroke="#000" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round" id="lgl-path1" /> <rect x="209.0" y="172.0" width="10" height="28" fill="#fff" id="lgl-rect2" /> <rect x="195.0" y="214.0" width="10" height="28" fill="#fff" id="lgl-rect3" /> <rect x="181.0" y="256.0" width="10" height="28" fill="#fff" id="lgl-rect4" /> </mask> </defs> <g id="lgl-g5"> <path d="M 118,36 L 246,36 L 308,98 L 308,338 Q 308,364 282,364 L 118,364 Q 92,364 92,338 L 92,62 Q 92,36 118,36 Z" fill="none" stroke="#000000" stroke-width="16" stroke-linejoin="round" id="lgl-path4" /> <rect x="132" y="144" width="136" height="168" rx="24" fill="#C8992F" mask="url(#lgl-b)" id="lgl-rect5" /> </g> </g> <g id="lgl-g7"> <path d="m 353.44,185.28 q -7.808,0 -14.72,-1.152 -6.784,-1.024 -10.752,-2.688 v -17.28 q 4.48,2.048 10.624,3.2 6.272,1.152 10.624,1.152 4.608,0 6.912,-0.256 2.432,-0.256 2.432,-2.176 0,-2.176 -4.224,-3.328 -4.224,-1.152 -10.624,-3.328 -8.32,-2.944 -12.416,-6.912 -4.096,-3.968 -4.096,-11.52 0,-9.088 7.168,-13.952 7.168,-4.992 22.528,-4.992 5.888,0 12.16,0.896 6.272,0.896 9.856,2.048 v 16.896 q -3.84,-1.664 -8.448,-2.432 -4.48,-0.768 -8.192,-0.768 -4.096,0 -7.296,0.384 -3.2,0.384 -3.2,2.176 0,2.048 3.584,2.944 3.712,0.896 9.856,2.816 6.912,2.048 10.752,4.48 3.968,2.432 5.504,5.888 1.664,3.456 1.664,8.576 0,9.216 -7.552,14.336 -7.424,4.992 -22.144,4.992 z M 389.09594,184 v -60.672 h 22.272 l 0.64,4.864 q 3.968,-2.688 8.832,-4.352 4.992,-1.792 10.88,-1.792 5.888,0 9.216,1.664 3.328,1.664 5.376,4.864 4.096,-2.944 9.216,-4.736 5.248,-1.792 12.288,-1.792 10.624,0 15.616,5.632 4.992,5.504 4.992,16.896 V 184 h -23.68 v -36.608 q 0,-4.096 -1.664,-5.76 -1.664,-1.792 -5.504,-1.792 -4.992,0 -8.192,3.584 0.256,1.664 0.256,3.2 0,1.408 0,3.2 V 184 h -22.272 v -36.992 q 0,-3.712 -1.28,-5.376 -1.28,-1.792 -4.864,-1.792 -2.432,0 -4.736,1.28 -2.304,1.28 -4.096,3.072 V 184 Z m 124.23208,1.28 q -5.76,0 -10.752,-2.048 -4.864,-2.048 -7.808,-6.4 -2.944,-4.352 -2.944,-11.008 0,-9.6 6.4,-14.848 6.4,-5.376 19.328,-5.376 h 15.744 v -1.152 q 0,-3.584 -2.944,-5.248 -2.944,-1.664 -10.368,-1.664 -10.496,0 -20.736,3.2 v -14.464 q 4.608,-1.792 11.52,-2.944 6.912,-1.28 14.08,-1.28 14.464,0 22.912,5.888 8.448,5.888 8.448,18.688 V 184 h -20.992 l -1.152,-4.864 q -3.2,2.816 -8.32,4.48 -4.992,1.664 -12.416,1.664 z m 8.192,-14.08 q 4.096,0 6.912,-1.408 2.944,-1.408 4.864,-3.456 v -7.552 h -11.648 q -7.936,0 -7.936,6.272 0,6.144 7.808,6.144 z m 42.5681,12.8 v -60.672 h 23.168 l 0.64,4.864 q 3.712,-2.176 9.472,-3.968 5.76,-1.792 11.648,-2.176 v 17.92 q -3.32799,0.256 -7.29599,0.896 -3.84,0.64 -7.552,1.664 -3.58401,0.896 -6.01601,2.048 V 184 Z m 74.69592,1.28 q -12.16,0 -17.664,-6.144 -5.504,-6.144 -5.504,-16.64 V 141.12 h -7.936 v -17.792 h 7.936 v -12.416 l 24.064,-5.76 v 18.176 h 13.952 l -0.896,17.792 h -13.056 v 19.584 q 0,3.84 1.92,5.504 1.92,1.536 5.888,1.536 3.712,0 7.552,-1.28 v 16 q -6.784,2.816 -16.256,2.816 z m 19.65589,26.368 v -88.32 h 20.864 l 1.152,4.864 q 3.712,-2.944 8.064,-4.48 4.48,-1.664 10.368,-1.664 13.568,0 20.864,6.912 7.424,6.784 7.424,23.168 0,16.256 -7.808,24.704 -7.808,8.448 -21.504,8.448 -9.088,0 -15.36,-3.456 v 29.824 z m 33.28,-43.904 q 5.248,0 8.064,-3.712 2.816,-3.712 2.816,-11.52 0,-7.552 -2.688,-10.24 -2.56,-2.688 -7.936,-2.688 -5.376,0 -9.472,3.584 v 21.504 q 2.048,1.536 4.096,2.304 2.048,0.768 5.12,0.768 z M 733.13598,184 V 97.728 h 24.064 v 29.312 q 3.2,-2.176 7.936,-3.584 4.864,-1.408 10.368,-1.408 12.544,0 18.304,5.888 5.76,5.76 5.76,17.92 V 184 h -24.192 v -36.352 q 0,-4.224 -1.792,-6.016 -1.664,-1.792 -6.144,-1.792 -2.688,0 -5.632,1.28 -2.816,1.28 -4.608,3.072 V 184 Z m 106.43994,1.28 q -18.176,0 -26.88,-8.064 -8.576,-8.064 -8.576,-23.552 0,-15.36 8.704,-23.424 8.704,-8.192 26.752,-8.192 18.176,0 26.88,8.192 8.832,8.064 8.832,23.424 0,15.488 -8.704,23.552 -8.704,8.064 -27.008,8.064 z m 0,-17.536 q 5.888,0 8.448,-3.328 2.688,-3.328 2.688,-10.752 0,-7.296 -2.688,-10.624 -2.56,-3.456 -8.448,-3.456 -5.76,0 -8.32,3.456 -2.56,3.328 -2.56,10.624 0,7.424 2.56,10.752 2.56,3.328 8.32,3.328 z M 881.24804,184 v -60.672 h 22.528 l 0.64,4.608 q 3.456,-2.304 9.088,-4.096 5.76,-1.792 12.288,-1.792 11.392,0 16.64,5.632 5.248,5.632 5.248,17.408 V 184 h -24.064 v -36.48 q 0,-4.096 -1.792,-5.888 -1.792,-1.792 -6.272,-1.792 -2.688,0 -5.632,1.28 -2.816,1.28 -4.608,3.072 V 184 Z m 106.95194,1.28 q -10.624,0 -18.816,-3.456 -8.064,-3.584 -12.672,-10.624 -4.48,-7.04 -4.48,-17.408 0,-14.464 8.192,-23.04 8.192,-8.704 24.448,-8.704 14.848,0 23.16802,7.552 8.448,7.552 8.448,20.608 v 10.624 h -42.11202 q 1.664,4.864 6.528,6.912 4.864,2.048 13.184,2.048 5.248,0 10.49602,-0.896 5.376,-1.024 8.576,-2.304 v 14.464 q -8.96,4.224 -24.96002,4.224 z m -13.824,-37.504 h 21.376 V 145.6 q 0,-3.584 -2.304,-5.888 -2.176,-2.304 -7.808,-2.304 -6.272,0 -8.832,2.688 -2.432,2.56 -2.432,7.68 z" id="lgl-text6" style="font-weight:700;font-size:128px;font-family:Kanit;letter-spacing:-3" aria-label="smartphone" /> <path d="m 344.848,266.58 q -3.712,0 -6.96,-0.58 -3.19,-0.522 -5.51,-1.566 v -7.946 q 2.552,1.102 5.626,1.798 3.132,0.696 5.916,0.696 3.48,0 5.162,-0.638 1.74,-0.638 1.74,-2.784 0,-1.45 -0.87,-2.32 -0.812,-0.87 -2.726,-1.508 -1.856,-0.696 -5.104,-1.624 -3.828,-1.16 -6.09,-2.552 -2.262,-1.45 -3.248,-3.48 -0.986,-2.03 -0.986,-4.988 0,-5.336 3.828,-8.178 3.828,-2.842 11.31,-2.842 3.248,0 6.322,0.522 3.074,0.464 4.988,1.102 v 8.004 q -2.494,-0.986 -5.046,-1.45 -2.494,-0.464 -4.872,-0.464 -3.132,0 -5.104,0.58 -1.914,0.58 -1.914,2.668 0,1.218 0.696,1.972 0.696,0.696 2.378,1.276 1.74,0.58 4.698,1.392 4.582,1.218 7.018,2.958 2.436,1.682 3.364,3.944 0.928,2.204 0.928,4.988 0,4.93 -3.828,8.004 -3.828,3.016 -11.716,3.016 z m 58.75802,0 q -9.106,0 -13.862,-4.64 -4.756,-4.64 -4.756,-14.442 0,-10.382 4.756,-14.906 4.756,-4.524 13.862,-4.524 9.106,0 13.862,4.524 4.756,4.524 4.756,14.906 0,9.802 -4.756,14.442 -4.756,4.64 -13.862,4.64 z m 0,-7.946 q 4.698,0 6.844,-2.668 2.204,-2.726 2.204,-8.468 0,-6.264 -2.204,-8.816 -2.146,-2.61 -6.844,-2.61 -4.756,0 -6.96,2.61 -2.146,2.552 -2.146,8.816 0,5.742 2.146,8.468 2.204,2.668 6.96,2.668 z M 447.98005,266 v -37.352 h 9.338 v 30.16 h 17.632 V 266 Z m 68.44402,0.58 q -5.22,0 -9.106,-1.682 -3.828,-1.682 -5.974,-4.988 -2.088,-3.306 -2.088,-8.12 v -23.142 h 9.338 v 22.272 q 0,3.886 2.03,5.8 2.03,1.914 5.8,1.914 3.77,0 5.8,-1.914 2.03,-1.914 2.03,-5.8 v -22.272 h 9.338 v 23.142 q 0,4.814 -2.146,8.12 -2.088,3.306 -5.974,4.988 -3.828,1.682 -9.048,1.682 z m 52.436,-0.58 v -30.16 h -10.962 v -7.192 h 31.262 v 7.192 h -10.962 V 266 Z m 45.47595,0 v -37.352 h 9.338 V 266 Z m 53.71203,0.58 q -9.106,0 -13.862,-4.64 -4.756,-4.64 -4.756,-14.442 0,-10.382 4.756,-14.906 4.756,-4.524 13.862,-4.524 9.106,0 13.862,4.524 4.756,4.524 4.756,14.906 0,9.802 -4.756,14.442 -4.756,4.64 -13.862,4.64 z m 0,-7.946 q 4.698,0 6.844,-2.668 2.204,-2.726 2.204,-8.468 0,-6.264 -2.204,-8.816 -2.146,-2.61 -6.844,-2.61 -4.756,0 -6.96,2.61 -2.146,2.552 -2.146,8.816 0,5.742 2.146,8.468 2.204,2.668 6.96,2.668 z M 712.42208,266 v -37.352 h 8.004 l 15.892,22.33 v -22.33 h 9.396 V 266 h -8.062 l -15.892,-22.272 V 266 Z m 72.09804,0.58 q -3.712,0 -6.96,-0.58 -3.19,-0.522 -5.51,-1.566 v -7.946 q 2.552,1.102 5.626,1.798 3.132,0.696 5.916,0.696 3.48,0 5.162,-0.638 1.74,-0.638 1.74,-2.784 0,-1.45 -0.87,-2.32 -0.812,-0.87 -2.726,-1.508 -1.856,-0.696 -5.104,-1.624 -3.828,-1.16 -6.09,-2.552 -2.262,-1.45 -3.248,-3.48 -0.986,-2.03 -0.986,-4.988 0,-5.336 3.828,-8.178 3.828,-2.842 11.31,-2.842 3.248,0 6.322,0.522 3.074,0.464 4.988,1.102 v 8.004 q -2.494,-0.986 -5.046,-1.45 -2.494,-0.464 -4.872,-0.464 -3.132,0 -5.104,0.58 -1.914,0.58 -1.914,2.668 0,1.218 0.696,1.972 0.696,0.696 2.378,1.276 1.74,0.58 4.698,1.392 4.582,1.218 7.018,2.958 2.436,1.682 3.364,3.944 0.928,2.204 0.928,4.988 0,4.93 -3.828,8.004 -3.828,3.016 -11.716,3.016 z" id="lgl-text7" style="font-weight:600;font-size:58px;font-family:Kanit;letter-spacing:21" aria-label="SOLUTIONS" /> </g> </svg></div>
+  <h1 id="title">Sign in</h1>
+  <p class="sub">Smartphone Solutions accessories dashboard</p>
+  <form id="f" novalidate>
+    <div class="field">
+      <label for="u">Username</label>
+      <div class="box"><input id="u" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required autofocus></div>
+      <p class="hint setup-only">3 to 32 characters: letters, numbers, dot, dash, underscore.</p>
+    </div>
+    <div class="field">
+      <label for="p">Password</label>
+      <div class="box"><input id="p" name="password" type="password" autocomplete="current-password" maxlength="200" required><button class="show" type="button" aria-controls="p" aria-pressed="false">Show password</button></div>
+      <p class="hint setup-only">At least 10 characters.</p>
+    </div>
+    <div class="field setup-only">
+      <label for="c">Confirm password</label>
+      <div class="box"><input id="c" name="confirm" type="password" autocomplete="new-password" maxlength="200"></div>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="go" id="go" type="submit">Sign in</button>
+  </form>
+</main>
+<script>
+"use strict";
+const setup = document.body.dataset.mode === "setup";
+const $ = (s) => document.querySelector(s);
+const err = $("#err");
+if (setup) {
+  $("#title").textContent = "Create your login";
+  $("#go").textContent = "Create login";
+  $("#p").autocomplete = "new-password";
+}
+$(".show").addEventListener("click", (e) => {
+  const b = e.currentTarget, showing = $("#p").type === "password";
+  for (const el of [$("#p"), $("#c")]) el.type = showing ? "text" : "password";
+  b.textContent = showing ? "Hide password" : "Show password";
+  b.setAttribute("aria-pressed", String(showing));
+});
+function fail(msg) {
+  err.textContent = msg;
+  err.hidden = false;
+}
+$("#f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  err.hidden = true;
+  const username = $("#u").value.trim(), password = $("#p").value, confirm = $("#c").value;
+  if (!username || !password) return fail("Enter your username and password.");
+  if (setup) {
+    if (!/^[A-Za-z0-9._-]{3,32}$/.test(username)) return fail("Username must be 3 to 32 characters: letters, numbers, dot, dash or underscore.");
+    if (password.length < 10) return fail("Password must be at least 10 characters.");
+    if (password !== confirm) return fail("The two passwords do not match.");
+  }
+  const go = $("#go");
+  const idle = go.textContent;
+  go.disabled = true; go.setAttribute("aria-busy", "true");
+  go.textContent = setup ? "Creating login…" : "Signing in…";
+  try {
+    const res = await fetch("/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Admin": "1" },
+      body: JSON.stringify(setup ? { username, password, confirm } : { username, password }),
+    });
+    let body = null;
+    try { body = await res.json(); } catch { /* not JSON */ }
+    if (res.ok) { location.replace("/admin"); return; }
+    fail((body && body.error) || "Something went wrong. Try again.");
+  } catch {
+    fail("Could not reach the dashboard. Check your internet connection.");
+  }
+  go.disabled = false; go.removeAttribute("aria-busy"); go.textContent = idle;
+  $("#p").focus();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessories dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEFF3;--ink:#0B1215;--em:#0038FF;--em-t:#0038FF;--teal:#0F766E;--pink:#E25098;--line:#8A93A3;--hi:#FFFFFF;--sd:#B6BFCE;--muted:#4D5666;--err:#B42318;--out:cubic-bezier(0.23,1,0.32,1);
+--raise-lg:10px 10px 22px var(--sd),-10px -10px 22px var(--hi);--raise-lg-deep:12px 12px 26px var(--sd),-12px -12px 26px var(--hi);
+--raise:6px 6px 14px var(--sd),-6px -6px 14px var(--hi);--raise-deep:8px 8px 18px var(--sd),-8px -8px 18px var(--hi);
+--raise-xs:4px 4px 9px var(--sd),-4px -4px 9px var(--hi);
+--inset:inset 5px 5px 10px var(--sd),inset -5px -5px 10px var(--hi);--inset-xs:inset 3px 3px 6px var(--sd),inset -3px -3px 6px var(--hi);
+--em-raise:6px 6px 14px var(--sd),-6px -6px 14px var(--hi);--em-inset:inset 5px 5px 10px #0024A8,inset -5px -5px 10px #3D6BFF}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:"Kanit",system-ui,sans-serif;font-size:16px;line-height:1.4;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* pressable things: one press feel, strong ease-out */
+.btn,.link,.filters button,.ib,.pill,.toast button{transition:transform 180ms var(--out),box-shadow 180ms var(--out),background-color 160ms ease-out,color 160ms ease-out,opacity 160ms ease-out}
+.btn:active,.link:active,.filters button:active,.ib:active,.pill:active,.toast button:active{transform:scale(.97)}
+.btn:active,.filters button:active,.pill:active,.link:active{box-shadow:var(--inset)}
+.ib:active{box-shadow:var(--inset-xs)}
+.btn.pri:active{box-shadow:var(--em-inset)}
+button:disabled{cursor:not-allowed}
+button[aria-busy=true]{cursor:progress}
+
+/* rail */
+.side{position:fixed;inset:0 auto 0 0;width:88px;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0;box-shadow:8px 0 20px var(--sd),2px 0 0 var(--hi);z-index:5}
+.logo{width:52px;height:52px;margin-bottom:18px;display:grid;place-items:center}.logo-mark{width:52px;height:52px;display:block}
+.ib{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--bg);box-shadow:var(--raise-xs);border:0;text-decoration:none;cursor:pointer;padding:0}
+.ib.on{box-shadow:var(--inset-xs);color:var(--em-t)}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ib[data-tip]::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:14px;line-height:1;padding:9px 14px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 150ms ease-out}
+.ib:focus-visible::after{opacity:1}
+.side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:14px}
+
+/* header */
+.main{margin-left:88px;padding:40px 40px 64px;max-width:1500px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+h1{font-size:36px;font-weight:700;margin:0;line-height:1.1}
+.sub{color:var(--muted);margin:8px 0 0}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* signed-in person, top-right corner (like the reference's profile) */
+.me{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:4px 18px 4px 4px;border-radius:999px;background:var(--bg);box-shadow:var(--raise)}
+.me[hidden]{display:none}
+.me-av{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:.02em}
+.me-text{display:flex;flex-direction:column;line-height:1.15}
+.me-name{font-weight:500;white-space:nowrap}
+.me-role{font-size:13px;color:var(--muted)}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:999px;padding:0 20px;min-height:48px;box-shadow:var(--inset)}
+.search svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;flex:none}
+.search input{border:0;background:transparent;min-height:44px;width:200px;outline:0}
+.search:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.pill{background:var(--bg);color:var(--ink);box-shadow:var(--raise);border-radius:999px;min-height:48px;padding:0 26px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}
+
+/* top cards */
+.top{display:grid;grid-template-columns:3fr 2fr;gap:32px;margin-top:32px;align-items:stretch}
+.dark,.white{border-radius:28px;padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:var(--bg);box-shadow:var(--raise-lg)}
+.dark{color:var(--ink)}
+.dark h2,.white h2{margin:0;font-size:20px;font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px}
+.num{display:flex;flex-direction:column;gap:4px;text-align:left}
+.num b{font-size:56px;font-weight:500;line-height:1}
+.num span{color:var(--muted);font-size:15px}
+.attn p{margin:0}
+.attn .sum{font-size:22px;font-weight:500;line-height:1.3}
+.attn .ok{font-size:18px;color:var(--muted)}
+.attn .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* buttons */
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--bg);box-shadow:var(--raise);cursor:pointer;font-weight:500}
+.btn.pri{background:var(--em);color:#fff;font-weight:700}
+.btn:disabled{opacity:.6;box-shadow:var(--raise-xs)}
+.link{background:none;border:0;color:var(--em-t);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px;cursor:pointer;font-weight:500;border-radius:12px}
+.link:disabled{color:var(--muted)}
+
+/* filters */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 28px;padding:12px;border-radius:32px;background:var(--bg);box-shadow:var(--inset)}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--bg);box-shadow:var(--raise-xs);cursor:pointer;font-weight:500}
+.filters button[aria-pressed=true]{box-shadow:var(--inset-xs);color:var(--em-t);font-weight:700}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 32px}
+.card{background:var(--bg);border-radius:28px;padding:24px;box-shadow:var(--raise-lg),0 0 0 0 rgba(0,56,255,0);transition:box-shadow 400ms ease-out;display:flex;flex-direction:column;gap:16px;min-width:0}
+.card.flash{box-shadow:var(--raise-lg),0 0 0 4px var(--teal);transition-duration:150ms}
+.ch{display:flex;align-items:center;gap:12px}
+.ch div{min-width:0}
+.ch .cat{margin:0;font-size:13px;color:var(--muted);line-height:1.2}
+.ch h3{margin:2px 0 0;font-size:20px;font-weight:500;line-height:1.2;overflow-wrap:anywhere}
+.tile{position:relative;aspect-ratio:1;background:var(--bg);box-shadow:var(--inset);border-radius:20px;display:grid;place-items:center;padding:16px;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:contain}
+.tile.none{aspect-ratio:3/2;border:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;color:var(--muted)}
+.tile.none svg{width:34px;height:34px;fill:none;stroke:var(--muted);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.tile.none b{font-weight:500;color:var(--ink)}
+.tile.none small{font-size:13px}
+.tile.over{border-color:var(--teal);background:#D6ECEA}
+.tile .pv{position:absolute;inset:0;padding:16px;opacity:.6;background:var(--bg)}
+.tile.up>:not(.pv):not(.prog){visibility:hidden}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(15,118,110,.15)}
+.prog i{display:block;height:100%;width:100%;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform 120ms linear}
+.field{display:flex;flex-direction:column;gap:6px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.field label{font-size:14px;color:var(--muted)}
+.cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+textarea.alt-in{width:100%;resize:none;border:1.5px solid transparent;border-radius:14px;padding:10px 14px;background:var(--bg);box-shadow:var(--inset);line-height:1.4;overflow:hidden}
+textarea.alt-in:focus{outline:3px solid var(--em);outline-offset:2px}
+.pre{display:flex;align-items:center;gap:10px;border:1.5px solid transparent;border-radius:14px;padding:0 16px;background:var(--bg);box-shadow:var(--inset);min-height:64px;min-width:200px}
+.pre .cur{color:var(--muted);font-weight:500}
+.pre input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font-size:32px;font-weight:500;line-height:1.2;padding:8px 0;font-variant-numeric:tabular-nums}
+.pre input::placeholder{font-size:20px;font-weight:400;color:var(--muted);opacity:1}
+.pre:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.pre:has([aria-invalid=true]),textarea[aria-invalid=true]{border-color:var(--err)}
+.ferr{margin:0;color:var(--err);font-size:14px}
+.acts2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px}
+.acts2 .link{margin-left:auto}
+.saved{color:var(--teal);font-weight:500;animation:fadein 150ms ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.photoact{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+
+/* empty states */
+.emptybox{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;background:var(--bg);border-radius:28px;padding:40px 24px;box-shadow:var(--raise-lg);margin-bottom:36px}
+.emptybox p{margin:0;font-size:22px;font-weight:500}
+.emptybox p.done::before{content:"";display:block;width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/26px no-repeat}
+
+/* help */
+.howto{margin-top:32px;display:block}
+.howto h2{margin-bottom:12px}
+.howto p{margin:0 0 12px;color:var(--ink);max-width:65ch}
+.howto details{border-top:1px solid #B9C5BE;padding-top:4px;max-width:65ch}
+.howto summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;border-radius:12px}
+.howto ol{margin:0 0 12px;padding-left:22px}
+.howto code{background:var(--bg);box-shadow:var(--inset-xs);padding:2px 8px;border-radius:8px}
+.howto details p{color:var(--muted)}
+
+/* dialog */
+dialog{border:0;border-radius:28px;padding:32px;width:min(420px,calc(100vw - 32px));background:var(--bg);box-shadow:var(--raise-lg);color:var(--ink);font-family:inherit;opacity:0;transform:scale(.96);transition:opacity 200ms var(--out),transform 200ms var(--out),overlay 200ms allow-discrete,display 200ms allow-discrete}
+dialog[open]{opacity:1;transform:scale(1)}
+dialog::backdrop{background:rgba(227,233,230,0);transition:background-color 200ms ease-out,overlay 200ms allow-discrete,display 200ms allow-discrete}
+dialog[open]::backdrop{background:rgba(227,233,230,.78)}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96)}dialog[open]::backdrop{background:rgba(227,233,230,0)}}
+dialog h2{margin:0 0 16px;font-size:22px;font-weight:500}
+dialog form{display:flex;flex-direction:column;gap:14px}
+dialog .field input{min-height:48px;border:1.5px solid transparent;border-radius:14px;padding:0 14px;background:var(--bg);box-shadow:var(--inset)}
+dialog .field input:focus{outline:3px solid var(--em);outline-offset:2px}
+.perr{background:#FCE8F1;border:1px solid var(--pink);color:#7A1646;border-radius:14px;padding:10px 14px;margin:0}
+.dacts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+/* toasts */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:20;width:max-content;max-width:calc(100vw - 32px)}
+.toast{background:var(--ink);color:#fff;box-shadow:var(--raise);padding:6px 8px 6px 20px;min-height:48px;border-radius:999px;display:flex;align-items:center;gap:6px;transition:opacity 200ms var(--out),transform 200ms var(--out)}
+.toast.err{background:var(--err)}
+.toast.plain{padding-right:20px}
+.toast .dot{opacity:.6}
+.toast button{background:transparent;border:0;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;border-radius:999px}
+.toast :focus-visible{outline-color:#fff}
+.toast.out{opacity:0;transform:translateY(4px) scale(.97);transition-duration:150ms}
+@starting-style{.toast{opacity:0;transform:translateY(8px) scale(.97)}}
+
+/* hover only where a real pointer exists */
+@media (hover:hover) and (pointer:fine){
+.ib:not(.on):hover{box-shadow:4px 4px 12px var(--sd),-4px -4px 12px var(--hi)}
+.ib:hover::after{opacity:1}
+.btn:not(:disabled):not(:active):hover,.pill:not(:active):hover{box-shadow:var(--raise-deep)}
+.btn.pri:not(:disabled):hover{background:#065F46}
+.filters button[aria-pressed=false]:not(:active):hover{box-shadow:6px 6px 12px var(--sd),-6px -6px 12px var(--hi)}
+.link:not(:disabled):not(:active):hover{box-shadow:var(--raise-xs)}
+.toast button:hover{background:rgba(255,255,255,.14)}
+.howto summary:hover{color:var(--em-t)}
+}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.top{grid-template-columns:1fr}}
+@media(max-width:760px){
+:root{--raise-lg:6px 6px 12px var(--sd),-6px -6px 12px var(--hi);--raise-lg-deep:8px 8px 16px var(--sd),-8px -8px 16px var(--hi);--raise:4px 4px 10px var(--sd),-4px -4px 10px var(--hi);--raise-deep:5px 5px 12px var(--sd),-5px -5px 12px var(--hi);--raise-xs:3px 3px 7px var(--sd),-3px -3px 7px var(--hi);--inset:inset 4px 4px 8px var(--sd),inset -4px -4px 8px var(--hi);--inset-xs:inset 3px 3px 6px var(--sd),inset -3px -3px 6px var(--hi)}
+.side{inset:0 0 auto 0;width:auto;height:68px;flex-direction:row;padding:6px 10px;justify-content:space-between;gap:0;box-shadow:0 6px 14px var(--sd),0 2px 0 var(--hi)}
+.logo{display:none}
+.side .bottom{margin:0;flex-direction:row;gap:0}
+.ib{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;width:60px;height:56px;border-radius:16px;font-size:12px;line-height:1.1}
+.ib svg{width:20px;height:20px}
+.ib .lb{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.ib[data-tip]::after{display:none}
+.main{margin:68px 0 0;padding:28px 16px 48px}
+h1{font-size:28px}
+.head{gap:16px}
+.tools{width:100%}
+.tools .pill{display:none}
+.search{flex:1 1 100%}
+.search input{width:100%;min-width:0}
+.grid{grid-template-columns:1fr;gap:28px}
+.top{gap:24px;margin-top:24px}
+.filters{margin:24px 0 24px;border-radius:28px}
+.dark,.white{padding:20px;border-radius:24px;gap:14px}
+.nums{gap:8px}
+.num b{font-size:32px}
+.num span{font-size:13px}
+.attn .sum{font-size:19px}
+.card{padding:20px;border-radius:24px}
+.pre input{font-size:28px}
+.acts2 .link{margin-left:0}
+.emptybox{padding:32px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+.btn:active,.link:active,.filters button:active,.ib:active,.pill:active,.toast button:active{transform:none}
+.toast.out{transform:none}
+dialog,dialog[open]{transform:none}
+@starting-style{.toast{transform:none}dialog[open]{transform:none}}
+.saved{animation:none}
+}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Dashboard">
+  <div class="logo"><svg class="logo-mark" role="img" aria-label="Smartphone Solutions" focusable="false" width="400" height="400" viewBox="0 0 400 400" version="1.1" id="sbm-svg5" xmlns="http://www.w3.org/2000/svg" > <title id="sbm-title1">Smartphone Solutions, gold-favicon</title> <defs id="sbm-defs4"> <mask id="sbm-k" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"> <rect width="400" height="400" fill="#fff" id="sbm-rect1" /> <path d="M 286,176 L 187.0,176 A 26,26 0 0 0 187.0,228 L 213.0,228 A 26,26 0 0 1 213.0,280 L 114,280" fill="none" stroke="#000" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round" id="sbm-path1" /> <rect x="207.0" y="157.0" width="14" height="38" fill="#fff" id="sbm-rect2" /> <rect x="193.0" y="209.0" width="14" height="38" fill="#fff" id="sbm-rect3" /> <rect x="179.0" y="261.0" width="14" height="38" fill="#fff" id="sbm-rect4" /> </mask> </defs> <g id="sbm-g5"> <path d="M 118,36 L 246,36 L 308,98 L 308,338 Q 308,364 282,364 L 118,364 Q 92,364 92,338 L 92,62 Q 92,36 118,36 Z" fill="none" stroke="#000000" stroke-width="26" stroke-linejoin="round" id="sbm-path4" /> <rect x="126" y="130" width="148" height="196" rx="28" fill="#C8992F" mask="url(#sbm-k)" id="sbm-rect5" /> </g> </svg></div>
+  <a class="ib" href="#publish" data-tip="How to publish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span class="lb">Help</span></a>
+  <div class="bottom">
+    <button class="ib" type="button" id="pwBtn" data-tip="Change password"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/><path d="m14 9 2 2"/></svg><span class="lb">Password</span></button>
+    <button class="ib" type="button" id="logoutBtn" data-tip="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span class="lb" id="logoutLb">Log out</span></button>
+  </div>
+</nav>
+<main class="main" id="top">
+  <header class="head">
+    <div>
+      <h1>Accessories dashboard</h1>
+      <p class="sub">Update photos and prices for the shop.</p>
+    </div>
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search accessories" aria-label="Search accessories"></label>
+      <div class="me" id="me" hidden><span class="me-av" aria-hidden="true"></span><span class="me-text"><span class="me-name"></span><span class="me-role">Owner</span></span></div>
+    </div>
+  </header>
+
+  <section class="top" aria-label="Summary">
+    <div class="dark">
+      <h2>Keep the shop up to date</h2>
+      <div class="nums">
+        <div class="num"><b id="nItems">0</b><span>accessories</span></div>
+        <div class="num"><b id="nPhoto">0</b><span>with photos</span></div>
+        <div class="num"><b id="nPrice">0</b><span>with prices</span></div>
+      </div>
+    </div>
+    <div class="white attn">
+      <h2>Needs attention</h2>
+      <p class="sum" id="attnSum"></p>
+      <div class="acts">
+        <button class="btn pri" type="button" id="goPrice" hidden>Start pricing</button>
+        <button class="btn" type="button" id="goPhoto" hidden>Add photos</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters" id="filters" role="group" aria-label="Filter accessories"></div>
+  <div class="emptybox" id="empty" hidden><p id="emptyMsg"></p><button class="btn" type="button" id="emptyBtn"></button></div>
+  <section class="grid" id="grid" aria-label="Accessories"></section>
+
+  <section class="white howto" id="publish" tabindex="-1">
+    <h2>How to publish</h2>
+    <p>Every save goes straight to the website. It updates by itself in about 2 minutes. There is nothing else to do.</p>
+    <p>Photos used on the home page and category cards change when you replace them here.</p>
+  </section>
+</main>
+<dialog id="pwDlg" aria-labelledby="pwTitle">
+  <form id="pwForm" method="dialog" novalidate>
+    <h2 id="pwTitle">Change password</h2>
+    <p>The password for this dashboard is set in Cloudflare, not here. To change it, ask your developer to update the <b>DASHBOARD_PASSWORD_HASH</b> setting.</p>
+    <div class="dacts"><button class="btn pri" type="button" id="pwCancel">Close</button></div>
+  </form>
+</dialog>
+<div id="toast" aria-live="polite" role="status"></div>
+<div class="sr" id="alerts" role="alert"></div>
+
+<script>
+"use strict";
+const MAX_PRICE = 10000000;
+const SAVED = "Saved. The website updates in about 2 minutes.";
+const previews = new Map(); // photo path -> local blob URL, so a new photo shows before the site rebuilds
+let data = null, view = "All", query = "";
+const sticky = new Set();
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const idOf = (n) => "card-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const fmt = (n) => n.toLocaleString("en-US");
+const norm = (v) => String(v).replace(/[\s,]/g, "");
+const rm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const IMG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg>';
+
+/* ---------- toasts ---------- */
+function toast(msg, o = {}) {
+  const el = document.createElement("div");
+  el.className = "toast" + (o.err ? " err" : "") + (o.undo ? "" : " plain");
+  const span = document.createElement("span");
+  span.textContent = msg;
+  el.append(span);
+  let remaining = o.ms || (o.undo ? 8000 : o.err ? 6000 : 2500), started = 0, timer = null, hover = false, closed = false;
+  const pause = () => { if (timer) { clearTimeout(timer); timer = null; remaining -= Date.now() - started; } };
+  const start = () => { if (timer || hover || closed || document.hidden) return; started = Date.now(); timer = setTimeout(close, Math.max(remaining, 300)); };
+  const onVis = () => (document.hidden ? pause() : start());
+  function close() {
+    if (closed) return;
+    closed = true; pause();
+    document.removeEventListener("visibilitychange", onVis);
+    el.classList.add("out");
+    setTimeout(() => el.remove(), 170);
+  }
+  if (o.undo) {
+    const dot = document.createElement("span"); dot.className = "dot"; dot.setAttribute("aria-hidden", "true"); dot.textContent = "·";
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "Undo";
+    b.addEventListener("click", () => { close(); o.undo(); });
+    el.append(dot, b);
+  }
+  el.addEventListener("pointerenter", () => { hover = true; pause(); });
+  el.addEventListener("pointerleave", () => { hover = false; start(); });
+  el.addEventListener("focusin", () => { hover = true; pause(); });
+  el.addEventListener("focusout", () => { hover = false; start(); });
+  document.addEventListener("visibilitychange", onVis);
+  $("#toast").append(el);
+  start();
+}
+function announce(msg) {
+  const a = $("#alerts");
+  a.textContent = "";
+  setTimeout(() => { a.textContent = msg; }, 30);
+}
+
+/* ---------- api ---------- */
+async function api(path, opts = {}) {
+  let res;
+  try { res = await fetch(path, { ...opts, headers: { "X-Admin": "1", ...(opts.headers || {}) } }); }
+  catch { throw new Error("Could not reach the dashboard. Check your internet connection."); }
+  let body = null;
+  try { body = await res.json(); } catch { /* not JSON */ }
+  if (res.status === 401) { location.replace("/admin/login"); throw new Error("Please log in again."); }
+  if (!res.ok) throw new Error((body && body.error) || "Request failed (" + res.status + ")");
+  return body;
+}
+const put = (path, payload) => api(path, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+
+/* ---------- data helpers ---------- */
+const all = () => data.categories.flatMap((c) => c.items.map((i) => ({ item: i, category: c.category })));
+const find = (name) => all().find((x) => x.item.name === name);
+const cardOf = (name) => document.getElementById(idOf(name));
+const visibleCards = () => [...$("#grid").children].filter((c) => !c.hidden);
+
+/* ---------- card ---------- */
+function cardEl(i, category) {
+  const id = idOf(i.name), n = esc(i.name), ph = i.photo;
+  const tile = ph
+    ? `<div class="tile" data-drop><img src="${esc(previews.get(ph.src) || ph.src)}" alt="${esc(ph.alt)}" width="${ph.w}" height="${ph.h}"><div class="prog" hidden><i></i></div></div>`
+    : `<div class="tile none" data-drop>${IMG_ICON}<b>No photo yet</b><small>Drop an image here, or use Add photo</small><div class="prog" hidden><i></i></div></div>`;
+  const alt = ph
+    ? `<div class="field"><div class="lrow"><label for="${id}-alt">Photo description (alt text)</label><span class="cnt" id="${id}-cnt">${ph.alt.length}/200</span></div>
+      <textarea id="${id}-alt" class="alt-in" rows="2" maxlength="200" data-base="${esc(ph.alt)}" aria-describedby="${id}-aerr">${esc(ph.alt)}</textarea>
+      <p class="ferr" id="${id}-aerr" hidden></p>
+      <div class="acts2"><button class="btn pri" type="button" data-act="alt" aria-label="Save description for ${n}" hidden>Save</button><span class="saved" hidden>Saved ✓</span></div></div>`
+    : "";
+  const base = i.price === null ? "" : String(i.price);
+  const label = ph ? "Replace photo" : "Add photo";
+  return `<article class="card" id="${id}" data-name="${n}">
+    <div class="ch"><div><p class="cat">${esc(category)}</p><h3>${n}</h3></div></div>
+    ${tile}
+    <div class="photoact"><input type="file" id="${id}-file" accept="image/*,.heic" hidden><button class="btn${ph ? "" : " pri"}" type="button" data-act="photo" aria-label="${label} for ${n}" aria-describedby="${id}-herr">${label}</button><p class="ferr" id="${id}-herr" hidden></p></div>
+    ${alt}
+    <div class="field"><label for="${id}-price">Price</label>
+      <div class="pre"><span class="cur">${esc(data.currency)}</span><input class="price-in" id="${id}-price" inputmode="numeric" autocomplete="off" placeholder="No price yet" value="${i.price === null ? "" : fmt(i.price)}" data-base="${base}" aria-describedby="${id}-perr"></div>
+      <p class="ferr" id="${id}-perr" hidden></p>
+      <div class="acts2"><button class="btn pri" type="button" data-act="price" aria-label="Save price for ${n}" hidden>Save</button><span class="saved" hidden>Saved ✓</span>${i.price === null ? "" : `<button class="link" type="button" data-act="clear" aria-label="Clear price for ${n}">Clear price</button>`}</div>
+    </div>
+  </article>`;
+}
+function build(item, category) {
+  const t = document.createElement("template");
+  t.innerHTML = cardEl(item, category).trim();
+  return t.content.firstElementChild;
+}
+const isDirty = (el) => (el.classList.contains("price-in") ? norm(el.value) !== el.dataset.base : el.value !== el.dataset.base);
+function autosize(t) {
+  if (!t.offsetParent) return;
+  t.style.height = "auto";
+  t.style.height = t.scrollHeight + 2 + "px";
+}
+function syncDirty(card) {
+  const p = card.querySelector(".price-in"), a = card.querySelector(".alt-in");
+  card.querySelector('[data-act="price"]').hidden = !isDirty(p);
+  if (a) {
+    card.querySelector('[data-act="alt"]').hidden = !isDirty(a);
+    card.querySelector(".cnt").textContent = a.value.length + "/200";
+    autosize(a);
+  }
+}
+const errIds = { price: "perr", alt: "aerr", photo: "herr" };
+function clearErr(card, kind) {
+  const p = card.querySelector("#" + card.id + "-" + errIds[kind]);
+  if (p) { p.hidden = true; p.textContent = ""; }
+  const inp = kind === "price" ? card.querySelector(".price-in") : kind === "alt" ? card.querySelector(".alt-in") : null;
+  if (inp) inp.removeAttribute("aria-invalid");
+}
+function fieldErr(card, kind, msg) {
+  const p = card.querySelector("#" + card.id + "-" + errIds[kind]);
+  p.textContent = msg; p.hidden = false;
+  const inp = kind === "price" ? card.querySelector(".price-in") : kind === "alt" ? card.querySelector(".alt-in") : null;
+  if (inp) { inp.setAttribute("aria-invalid", "true"); inp.focus(); }
+  announce(msg);
+}
+/* re-render just one card; typed text in its other field (and any newer typing) survives */
+function replaceCard(name, sent) {
+  const old = cardOf(name), { item, category } = find(name);
+  const cap = { price: old.querySelector(".price-in").value, alt: old.querySelector(".alt-in")?.value };
+  const oldBase = { price: old.querySelector(".price-in").dataset.base, alt: old.querySelector(".alt-in")?.dataset.base };
+  const nc = build(item, category);
+  const pi = nc.querySelector(".price-in"), ai = nc.querySelector(".alt-in");
+  const keepPrice = sent && sent.field === "price" ? norm(cap.price) !== sent.value : norm(cap.price) !== oldBase.price;
+  if (keepPrice) pi.value = cap.price;
+  if (ai && cap.alt !== undefined) {
+    const keepAlt = sent && sent.field === "alt" ? cap.alt !== sent.value : cap.alt !== oldBase.alt;
+    if (keepAlt) ai.value = cap.alt;
+  }
+  nc.hidden = old.hidden;
+  old.replaceWith(nc);
+  syncDirty(nc);
+  return nc;
+}
+function flashSaved(card, kind) {
+  const s = card.querySelector(kind === "price" ? '[data-act="price"]' : '[data-act="alt"]').parentElement.querySelector(".saved");
+  if (!s) return;
+  s.hidden = false;
+  setTimeout(() => { s.hidden = true; }, 1500);
+}
+async function mutate(card, kind, btn, run) {
+  const flag = "b" + kind;
+  if (card.dataset[flag]) return null;
+  card.dataset[flag] = "1";
+  clearErr(card, kind);
+  const idle = btn.textContent;
+  btn.disabled = true; btn.setAttribute("aria-busy", "true");
+  const t = setTimeout(() => { btn.textContent = "Saving…"; }, 150);
+  try { return { res: await run() }; }
+  catch (e) { fieldErr(card, kind, e.message); return null; }
+  finally {
+    clearTimeout(t); delete card.dataset[flag];
+    btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = idle;
+  }
+}
+function focusPrice(name) {
+  const c = cardOf(name);
+  if (!c) return;
+  c.querySelector(".price-in").focus({ preventScroll: true });
+  c.scrollIntoView({ block: "center", behavior: rm() ? "auto" : "smooth" });
+}
+function nextUnpriced(card) {
+  const list = visibleCards().filter((c) => c === card || find(c.dataset.name).item.price === null);
+  const idx = list.indexOf(card);
+  const rest = [...list.slice(idx + 1), ...list.slice(0, idx)].filter((c) => c !== card);
+  return rest[0]?.dataset.name || null;
+}
+
+/* ---------- photo processing (done here, in the browser) ---------- */
+const MAX_SIDE = 1100;
+async function processImage(file) {
+  let bmp;
+  try { bmp = await createImageBitmap(file); }
+  catch { throw new Error("This browser could not read that photo. Try a JPG, PNG or WebP photo."); }
+  const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+  const w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  const toBlob = (type, q) => new Promise((ok) => cv.toBlob(ok, type, q));
+  ctx.drawImage(bmp, 0, 0, w, h);
+  let blob = await toBlob("image/webp", 0.82);
+  if (!blob || blob.type !== "image/webp") {
+    // Safari cannot encode WebP: fall back to JPEG on a white background
+    ctx.globalCompositeOperation = "destination-over";
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+    blob = await toBlob("image/jpeg", 0.86);
+  }
+  bmp.close && bmp.close();
+  if (!blob) throw new Error("This browser could not convert that photo.");
+  return { blob, w, h };
+}
+
+/* ---------- actions ---------- */
+async function savePrice(card, viaKey) {
+  const name = card.dataset.name, inp = card.querySelector(".price-in"), btn = card.querySelector('[data-act="price"]');
+  if (card.dataset.bprice) return;
+  const v = norm(inp.value);
+  if (v === inp.dataset.base) return;
+  if (!v) return fieldErr(card, "price", "Enter a price, or use Clear price to remove it.");
+  if (!/^\d+$/.test(v)) return fieldErr(card, "price", "Enter the price as whole numbers, for example 15000.");
+  const n = Number(v);
+  if (n > MAX_PRICE) return fieldErr(card, "price", "The price cannot be more than " + fmt(MAX_PRICE) + ".");
+  const prev = find(name).item.price;
+  const inMissing = view === "@price";
+  const next = inMissing && viaKey ? nextUnpriced(card) : null;
+  const r = await mutate(card, "price", btn, () => put("/admin/api/price", { name, price: n }));
+  if (!r) return;
+  data = r.res;
+  const nc = replaceCard(name, { field: "price", value: v });
+  refresh();
+  flashSaved(nc, "price");
+  toast(SAVED, { ms: 6000, undo: () => restorePrice(name, prev) });
+  if (viaKey) {
+    if (inMissing) { if (next) focusPrice(next); else $("#emptyBtn").focus(); }
+    else nc.querySelector(".price-in").focus();
+  }
+}
+async function clearPrice(card, viaKey) {
+  const name = card.dataset.name, btn = card.querySelector('[data-act="clear"]');
+  const prev = find(name).item.price;
+  if (prev === null) return;
+  const r = await mutate(card, "price", btn, () => put("/admin/api/price", { name, price: null }));
+  if (!r) return;
+  data = r.res;
+  const nc = replaceCard(name, null);
+  refresh();
+  toast(SAVED, { ms: 6000, undo: () => restorePrice(name, prev) });
+  if (viaKey) nc.querySelector(".price-in").focus();
+}
+async function restorePrice(name, prev) {
+  try {
+    data = await put("/admin/api/price", { name, price: prev });
+    replaceCard(name, null); refresh();
+    toast(SAVED, { ms: 6000 });
+  } catch (e) { toast(e.message, { err: true }); }
+}
+async function saveAlt(card, viaKey) {
+  const name = card.dataset.name, a = card.querySelector(".alt-in"), btn = card.querySelector('[data-act="alt"]');
+  if (card.dataset.balt || !isDirty(a)) return;
+  const v = a.value.trim();
+  if (!v) return fieldErr(card, "alt", "Describe the photo in a few words.");
+  const r = await mutate(card, "alt", btn, () => put("/admin/api/alt", { name, alt: v }));
+  if (!r) return;
+  data = r.res;
+  const nc = replaceCard(name, { field: "alt", value: a.value });
+  refresh();
+  flashSaved(nc, "alt");
+  toast(SAVED, { ms: 6000 });
+  if (viaKey) nc.querySelector(".alt-in").focus();
+}
+async function restorePhoto(name, prev) {
+  try {
+    data = await put("/admin/api/photo-restore", { name, photo: prev });
+    sticky.delete(name);
+    replaceCard(name, null); refresh();
+    toast(SAVED, { ms: 6000 });
+  } catch (e) { toast(e.message, { err: true }); }
+}
+function upload(card, file) {
+  const name = card.dataset.name;
+  if (card.dataset.bphoto) return;
+  clearErr(card, "photo");
+  if (!(file.type.startsWith("image/") || /\.(heic|heif)$/i.test(file.name))) return fieldErr(card, "photo", "That file is not an image. Choose a JPG, PNG, WebP or HEIC photo.");
+  card.dataset.bphoto = "1";
+  const btn = card.querySelector('[data-act="photo"]'), tile = card.querySelector(".tile");
+  const prog = tile.querySelector(".prog"), bar = prog.firstElementChild;
+  const cur = find(name).item.photo, prev = cur ? { ...cur } : null;
+  const idle = btn.textContent;
+  btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Preparing…";
+  const url = URL.createObjectURL(file);
+  const pv = new Image(); pv.className = "pv"; pv.alt = ""; pv.src = url;
+  tile.classList.add("up"); tile.append(pv); prog.hidden = false;
+  const done = () => { delete card.dataset.bphoto; };
+  const fail = (msg) => {
+    URL.revokeObjectURL(url); done(); pv.remove(); tile.classList.remove("up"); prog.hidden = true; bar.style.transform = "scaleX(0)";
+    btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = idle;
+    fieldErr(card, "photo", msg);
+  };
+  processImage(file).then((out) => {
+    dims = out; send(out.blob);
+  }).catch((e) => fail(e.message));
+  let dims = null;
+  function send(blob) {
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "/admin/api/photo?name=" + encodeURIComponent(name) + "&w=" + dims.w + "&h=" + dims.h);
+  xhr.setRequestHeader("X-Admin", "1");
+  xhr.setRequestHeader("Content-Type", blob.type);
+  xhr.upload.onprogress = (e) => { if (e.lengthComputable) bar.style.transform = "scaleX(" + e.loaded / e.total + ")"; };
+  xhr.upload.onload = () => { bar.style.transform = "scaleX(1)"; btn.textContent = "Saving…"; };
+  xhr.onerror = () => fail("Could not reach the dashboard. Check your internet connection.");
+  xhr.onload = () => {
+    let b = null;
+    try { b = JSON.parse(xhr.responseText); } catch { /* not JSON */ }
+    if (xhr.status === 401) { location.replace("/admin/login"); return; }
+    if (xhr.status < 200 || xhr.status >= 300) return fail((b && b.error) || "Upload failed (" + xhr.status + ")");
+    done();
+    data = b;
+    const np = find(name).item.photo; if (np) previews.set(np.src, url);
+    if (view === "@photo") sticky.add(name);
+    const nc = replaceCard(name, null);
+    refresh();
+    const a = nc.querySelector(".alt-in");
+    if (a) { a.focus(); a.select(); }
+    toast(SAVED, { ms: 8000, undo: () => restorePhoto(name, prev) });
+  };
+  xhr.send(blob);
+  }
+}
+
+/* ---------- chrome: stats, attention, filters ---------- */
+function buildFilters() {
+  const f = $("#filters");
+  const mk = (v, t) => { const b = document.createElement("button"); b.type = "button"; b.dataset.view = v; b.setAttribute("aria-pressed", "false"); b.textContent = t; f.append(b); return b; };
+  mk("All", "All");
+  mk("@price", "Missing price");
+  mk("@photo", "Missing photo");
+  data.categories.forEach((c) => mk(c.category, c.category));
+}
+function setView(v) {
+  view = v; sticky.clear();
+  refresh();
+}
+function refresh() {
+  const items = all().map((x) => x.item);
+  const total = items.length, noPhoto = items.filter((i) => !i.photo).length, noPrice = items.filter((i) => i.price === null).length;
+  $("#nItems").textContent = total;
+  $("#nPhoto").textContent = total - noPhoto + "/" + total;
+  $("#nPrice").textContent = total - noPrice + "/" + total;
+  const parts = [];
+  if (noPrice) parts.push(noPrice + (noPrice === 1 ? " needs" : " need") + " a price");
+  if (noPhoto) parts.push(noPhoto + (noPhoto === 1 ? " needs" : " need") + " a photo");
+  const sum = $("#attnSum");
+  sum.textContent = parts.length ? parts.join(" · ") : "All done — every accessory has a photo and a price.";
+  sum.classList.toggle("ok", !parts.length);
+  $("#goPrice").hidden = !noPrice; $("#goPhoto").hidden = !noPhoto;
+  for (const b of $("#filters").children) {
+    if (b.dataset.view === "@price") b.textContent = "Missing price (" + noPrice + ")";
+    if (b.dataset.view === "@photo") b.textContent = "Missing photo (" + noPhoto + ")";
+    b.setAttribute("aria-pressed", String(b.dataset.view === view));
+  }
+  applyFilters(noPrice, noPhoto);
+}
+function applyFilters(noPrice, noPhoto) {
+  const q = query.trim().toLowerCase();
+  let shown = 0;
+  for (const card of $("#grid").children) {
+    const { item, category } = find(card.dataset.name);
+    const okView = view === "All" || (view === "@price" && item.price === null) || (view === "@photo" && (!item.photo || sticky.has(item.name))) || view === category;
+    const okQ = !q || item.name.toLowerCase().includes(q) || category.toLowerCase().includes(q);
+    card.hidden = !(okView && okQ);
+    if (!card.hidden) shown++;
+  }
+  const empty = $("#empty"), msg = $("#emptyMsg"), btn = $("#emptyBtn");
+  const doneView = (view === "@price" && !noPrice) || (view === "@photo" && !noPhoto);
+  empty.hidden = !(doneView || !shown);
+  if (!empty.hidden) {
+    msg.classList.toggle("done", doneView);
+    if (doneView) { msg.textContent = view === "@price" ? "Every accessory has a price" : "Every accessory has a photo"; btn.textContent = "Back to All"; btn.dataset.do = "all"; }
+    else if (query.trim()) { msg.textContent = "No accessories match “" + query.trim() + "”."; btn.textContent = "Clear search"; btn.dataset.do = "search"; }
+    else { msg.textContent = "No accessories in this view."; btn.textContent = "Show all"; btn.dataset.do = "all"; }
+  }
+  document.querySelectorAll(".alt-in").forEach(autosize);
+}
+function jumpTo(el) {
+  let fired = false;
+  const go = () => {
+    if (fired) return;
+    fired = true; removeEventListener("scrollend", go);
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1000);
+  };
+  addEventListener("scrollend", go, { once: true });
+  setTimeout(go, rm() ? 0 : 900);
+  el.scrollIntoView({ behavior: rm() ? "auto" : "smooth", block: "center" });
+}
+function startFlow(v, sel) {
+  setView(v);
+  const first = visibleCards()[0];
+  if (!first) return;
+  first.querySelector(sel).focus({ preventScroll: true });
+  jumpTo(first);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", (e) => {
+  const v = e.target.closest("[data-view]");
+  if (v) return setView(v.dataset.view);
+  if (e.target.closest("#goPrice")) return startFlow("@price", ".price-in");
+  if (e.target.closest("#goPhoto")) return startFlow("@photo", '[data-act="photo"]');
+  if (e.target.closest("#emptyBtn")) {
+    if ($("#emptyBtn").dataset.do === "search") { query = ""; $("#q").value = ""; refresh(); $("#q").focus(); }
+    else { query = ""; $("#q").value = ""; setView("All"); }
+    return;
+  }
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const c = b.closest(".card"), act = b.dataset.act, viaKey = e.detail === 0;
+  if (act === "photo") c.querySelector("input[type=file]").click();
+  if (act === "alt") saveAlt(c, viaKey);
+  if (act === "clear") clearPrice(c, viaKey);
+  if (act === "price") savePrice(c, viaKey);
+});
+document.addEventListener("change", (e) => {
+  const inp = e.target;
+  if (!(inp instanceof HTMLInputElement) || inp.type !== "file" || !inp.files.length) return;
+  const file = inp.files[0];
+  inp.value = "";
+  upload(inp.closest(".card"), file);
+});
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (!t.matches(".price-in, .alt-in")) return;
+  const c = t.closest(".card");
+  clearErr(c, t.classList.contains("price-in") ? "price" : "alt");
+  syncDirty(c);
+});
+document.addEventListener("focusin", (e) => {
+  if (e.target.matches(".price-in")) e.target.value = norm(e.target.value);
+});
+document.addEventListener("focusout", (e) => {
+  const t = e.target;
+  if (!t.matches(".price-in")) return;
+  const v = norm(t.value);
+  if (/^\d+$/.test(v) && Number(v) <= MAX_PRICE) t.value = fmt(Number(v));
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+  const t = e.target;
+  if (t.matches(".price-in")) { e.preventDefault(); savePrice(t.closest(".card"), true); }
+  else if (t.matches(".alt-in")) { e.preventDefault(); saveAlt(t.closest(".card"), true); }
+});
+/* drag a photo onto a tile */
+document.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  const t = e.target.closest?.("[data-drop]");
+  document.querySelectorAll(".tile.over").forEach((x) => { if (x !== t) x.classList.remove("over"); });
+  if (t) t.classList.add("over");
+});
+document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.querySelectorAll(".tile.over").forEach((x) => x.classList.remove("over")); });
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+  document.querySelectorAll(".tile.over").forEach((x) => x.classList.remove("over"));
+  const t = e.target.closest?.("[data-drop]");
+  const f = e.dataTransfer?.files?.[0];
+  if (t && f) upload(t.closest(".card"), f);
+});
+addEventListener("beforeunload", (e) => {
+  if ([...document.querySelectorAll(".price-in, .alt-in")].some(isDirty)) { e.preventDefault(); e.returnValue = ""; }
+});
+addEventListener("resize", () => document.querySelectorAll(".alt-in").forEach(autosize));
+$("#q").addEventListener("input", (e) => { query = e.target.value; refresh(); });
+
+api("/admin/api/me").then((m) => {
+  const b = $("#logoutBtn");
+  b.dataset.tip = "Log out (signed in as " + m.username + ")";
+  b.setAttribute("aria-label", "Log out, signed in as " + m.username);
+  const name = m.displayName || m.username;
+  const me = $("#me");
+  me.querySelector(".me-name").textContent = name;
+  me.querySelector(".me-av").textContent = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  me.setAttribute("aria-label", "Signed in as " + name + ", owner");
+  me.hidden = false;
+}).catch(() => {});
+$("#logoutBtn").addEventListener("click", async () => {
+  try { await fetch("/admin/logout", { method: "POST", headers: { "X-Admin": "1" } }); } catch { /* go to login anyway */ }
+  location.replace("/admin/login");
+});
+const dlg = $("#pwDlg");
+$("#pwBtn").addEventListener("click", () => { dlg.showModal(); $("#pwCancel").focus(); });
+$("#pwCancel").addEventListener("click", () => dlg.close());
+
+api("/admin/api/accessories").then((d) => {
+  data = d;
+  buildFilters();
+  const grid = $("#grid");
+  for (const { item, category } of all()) grid.append(build(item, category));
+  refresh();
+}).catch((e) => toast(e.message, { err: true }));
+</script>
+</body>
+</html>

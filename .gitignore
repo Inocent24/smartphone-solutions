@@ -49,3 +49,7 @@ admin/.auth.json
 
 # shared skills are symlinked in per machine
 .claude/skills/
+
+# Cloudflare Pages local dev
+.wrangler/
+.dev.vars

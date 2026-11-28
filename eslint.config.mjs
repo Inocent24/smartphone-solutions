@@ -15,6 +15,10 @@ const eslintConfig = defineConfig([
     ".remember/**",
     // local-only dashboard (plain Node + browser script), not part of the site
     "admin/**",
+    // Cloudflare Pages Functions + dashboard source (plain JS for Workers, not part of the site)
+    "functions/**",
+    "dashboard-app/**",
+    "scripts/**",
   ]),
 ]);
 
