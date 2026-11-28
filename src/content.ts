@@ -258,7 +258,7 @@ export const content = {
     heading: "Visit and contact us",
     address: "Kariakoo Complex, Salima Town, Malawi",
     mapsCode: "6F64+RCJ",
-    mapsLabel: "Find us",
+    mapsLabel: "Get directions",
     mapsHref: "https://www.google.com/maps/search/?api=1&query=6F64%2BRCJ%20Salima",
     reviewLabel: "Leave a review",
     reviewHref: "https://g.page/r/CakCZA5fuiSjEBM/review",

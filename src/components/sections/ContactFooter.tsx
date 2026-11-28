@@ -38,7 +38,16 @@ export function ContactFooter() {
           <p className="t-body max-w-[16rem] pb-2">{c.address}</p>
           {/* same violet button as the rest of the site (darker violet on hover) */}
           <div className="pb-2">
-            <LiveProjectButton label={c.mapsLabel} href={c.mapsHref} />
+            <LiveProjectButton
+              label={c.mapsLabel}
+              href={c.mapsHref}
+              icon={
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              }
+            />
           </div>
           <a href={c.reviewHref} target="_blank" rel="noopener noreferrer" className={link}>
             {c.reviewLabel}
