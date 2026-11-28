@@ -440,25 +440,37 @@ button:focus-visible {
   outline-color: #f7f9f8;
 }
 
-/* .btn-ring: thick obsidian-black ring outside a solid button with a small gap (hero look). On keyboard focus the ring turns violet. */
+/* .btn: button colours in one place (owner, 2026-11-28).
+   light sections: obsidian fill, light text; dark sections (.on-dark): light fill, obsidian text.
+   hover/press: violet fill with white text (7:1) on both. */
+.btn {
+  background-color: #0b1215;
+  color: #f7f9f8;
+}
+.btn:hover,
+.btn:active {
+  background-color: #8f00ff;
+  color: #ffffff;
+}
+.on-dark .btn {
+  background-color: #f7f9f8;
+  color: #0b1215;
+}
+.on-dark .btn:hover,
+.on-dark .btn:active {
+  background-color: #8f00ff;
+  color: #ffffff;
+}
+
+/* .btn-ring: violet ring outside the button with a small gap. On keyboard focus the ring turns raspberry and thicker, so it differs from the resting ring. */
 .btn-ring {
-  outline: 3px solid #0b1215;
+  outline: 3px solid #8f00ff;
   outline-offset: 3px;
 }
-.btn-ring:focus-visible {
-  outline: 3px solid #8F00FF;
-  outline-offset: 3px;
-}
-/* on dark sections the obsidian ring would vanish, so it is light there; focus stays violet */
-.on-dark .btn-ring {
-  outline-color: #f7f9f8;
-}
+.btn-ring:focus-visible,
 .on-dark .btn-ring:focus-visible {
-  outline-color: #8F00FF;
-}
-/* violet is weak on the green services band: pink focus ring there */
-.on-dark .btn-ring.btn-ring-alt:focus-visible {
-  outline-color: #E25098;
+  outline: 4px solid #e25098;
+  outline-offset: 3px;
 }
 
 html {
