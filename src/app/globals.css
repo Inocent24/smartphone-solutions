@@ -35,6 +35,7 @@
   --green-dark: #065f46;
   --violet: #8f00ff;
   --raspberry: #e25098;
+  --raspberry-text: #c2185b; /* darker raspberry for text on white: 5.9:1 (pink #e25098 is only 3.6:1) */
   --muted: #a9b3ae;
   --muted-2: #c9d1cd;
   --card-dark: #232629;
@@ -493,7 +494,7 @@ body {
   /* clickable text turns the raspberry pink of the button arrow */
   .site-links a:hover,
   .site-logo:hover {
-    color: var(--raspberry);
+    color: var(--raspberry-text);
   }
 }
 

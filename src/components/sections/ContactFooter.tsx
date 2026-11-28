@@ -86,8 +86,7 @@ export function ContactFooter() {
         </div>
       </div>
 
-      <div className="frame t-small mt-16 flex flex-col gap-2 pb-20 pt-8 text-muted-2 md:mt-24 sm:flex-row sm:items-center sm:justify-between">
-        <p>Salima Town, Malawi</p>
+      <div className="frame t-small mt-16 flex flex-col gap-2 pb-20 pt-8 text-muted-2 md:mt-24 sm:flex-row sm:items-center sm:justify-end">
         <p className="sm:text-right">
           © {new Date().getFullYear()} Smartphone Solutions
           <span aria-hidden="true" className="hidden sm:inline">
