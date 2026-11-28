@@ -4,8 +4,9 @@ import { FadeIn } from "@/components/ui/FadeIn";
 export function AboutSection() {
   const a = content.about;
   const img = a.image;
+  // pale mint #E3F3EC with a deeper mint #D3EADF diagonal (owner, 2026-11-28 section palette); extra bottom padding sits under the Services rounded corners
   return (
-    <section id="about" className="about-split frame section-pad" style={{ overflow: "clip" }}>
+    <section id="about" className="about-split frame section-pad" style={{ overflow: "clip", paddingBottom: "calc(var(--gap-half) + 40px)" }}>
       {/* heading on its own row across the top, like the SERVICES section heading (owner, 2026-11-28) */}
       <FadeIn delay={0} y={40}>
         {/* same section heading as SERVICES and ACCESSORIES (owner, 2026-11-15) */}

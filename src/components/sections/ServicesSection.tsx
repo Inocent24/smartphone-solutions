@@ -10,7 +10,7 @@ export function ServicesSection() {
   const s = content.services;
   const featured = s.featured.flatMap((name) => s.items.filter((item) => item.name === name));
   return (
-    <section id="services" className="on-dark band-violet frame rounded-t-[40px] bg-[#8F00FF] py-[calc(var(--gap-half)*1.4)] text-[#F7F9F8]">
+    <section id="services" className="on-dark band-violet frame relative z-10 -mt-10 rounded-t-[40px] bg-[#8F00FF] py-[calc(var(--gap-half)*1.4)] text-[#F7F9F8]">
       <FadeIn>
         <h2 className="h2-display text-[#F7F9F8]!">{s.heading}</h2>
       </FadeIn>

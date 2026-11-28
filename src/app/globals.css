@@ -226,6 +226,8 @@ body {
   --col: calc((100vw - 2 * var(--m) - var(--gap)) / 2);
   --pitch: calc(var(--col) * 1.3125 + var(--gap));
   position: relative;
+  /* pale lilac hero ground (owner, 2026-11-28 section palette) */
+  background: #efe6ff;
   display: flex;
   height: 100svh;
   flex-direction: column;
@@ -319,9 +321,9 @@ body {
   }
 }
 /* About: cut exactly in half, corner to corner (top-right to bottom-left). A keyword direction makes the 50% line
-   pass through both corners at any section size. Page ground on the text side, Porcelain on the photo side. */
+   pass through both corners at any section size. Pale mint on the text side, deeper mint on the photo side (owner, 2026-11-28 section palette). */
 .about-split {
-  background: linear-gradient(to bottom right, var(--ground) 50%, #e3ebe6 50%);
+  background: linear-gradient(to bottom right, #e3f3ec 50%, #d3eadf 50%);
 }
 
 .m-photo {
