@@ -48,11 +48,10 @@ export function HeroSection() {
         <h1 className="hero-title">
           {hero.headingLines.map((line, i) => (
             <span key={line} className="ln">
-              {/* last line "REPAIRS" in the brand green; buttons take the REPAIRS green (owner, 2026-11-28) */}
+              {/* all heading lines share the heading colour; only the "&" is violet (owner, 2026-11-28) */}
               <span
                 style={{
                   animationDelay: `${0.15 + i * 0.07}s`,
-                  ...(i === hero.headingLines.length - 1 ? { color: "#047857" } : {}),
                 }}
               >
                 {/* "&" in violet #8F00FF (owner, 2026-11-28) */}
