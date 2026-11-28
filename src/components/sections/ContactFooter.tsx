@@ -69,10 +69,15 @@ export function ContactFooter() {
         </div>
       </div>
 
-      <div className="frame t-small mt-16 flex flex-col gap-2 pb-6 pt-8 text-[#C9D1CD] md:mt-24 sm:flex-row sm:items-center sm:justify-between md:pb-8">
+      <div className="frame t-small mt-16 flex flex-col gap-2 pb-20 pt-8 text-[#C9D1CD] md:mt-24 sm:flex-row sm:items-center sm:justify-between">
         <p>Salima Town, Malawi</p>
         <p className="sm:text-right">
-          © {new Date().getFullYear()} Smartphone Solutions <span aria-hidden="true">·</span> {c.credit}
+          © {new Date().getFullYear()} Smartphone Solutions
+          <span aria-hidden="true" className="hidden sm:inline">
+            {" "}
+            ·{" "}
+          </span>
+          <span className="block whitespace-nowrap sm:inline">{c.credit}</span>
         </p>
       </div>
     </footer>
