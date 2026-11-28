@@ -9,6 +9,7 @@
   --color-green: var(--green);
   --color-green-dark: var(--green-dark);
   --color-violet: var(--violet);
+  --color-violet-light: var(--violet-light);
   --color-raspberry: var(--raspberry);
   --color-muted: var(--muted);
   --color-muted-2: var(--muted-2);
@@ -33,7 +34,8 @@
   /* Palette: every colour used in the markup lives here (exposed to Tailwind below as bg-ink, text-ground, bg-sage ...) */
   --green: #047857;
   --green-dark: #065f46;
-  --violet: #8f00ff;
+  --violet: #8f00ff; /* hero "&" colour; hover colour of every button and link (owner, 2026-11-28). White on it 5.8:1 */
+  --violet-light: #c58cff; /* violet hover for links on dark sections: #8f00ff on #0b1215 is only 3.3:1, this is 7.7:1 */
   --raspberry: #e25098;
   --raspberry-text: #c2185b; /* darker raspberry for text on white: 5.9:1 (pink #e25098 is only 3.6:1) */
   --muted: #a9b3ae;
@@ -491,10 +493,15 @@ body {
   }
 }
 @media (hover: hover) {
-  /* clickable text turns the raspberry pink of the button arrow */
+  /* every link and button hovers to violet (owner, 2026-11-28); violet on the light header tints is 4.8-5.5:1 */
   .site-links a:hover,
   .site-logo:hover {
-    color: var(--raspberry-text);
+    color: var(--violet);
+  }
+  .site-menu-btn:hover,
+  .hero-pause:hover {
+    background: var(--violet);
+    color: #ffffff;
   }
 }
 
@@ -511,7 +518,7 @@ button:focus-visible {
 }
 
 /* .btn: button colours in one place; all buttons take the brand green #047857 (owner, 2026-11-28).
-   Fill #047857 with light text (5.5:1), hover/press darker green #065F46 with white text.
+   Fill #047857 with light text (5.5:1); hover/press turns violet #8F00FF with white text and a white arrow (5.8:1; owner, 2026-11-28).
    Resting ring (.btn-ring): black on light sections, white on .on-dark ones.
    Keyboard focus: violet 4px ring on both, so it differs from the resting ring. */
 .btn {
@@ -520,8 +527,18 @@ button:focus-visible {
 }
 .btn:hover,
 .btn:active {
-  background-color: var(--green-dark);
+  background-color: var(--violet);
   color: #ffffff;
+}
+.btn:hover .btn-arrow,
+.btn:active .btn-arrow {
+  color: #ffffff;
+}
+/* inside the violet Services band a violet hover would vanish into the background, so it flips to white with violet text (5.8:1) */
+.band-violet .btn:hover,
+.band-violet .btn:active {
+  background-color: #ffffff;
+  color: var(--violet);
 }
 .on-dark .btn {
   color: #ffffff;
