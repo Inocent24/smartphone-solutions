@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /** Back to the top (owner, 2026-11-23: on every page of every project). Square REPAIRS-green button with a white arrow and a black ring (.btn / .btn-ring), bottom-right, shown after
- *  one screen of scrolling; violet on hover (chip unchanged), violet ring on keyboard focus (owner, 2026-11-28); the light box-shadow gap keeps it readable over dark sections. Smooth scroll unless reduced motion. */
+ *  one screen of scrolling; violet on hover (white arrow), violet ring on keyboard focus (owner, 2026-11-28); the light box-shadow gap keeps it readable over dark sections. Smooth scroll unless reduced motion. */
 export function BackToTop() {
   const [shown, setShown] = useState(false);
 
@@ -29,11 +29,9 @@ export function BackToTop() {
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
-      <span aria-hidden className="btn-chip h-8 w-8">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
+      <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </button>
   );
 }
