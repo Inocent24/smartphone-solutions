@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-/** Back to the top (owner, 2026-11-23: on every page of every project). Square obsidian button with a violet ring (.btn / .btn-ring), bottom-right, shown after
- *  one screen of scrolling; violet fill on hover (owner, 2026-11-28); the light box-shadow gap keeps it readable over dark sections. Smooth scroll unless reduced motion. */
+/** Back to the top (owner, 2026-11-23: on every page of every project). Square REPAIRS-green button with a white arrow and a black ring (.btn / .btn-ring), bottom-right, shown after
+ *  one screen of scrolling; darker green on hover, violet ring on keyboard focus (owner, 2026-11-28); the light box-shadow gap keeps it readable over dark sections. Smooth scroll unless reduced motion. */
 export function BackToTop() {
   const [shown, setShown] = useState(false);
 

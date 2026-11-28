@@ -1,4 +1,4 @@
-/** Flat button for the order action (colours from .btn / .btn-ring in globals.css: obsidian fill on light sections, light fill on .on-dark ones such as the footer, violet ring, violet fill on hover; owner, 2026-11-28). Rendered as a link so it can open WhatsApp. */
+/** Flat button for the order action (colours from .btn / .btn-ring in globals.css: REPAIRS-green fill with a black ring on light sections and a white ring on .on-dark ones such as the footer, darker green on hover, violet ring on keyboard focus; owner, 2026-11-28). Rendered as a link so it can open WhatsApp. */
 export function LiveProjectButton({ label, href, icon }: { label: string; href: string; icon?: React.ReactNode }) {
   const external = href.startsWith("http");
   return (
