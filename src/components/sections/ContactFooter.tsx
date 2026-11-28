@@ -66,8 +66,6 @@ export function ContactFooter() {
           >
             {c.whatsappLabel}
           </a>
-          <p className="t-small mt-5 max-w-[18rem] text-[#C9D1CD]">{c.paymentNote}</p>
-          <p className="t-small mt-2 max-w-[18rem] font-medium text-[#C9D1CD]">{c.scamNote}</p>
         </div>
       </div>
 

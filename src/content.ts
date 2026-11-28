@@ -264,8 +264,6 @@ export const content = {
     reviewHref: "https://g.page/r/CakCZA5fuiSjEBM/review",
     paymentHeading: "Payment methods",
     payments: ["Airtel Money", "TNM Mpamba", "Bank transfer", "PayPal", "USDT"],
-    paymentNote: "Payment details are sent privately on WhatsApp after your order is confirmed.",
-    scamNote: "Only pay to details given in the official chat.",
     whatsappLabel: "Chat on WhatsApp",
     whatsappHref: waLink(`${GREETING}, I have a question.`),
   },
