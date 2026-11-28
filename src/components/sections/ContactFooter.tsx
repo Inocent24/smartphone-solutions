@@ -36,18 +36,8 @@ export function ContactFooter() {
         <div className="flex flex-col">
           <h3 className={label}>Visit</h3>
           <p className="t-body max-w-[16rem] pb-2">{c.address}</p>
-          {/* same violet button as the rest of the site (darker violet on hover) */}
-          <div className="grid w-fit gap-4 pb-2 pt-2">
-            <LiveProjectButton
-              label={c.mapsLabel}
-              href={c.mapsHref}
-              icon={
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              }
-            />
+          {/* review button alone under the address (owner, 2026-11-28: directions moved to Contact) */}
+          <div className="w-fit pb-2 pt-2">
             <LiveProjectButton
               label={c.reviewLabel}
               href={c.reviewHref}
@@ -80,6 +70,19 @@ export function ContactFooter() {
               {c.phoneLabel}
             </a>
           )}
+          {/* Get directions sits under the phone number (owner, 2026-11-28); mt-4 keeps the focus ring off the link */}
+          <div className="mt-4">
+            <LiveProjectButton
+              label={c.mapsLabel}
+              href={c.mapsHref}
+              icon={
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              }
+            />
+          </div>
         </div>
       </div>
 
