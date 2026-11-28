@@ -1,4 +1,4 @@
-/** Square WhatsApp button with the ↗ arrow inside and a violet ring around it (see .btn / .btn-ring in globals.css). REPAIRS-green fill (#047857) with light text, black ring on light sections and white ring on .on-dark ones; darker green on hover; keyboard focus turns the ring violet. The arrow is light (#F7F9F8): raspberry pink on green is only about 1.5:1, so it does not read. Not for green bands: there the button needs .btn-light and a dark arrow (owner, 2026-11-28). */
+/** Square WhatsApp button with the ↗ arrow inside and a violet ring around it (see .btn / .btn-ring in globals.css). REPAIRS-green fill (#047857) with light text, black ring on light sections and white ring on .on-dark ones; darker green on hover; keyboard focus turns the ring violet. The arrow is light (#F7F9F8): raspberry pink on green is only about 1.5:1, so it does not read. */
 export function ContactButton({ label, href }: { label: string; href: string }) {
   const external = href.startsWith("http");
   return (

@@ -443,9 +443,7 @@ button:focus-visible {
 /* .btn: button colours in one place; all buttons take the brand green #047857 (owner, 2026-11-28).
    Fill #047857 with light text (5.5:1), hover/press darker green #065F46 with white text.
    Resting ring (.btn-ring): black on light sections, white on .on-dark ones.
-   Keyboard focus: violet 4px ring on both, so it differs from the resting ring.
-   .btn-light: for buttons on a coloured band (e.g. home Services, violet #8F00FF), where a green fill would vanish:
-   light fill, obsidian text, hover obsidian fill with white text. */
+   Keyboard focus: violet 4px ring on both, so it differs from the resting ring. */
 .btn {
   background-color: #047857;
   color: #f7f9f8;
@@ -456,18 +454,6 @@ button:focus-visible {
   color: #ffffff;
 }
 .on-dark .btn {
-  color: #ffffff;
-}
-.btn.btn-light,
-.on-dark .btn.btn-light {
-  background-color: #f7f9f8;
-  color: #0b1215;
-}
-.btn.btn-light:hover,
-.btn.btn-light:active,
-.on-dark .btn.btn-light:hover,
-.on-dark .btn.btn-light:active {
-  background-color: #0b1215;
   color: #ffffff;
 }
 
