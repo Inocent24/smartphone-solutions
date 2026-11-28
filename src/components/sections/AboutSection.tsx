@@ -6,13 +6,14 @@ export function AboutSection() {
   const img = a.image;
   return (
     <section id="about" className="about-split frame section-pad" style={{ overflow: "clip" }}>
-      {/* heading and text share the left column so they sit together; the photo is centred beside them */}
-      <div className="grid items-center gap-10 md:grid-cols-12 md:gap-10">
-        <div className="flex flex-col items-start gap-5 md:col-span-7 md:gap-6">
-          <FadeIn delay={0} y={40}>
-            {/* same section heading as SERVICES and ACCESSORIES (owner, 2026-11-15) */}
-            <h2 className="h2-display hero-heading">{a.heading}</h2>
-          </FadeIn>
+      {/* heading on its own row across the top, like the SERVICES section heading (owner, 2026-11-28) */}
+      <FadeIn delay={0} y={40}>
+        {/* same section heading as SERVICES and ACCESSORIES (owner, 2026-11-15) */}
+        <h2 className="h2-display hero-heading">{a.heading}</h2>
+      </FadeIn>
+      {/* below it: paragraph on the left, photo on the right, centred against each other */}
+      <div className="mt-6 grid items-center gap-10 md:mt-10 md:grid-cols-12 md:gap-10">
+        <div className="md:col-span-7">
           <FadeIn delay={0.1} y={20}>
             <p className="t-title font-medium text-[#0B1215]">{a.body}</p>
           </FadeIn>
