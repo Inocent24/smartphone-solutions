@@ -3,15 +3,14 @@
  * DATA comes from the project PRD (docs/PRD.pdf, supplied by the user as text). UI comes from docs/reference-prompt.md.
  *
  * Hard rule from the PRD: the shop does not sell mobile phones. Nothing in this file may present a phone as a product.
- * Anything the PRD does not give (WhatsApp number, hours, phone, email, photos) is left empty or
+ * Anything the PRD does not give (hours, phone, email, photos) is left empty or
  * left blank until the owner confirms it.
  */
 
 import accessoriesData from "./data/accessories.json";
 
-// TODO(owner): the WhatsApp number is not in the PRD. Digits only with country code, e.g. "2659xxxxxxxx".
-// While this is empty every WhatsApp link falls back to the #contact section.
-const whatsappNumber = "";
+// Owner Marvin Kapatuka's WhatsApp, +265 881 989 800 (user, 2026-11-28). Digits only with country code, as wa.me needs.
+const whatsappNumber = "265881989800";
 
 // TODO(owner): the live web address is not in the PRD. Full origin, no trailing slash, e.g. "https://example.mw".
 // While this is empty: no canonical URLs, the sitemap is empty and robots.txt has no Sitemap line.
