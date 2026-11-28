@@ -55,11 +55,11 @@ export function HeroSection() {
                   ...(i === hero.headingLines.length - 1 ? { color: "#047857" } : {}),
                 }}
               >
-                {/* "&" takes the emerald of the Contact button */}
+                {/* "&" in violet #8F00FF (owner, 2026-11-28) */}
                 {line.split("&").map((part, j) =>
                   j === 0 ? part : (
                     <span key={j}>
-                      <span style={{ color: "#047857" }}>&amp;</span>
+                      <span style={{ color: "#8F00FF" }}>&amp;</span>
                       {part}
                     </span>
                   ),
