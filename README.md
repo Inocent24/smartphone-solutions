@@ -40,4 +40,4 @@ npm run admin    # http://127.0.0.1:4400
 
 After changing prices, run `npm run build` and upload the new `out/` folder.
 
-Docker setup is described in `CLAUDE.md`.
+Docker (optional): `docker compose --profile dev up --build -d` runs the site at http://127.0.0.1:3020, and `--profile admin` runs the dashboard at http://127.0.0.1:4400. See `compose.yaml`.
